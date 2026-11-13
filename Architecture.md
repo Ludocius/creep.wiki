@@ -52,10 +52,10 @@ flowchart BT
     models; state
   end
   subgraph L4["layer 4"]
-    static; calibrate; planner; reader
+    static; calibrate; planner; reader; sandbox
   end
   subgraph L5["layer 5"]
-    report; sandbox; verify
+    report; verify
   end
   subgraph L6["layer 6"]
     cli; mcp
