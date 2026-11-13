@@ -78,3 +78,15 @@ flowchart BT
   cli -->|"any lower layer (*)"| L5 & L4 & L3 & L2 & L1 & L0
   cmd --> cli
 ```
+
+## Engineering principles
+
+[docs/architecture.md §8](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#8-engineering-principles): defaults the developer follows and the auditor checks on every PR (patterns only for real duplication, deep modules, tests on edge cases and failure paths, bounded work, Go-style SOLID, plain functions first).
+
+## Fitness functions
+
+[docs/architecture.md §9](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties (network only through `gateway`, no dependency without an ADR, file size caps, pinned workflows, redaction leak and linearity tests, layer table once #119 lands).
+
+## Evolutionary architecture
+
+[docs/architecture.md §10](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#10-evolutionary-architecture): which ideas from *Building Evolutionary Architectures* creep adopts for a single-binary CLI (fitness functions, incremental change, anticorruption layer, data over code) and which it skips on purpose.
