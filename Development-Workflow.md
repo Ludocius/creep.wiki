@@ -4,7 +4,7 @@ Full rules: [AGENTS.md](https://github.com/sneakercreepers/creep/blob/main/AGENT
 
 ## The issue is the spec
 
-Each GitHub issue holds context, scope and acceptance criteria. If the spec changes, the issue is edited. One feature at a time.
+Each GitHub issue holds context, scope and acceptance criteria. If the spec changes, the issue is edited. Up to three features in flight, in different packages, each with its own loop ([ADR 0006](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0006-three-features-in-flight.md)).
 
 ## Agent loop
 
@@ -38,6 +38,7 @@ flowchart LR
 make check                        # fmt, vet, budget and tests; run before every PR
 make budget                       # dependency allowlist, caps, file length, workflow pinning
 make test PKG=./internal/<pkg>    # one package
+make protections                  # fixed-protection tests (required CI job `protections`)
 ```
 
 CI also runs golangci-lint, govulncheck and gitleaks.
