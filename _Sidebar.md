@@ -2,8 +2,9 @@
 
 1. [Architecture](Architecture)
 2. [v0.1 Progress](v0.1-Progress)
-3. [Decisions](Decisions)
-4. [Development Workflow](Development-Workflow)
-5. [Install and verify](Install-and-verify)
+3. [v0.2 Progress](v0.2-Progress)
+4. [Decisions](Decisions)
+5. [Development Workflow](Development-Workflow)
+6. [Install and verify](Install-and-verify)
 
 [Repository](https://github.com/sneakercreepers/creep) · [Roadmap](https://github.com/orgs/sneakercreepers/projects/1)
