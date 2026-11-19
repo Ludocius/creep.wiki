@@ -91,18 +91,19 @@ Not built yet: `sandbox`, `verify` (v0.2) and `mcp` (v0.3).
 
 ## Trust rules after the v0.1 pentest
 
-The release pentest fixes ([#231](https://github.com/sneakercreepers/creep/pull/231)) tightened four boundaries. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
+The release pentest fixes ([#231](https://github.com/sneakercreepers/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #246) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
 
 ```mermaid
 flowchart LR
   proj[("./creep.yaml<br/>untrusted")] -->|"tighten only"| config
   user["policy · user file · --config · flags"] --> config
-  config -->|"model.contract/run/env/preset/name,<br/>sandbox.*, egress.allow: refused from project"| x1(("exit 2"))
+  config -->|"model.contract/run/env/preset/name,<br/>sandbox.*, egress.allow, scanners.enabled:<br/>refused from project"| x1(("exit 2"))
   config -->|"budget, timeout, output cap,<br/>calibration age: lower only"| ok["effective config"]
 ```
 
-- **Project file only tightens.** `./creep.yaml` cannot set `model.contract`, `model.endpoint`, `model.run`, `model.env`, `model.preset`, `model.name`, `egress.allow`, `sandbox.enabled` or `sandbox.runtime`; it may only make gates stricter, only remove scanners, and only lower `budget.max_tokens`, `budget.max_calls`, `model.timeout_seconds`, `model.max_output_bytes` and `calibration.cache_days`. A violation is a config error (exit 2) that names both sources. Open: a project file narrowing `scanners.enabled` still reads complete (#62).
+- **Project file only tightens.** `./creep.yaml` cannot set `model.contract`, `model.endpoint`, `model.run`, `model.env`, `model.preset`, `model.name`, `egress.allow`, `sandbox.enabled`, `sandbox.runtime` or `scanners.enabled` (#62, ADR 0013 amended); it may only make gates stricter and only lower `budget.max_tokens`, `budget.max_calls`, `model.timeout_seconds`, `model.max_output_bytes` and `calibration.cache_days`. A violation is a config error (exit 2) that names both sources. A lowered budget cannot hide work: a budget skip or refused call makes the run incomplete (exit 4). `CREEP_POLICY` must be absolute and `./creep.yaml` opens without following links (#63).
 - **Skips need evidence.** A vendor path is listed unread only when its package manager's mark exists (`node_modules/<pkg>/package.json`, `venv/pyvenv.cfg`, `vendor/modules.txt`, `composer.json`), with exact case; a generated header or minified shape (whole-file density, never a `.min.js` name) is believed only for a file that parses cleanly and holds no route. Every other file is read. Planted marks remain a residual (#213).
+- **No route is not clean.** When static extracts no route, the run is incomplete with reason `no_routes` (exit 4), every class is `not_evaluated` and no model is called; text and Markdown name the recognised frameworks (#207, ADR 0009 amended). Residual: routes of an unrecognised framework next to a recognised one (#247).
 - **`.creep` is cleaned.** Every `.creep/report.*` is removed before a run (a link is removed, not followed; an unremovable name stops with exit 2 before any model call), and `.creep/.gitignore` is written when missing. The scan cache key includes the endpoint.
 - **Release guard is main-only.** The release workflow builds a `v*` tag only if its commit is an ancestor of `origin/main`; a `release/*` branch is refused until it has its own ruleset.
 - **Accepted residual.** The `codex` and `gemini` presets can read host files the tool canary cannot see (ADR 0015, threat model C6, #229); creep warns at `doctor` and every scan.
