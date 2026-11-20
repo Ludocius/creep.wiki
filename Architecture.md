@@ -25,7 +25,7 @@ flowchart LR
     inv["inventory<br/>languages, manifests, containers<br/>by file name and bytes"] --> trip["tripwire<br/>sink signatures on redacted bytes"]
     inv --> mdl["model discovery<br/>whole redacted files, canary per batch,<br/>closed schema of spans and enums"]
   end
-  trip -->|"union, worst-case flags"| plan["3 planner<br/>IDs, enums, booleans; no model call"]
+  trip -->|"union, worst-case flags"| plan["3 planner<br/>IDs, enums, booleans, bounded numbers; no model call"]
   mdl -->|"union, worst-case flags"| plan
   plan --> read["4 reader<br/>redacted slices, closed schema"]
   read --> verify["5 sandbox + verify (v0.2)"]
