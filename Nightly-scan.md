@@ -7,9 +7,9 @@ The scan's mode picks the gate that judges it ([ADR 0021](https://github.com/sne
 | Mode | Gate (default) | Sandbox | Chosen by |
 |---|---|---|---|
 | `pr` | `gates.pr` (`probable:critical`) | never: no build and no PoC, even with `sandbox.enabled`, so it never waits for verified findings | the default |
-| `nightly` | `gates.nightly` (`verified:high`) | builds the app and runs PoCs when `sandbox.enabled` | `--mode nightly`, or a GitHub Actions `schedule` event |
+| `nightly` | `gates.nightly` (`verified:high`) and `gates.pr` | builds the app and runs PoCs when `sandbox.enabled` | `--mode nightly`, or a GitHub Actions `schedule` event |
 
-The mode is never a config key, so the scanned repository cannot pick it; `--mode` always wins. Each mode reads its own key with the same rules: the policy's `limits.gates.pr` and `limits.gates.nightly` floor both in every mode, and the project file may only make either stricter. A nightly scan that could not verify (`sandbox.enabled` false, verification unavailable for any reason, or a PoC candidate that got no run) reads `gates.nightly` at probable, `verified:high` as `probable:high`, so a finding nothing verified fails the run instead of passing it. Each scan prints its gate on stderr, for example `gate: nightly mode (GitHub Actions schedule event): gates.nightly "verified:high" (default) read as "probable:high": verification unavailable (no_runtime)`, and `creep config explain` ends with the `mode` and `gate` rows. A PoC that ran and never verified leaves its finding `probable`, which the nightly gate does not read; set `gates.nightly: probable:high` in the user file or policy to fail on those too.
+The mode is never a config key, so the scanned repository cannot pick it; `--mode` always wins. A nightly scan also reads `gates.pr`, so it never passes what a pr scan fails. Each mode reads its keys with the same rules: the policy's `limits.gates.pr` and `limits.gates.nightly` floor both in every mode, and the project file may only make either stricter. A nightly scan that could not verify (`sandbox.enabled` false, verification unavailable for any reason, or a PoC candidate that got no run) reads `gates.nightly` at probable, `verified:high` as `probable:high`, so a finding nothing verified fails the run instead of passing it. Each scan prints its gate on stderr, for example `gate: nightly mode (GitHub Actions schedule event): gates.nightly "verified:high" (default) read as "probable:high": verification unavailable (no_runtime)`, and `creep config explain` ends with the `mode` and `gate` rows. A PoC that ran and never verified leaves its finding `probable`: `gates.pr` still fails a critical one, but a probable high finding nothing verified (0/5, a class with no template such as `ssrf`, a scanner finding) passes both default gates; set `gates.nightly: probable:high` in the user file or policy to fail on those too.
 
 A nightly workflow. Everything creep trusts comes from outside the repository: the policy (model, endpoint, consent, sandbox) is written by the workflow, the model key is the only secret and reaches only the scan step, the token is read-only and every action is pinned by SHA. Replace the placeholders, and pull the images `creep doctor` lists first (creep never pulls):
 
@@ -21,6 +21,9 @@ on:
     - cron: "41 2 * * *"   # a schedule event: nightly mode without a flag
   workflow_dispatch:
 permissions: {}
+concurrency:
+  group: creep-nightly
+  cancel-in-progress: false
 jobs:
   nightly:
     runs-on: ubuntu-latest
@@ -47,7 +50,7 @@ jobs:
             model: { contract: openai, endpoint: "https://<host>/v1", name: "<model>" }
             egress: { allow: ["<host>"] }
             sandbox: { enabled: true }
-          consent: ["<the consent key creep doctor prints>"]
+          consent: ["https://<host>"]   # the endpoint's origin; a command model takes the key creep doctor prints
           EOF
       - name: Sandbox images
         env:
@@ -62,4 +65,5 @@ jobs:
         run: creep scan --mode nightly
 ```
 
-Exit `1` fails the job when a finding reaches the nightly gate, `4` when the run is incomplete. The reports are in `.creep/`; upload them with `actions/upload-artifact` (pinned by SHA) if you want them after the run. The pull request workflow is the same without `sandbox` and with `creep scan` (pr mode).
+Exit `1` fails the job when a finding reaches `gates.nightly` or `gates.pr`, `4` when the run is incomplete. The reports are in `.creep/`; upload them with `actions/upload-artifact` (pinned by SHA) if you want them after the run. The pull request workflow is the same without `sandbox` and with `creep scan` (pr mode), on `pull_request`, never `pull_request_target` (which would run the pull request's code with the base repository's secrets). A `pull_request` run uses the pull request's own copy of the workflow, so protect `.github/workflows` with CODEOWNERS and make the scan a required check.
+
