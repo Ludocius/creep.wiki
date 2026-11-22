@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-19, v0.2 in progress at `9ff3074` (language-agnostic analysis, [ADR 0017](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0017-language-agnostic-analysis.md): `internal/discover` [#268](https://github.com/sneakercreepers/creep/pull/268), wired in and `internal/static` removed [#270](https://github.com/sneakercreepers/creep/pull/270); installed-tree vendor rule with `internal/gitindex` [#267](https://github.com/sneakercreepers/creep/pull/267); scan deadline [#269](https://github.com/sneakercreepers/creep/pull/269); sandbox network, database and canary [#264](https://github.com/sneakercreepers/creep/pull/264); state lock [#263](https://github.com/sneakercreepers/creep/pull/263)); previous: 2026-11-16, v0.1 complete. The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-22, the v0.2 per-version review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -11,8 +11,9 @@ flowchart LR
   creep -- "HTTPS, allowlisted, consented" --> models["Model endpoints"]
   creep -- "stdin/stdout, through the gateway" --> cli["Model CLI<br/>(claude, gemini, codex, ollama)"]
   creep -- "fixed args, offline" --> scanners["gitleaks, osv-scanner<br/>(optional)"]
-  creep -- "CLI via os/exec, local endpoint only (sandbox)" --> docker["Docker / Podman<br/>(internal run network, images pulled by the operator)"]
-  creep --> out[("Reports SARIF/JSON/MD<br/>run state JSONL, .creep/lock<br/>egress.log, payloads/")]
+  creep -- "CLI via os/exec, local endpoint only (sandbox, nightly scans)" --> docker["Docker / Podman<br/>(offline app build, internal run network,<br/>PoC runner, images pulled by the operator)"]
+  base[("Baseline file<br/>--baseline, base commit in a PR")] --> creep
+  creep --> out[("Reports SARIF/JSON/MD<br/>run state JSONL, .creep/lock<br/>egress.log, payloads/<br/>.creep/bundles/")]
 ```
 
 ## Pipeline
@@ -28,12 +29,13 @@ flowchart LR
   trip -->|"union, worst-case flags"| plan["3 planner<br/>IDs, enums, booleans, bounded numbers; no model call"]
   mdl -->|"union, worst-case flags"| plan
   plan --> read["4 reader<br/>redacted slices, closed schema"]
-  read --> verify["5 sandbox + verify (v0.2)"]
+  read --> verify["5 sandbox + verify<br/>nightly only: offline build,<br/>PoC template x5, rate, bundle"]
   verify --> fix["6 fix (v3)"]
-  read --> report["7 report<br/>SARIF, JSON, Markdown<br/>exit 4 if incomplete"]
+  read --> bl["baseline<br/>fingerprints, expiries;<br/>gate skips, report lists"]
+  verify --> bl
+  bl --> report["7 report<br/>SARIF, JSON, Markdown<br/>exit 4 if incomplete"]
   scan["scanrun<br/>gitleaks, osv-scanner"] --> report
-  verify --> report
-  subgraph gw["gateway (calibrate, discovery and reader calls)"]
+  subgraph gw["gateway (calibrate, discovery, reader and PoC calls)"]
     direction LR
     r["redact.File"] --> f["fragment"] --> c["consent"] --> b["token budget, AIMD"] --> e["egress.log write-ahead"]
     e --> s["send: allowlisted dialer (HTTP)"]
@@ -42,6 +44,7 @@ flowchart LR
   cal -.-> gw
   mdl -.-> gw
   read -.-> gw
+  verify -.->|"PoC request"| gw
 ```
 
 Step 2 has no per-language code ([#265](https://github.com/sneakercreepers/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod`'s only direct dependency is `go.yaml.in/yaml/v3`.
@@ -50,7 +53,7 @@ A command model passes the tool canary at `creep doctor` and at every scan start
 
 ## Components and layers
 
-Arrows point from a package to what it may import. `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
+Arrows point from a package to what it may import. `planner` imports no internal package (its row is `-` since the v0.2 review), so it can never reach repository text; `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
 
 ```mermaid
 flowchart BT
@@ -73,7 +76,7 @@ flowchart BT
     report; scanrun; sandbox
   end
   subgraph L6["layer 6"]
-    verify; mcp
+    verify; baseline; mcp["mcp (v0.3)"]
   end
   subgraph L7["layer 7"]
     cli
@@ -87,13 +90,13 @@ flowchart BT
   models --> gateway & config
   state --> config
   calibrate --> models & gateway & redact & state & config
-  planner --> models & state & config
   reader --> models & gateway & redact & state & config & repofile
   discover --> models & gateway & redact & state & config & repofile
   report --> state & config & buildinfo
   scanrun --> repofile
   sandbox --> repofile
   verify --> sandbox & state & config
+  baseline --> report
   mcp --> report & state & config
   cli -->|"any lower layer (*)"| L6 & L5 & L4 & L3 & L2 & L1 & L0
   cmd --> cli
@@ -110,7 +113,27 @@ flowchart BT
 
 `state` takes an exclusive, non-blocking lock on `.creep/lock` in `NewRun` and `Resume`, held until `Run.Close` (`flock` on Unix, an unshared handle on Windows, standard library only; other platforms fail closed). A second run fails at once with `state.ErrLocked` (exit 2); the OS drops the lock when a process dies. `creep scan` takes the lock before it removes old reports (#160).
 
-Not built yet: `verify` (v0.2) and `mcp` (v0.3).
+Built in v0.2 for verification (#24, #25, ADR 0019, ADR 0020): the sandbox builds the app offline, starts the database and the app behind the canary, and runs each PoC from a pinned BusyBox runner on the run network. `verify` owns the closed templates, their rendering and every oracle; it starts no process and opens no connection (`Runner` is `*sandbox.Sandbox`). The CLI owns the wiring: it asks the model for a PoC through the gateway, runs it 5 times, applies the rate and writes the redacted bundle. `baseline` (#27, ADR 0022) sits beside it on layer 6 and imports only `report`. Not built yet: `mcp` (v0.3).
+
+```mermaid
+sequenceDiagram
+  participant cli as cli (nightly scan)
+  participant gw as gateway
+  participant sb as sandbox
+  participant v as verify
+  cli->>sb: Build (repo's own Dockerfile, offline)
+  cli->>sb: StartDatabase, StartApp (canary first)
+  loop each probable sqli, path_traversal, template_injection (max 16)
+    cli->>gw: PoC request (redacted slice, closed schema)
+    gw-->>cli: verify.PoC
+    cli->>v: Repeat(PoC, 5 runs, fresh nonce each)
+    v->>sb: Exchange / DatabaseHasTable / AppCanary
+    sb-->>v: capped, strictly read answers
+    v-->>cli: Rate (0/5 stays probable)
+    cli->>cli: bundle for a verified finding, scrubbed by redact.File
+  end
+  cli->>sb: Close (containers, network, images)
+```
 
 ## Trust rules after the v0.1 pentest
 
@@ -133,6 +156,29 @@ flowchart LR
 - **Release guard is main-only.** The release workflow builds a `v*` tag only if its commit is an ancestor of `origin/main`; a `release/*` branch is refused until it has its own ruleset.
 - **Presets close what their flags can.** `gemini` adds `--skip-trust` and blocks MCP servers, and is API-key only (`GEMINI_API_KEY`); `codex` adds `--ignore-user-config`, the shell and image tools off and `project_root_markers=[]`. There is no `antigravity` preset: Antigravity CLI cannot switch its tools off (#258). A `verified: true` preset's argv is pinned by `TestVerifiedPresetsArePinned` (#229, ADR 0015 amended).
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
+
+## Per-version review records
+
+### v0.2 (2026-11-22, `5d7d2cb`)
+
+Review PR: [#306](https://github.com/sneakercreepers/creep/pull/306) (findings table there; no issues by maintainer decision). `internal/redact` benchmarks, one run (`-count 1 -benchmem`), Windows amd64, i7-10510U, measured while `make check` and other jobs ran on the same machine, so read them as an upper bound:
+
+| Benchmark | Time per op | Note |
+|---|---|---|
+| `FileEveryKeyword/short_lines` | 133 s | documented 2.3 min (`file.go`) |
+| `FileEveryKeyword/long_lines` | 308 s | documented 4 to 5 min |
+| `FileEveryKeyword/short_lines,_format_char` | 626 s | documented 4.7 min, "plan for 10": over the plan under load; re-measure on an idle machine before the tag |
+| `FileRepoCode` | 4.7 s (0.22 MB/s) | documented about 2 s per MiB |
+| `FileWholeFileRules` (curl_user, curl_header, freemius_gaps) | 1.6 s, 5.7 s, 2.4 s | |
+| `RedactRepoCode` / `RedactRepoChunk` | 10.0 s / 5.3 s (median 108 ms per chunk) | |
+| `PrivateKeysRepoCode` | 17.7 ms (59 MB/s) | |
+| `PrivateKeysWorstCase` (worst: adjacent) | 49.9 ms (21 MB/s) | |
+| `Redact/every_keyword`, with format char | 8.0 s, 16.2 s | |
+| `SweepGrowth` seen=1500 / 12000 / 48000 | 54 / 58 / 105 ms | |
+| `SweepOverflow` overflow=256 crafted | 287 ms | #106 |
+| `FileOverflowFull/short_runs,_format_char` | 7.7 s | #106 |
+
+Which findings could become automated checks: unused layer allowances could be a `make budget` warning, but `tools/budget` is size-capped, so it stays a review item; docs drift and function length stay with the auditor (the gocognit ratchet covers complexity).
 
 ## Engineering principles
 
