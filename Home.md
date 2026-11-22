@@ -19,6 +19,15 @@ v0.2 is in progress: the v0.2 PRs from #234 to #270 are merged, except #255 (clo
 | v0.3 (7 open) | Read-only MCP server, YAML recipes, public `creep-bench` |
 | v1.0 and later | HTML report; differential verification (v2); suggested fixes with an oracle (v3) |
 
+## Guides (v0.2, `main`)
+
+- [Quickstart](Quickstart): install, configure the model outside the repository, scan, verify
+- [Sandbox](Sandbox): what runs where, isolation levels, Podman for enterprises
+- [Verification statuses](Verification-statuses): verified, verified with a rate, probable, discarded, not evaluated; `creep reproduce`
+- [CI with the Action](CI-with-the-Action): `action.yml`, `--mode pr|nightly`, `--changed`, `--baseline`, minimal permissions
+- [Nightly scan](Nightly-scan): a scheduled workflow that verifies
+- [FAQ](FAQ)
+
 ## Pages
 
 1. [Architecture](Architecture): context, pipeline, components and layers diagrams; principles, fitness functions, evolutionary architecture
