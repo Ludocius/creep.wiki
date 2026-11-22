@@ -6,5 +6,6 @@
 4. [Decisions](Decisions)
 5. [Development Workflow](Development-Workflow)
 6. [Install and verify](Install-and-verify)
+7. [Nightly scan](Nightly-scan)
 
 [Repository](https://github.com/sneakercreepers/creep) · [Roadmap](https://github.com/orgs/sneakercreepers/projects/1)
