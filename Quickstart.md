@@ -10,6 +10,8 @@ From a release, verified ([Install and verify](Install-and-verify)), or with Go:
 go install github.com/sneakercreepers/creep/cmd/creep@latest
 ```
 
+`@latest` installs the latest release (v0.1.0 until v0.2 is tagged). The v0.2 commands and options below need a build of `main` (`@main`).
+
 ## 2. Configure the model, outside the repository
 
 Put the model in **your** config (`~/.creep/config.yaml`, `--config <path>` or the org policy named by `CREEP_POLICY`), never in the repository's `creep.yaml`: the project file cannot set the model, the endpoint, `egress.allow`, the sandbox, scanners or report formats, and may only lower limits.

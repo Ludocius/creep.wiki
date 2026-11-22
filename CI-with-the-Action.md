@@ -2,7 +2,7 @@
 
 Summarizes [`action.yml`](https://github.com/sneakercreepers/creep/blob/main/action.yml), [ADR 0023](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) and the [README CI and Action sections](https://github.com/sneakercreepers/creep#ci-pull-request-and-nightly-scans) for `main` (v0.2). If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
 
-> `--mode`, `--changed` and `--baseline` need creep v0.2. With an older `version`, setting the `mode` or `baseline` input makes creep exit 2, which fails the job.
+> `--mode`, `--changed` and `--baseline` need creep v0.2. With an older `version`, setting the `mode` or `baseline` input makes creep exit 2, which fails the job, and so does a pull request with the default `incremental: true`, which passes `--changed`: set `incremental: "false"` with v0.1.0.
 
 ## A pull request and main workflow
 
@@ -101,7 +101,7 @@ Nothing else. Verifying creep's public release attestation needs no permission. 
 - A finding no PoC template can verify (`ssrf`, `command_injection`, `nosql_injection`, scanner findings) is always read at probable in nightly mode; accept it with a baseline entry.
 - A PoC that ran and never verified leaves a `probable` finding: `gates.pr` still fails a critical one, but a 0/5 probable high passes both default gates. Set `gates.nightly: probable:high` in the user file or policy to fail on those too.
 - The policy's `limits.gates.pr` and `limits.gates.nightly` floor both keys in every mode; the project file may only make either stricter.
-- Every scan prints one `gate:` line on stderr, for example `gate: nightly mode (GitHub Actions schedule event): gates.nightly "verified:high" (default) read as "probable:high": verification unavailable (no_runtime)`. `creep config explain` ends with `mode` and `gate` rows.
+- Every scan prints one `gate:` line on stderr, for example `gate: nightly mode (GitHub Actions schedule event): gates.nightly "verified:high" (default) read as "probable:high": verification unavailable (no_runtime); gates.pr "probable:critical" (default) also applies; a finding with no PoC template is read at probable`. `creep config explain` ends with `mode` and `gate` rows.
 
 With the Action, a `schedule` event runs nightly with no `mode` input; `mode: nightly` forces it for any other event. Other CI systems (GitLab, Azure, Jenkins) pass `--mode nightly` in their scheduled job. For verification in CI, add `sandbox: { enabled: true }` to the policy and pull the images `creep doctor` lists ([Nightly scan](Nightly-scan), [Sandbox](Sandbox)).
 

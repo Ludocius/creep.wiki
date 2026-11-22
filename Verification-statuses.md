@@ -60,4 +60,4 @@ It prints each run's outcome, the rate and the scan's rate, and warns when HEAD 
 | 0 | verified in at least one run |
 | 1 | verified in no run (`not reproduced`) |
 | 2 | usage or configuration (sandbox off), or a missing or refused bundle |
-| 3 | the sandbox could not build, start or run |
+| 3 | no usable runtime, or the sandbox could not build, start or run |
