@@ -45,6 +45,7 @@ Useful v0.2 options:
 | `--baseline creep-baseline.json` | gate only on findings the baseline does not hold; `--baseline-write` creates or refreshes it |
 | `creep accept <id> --expires 90d --reason "..."` | record a finding as an accepted risk |
 | `--mode nightly` | the nightly gate; verifies findings when the sandbox is on |
+| `--stability 3` | send each discovery batch and hypothesis 3 times (1 to 5); a probable finding seen in fewer runs is labeled `unstable discovery: seen in 2 of 3 runs`; never changes the gate, costs about 3x the calls |
 | `budget.max_seconds` (config) | scan deadline, default 7200 s; past it the run ends incomplete (exit 4) |
 
 All of them: [CI with the Action](CI-with-the-Action).

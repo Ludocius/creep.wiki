@@ -28,7 +28,7 @@ flowchart LR
 ## Branches, commits and PRs
 
 - Branch `feat/<issue>-<slug>`; PR body `Closes #N`; labels from the issue plus a release-note label.
-- [Conventional Commits](https://www.conventionalcommits.org/) titles, `Signed-off-by` on every commit (`git commit -s`, DCO). SSH or GPG signing recommended (required once #49 lands).
+- [Conventional Commits](https://www.conventionalcommits.org/) titles, `Signed-off-by` on every commit (`git commit -s`, DCO). Every commit on `main` must also be signed with SSH or GPG and show as verified on GitHub ([ADR 0026](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0026-signed-commits.md), #49, #313): set `commit.gpgsign true` (with `gpg.format ssh` and `user.signingkey` for SSH) and add the key to your GitHub account as a signing key. A pull request with an unsigned commit cannot merge; re-sign your branch and push it again.
 - Squash merge only, when checks are green, the tester passes and the auditor allows it.
 - After each merge, AGENTS.md *Current state* is updated.
 

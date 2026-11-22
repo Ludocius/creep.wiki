@@ -18,6 +18,17 @@ sandbox: { enabled: true }
 
 Then `creep doctor` lists each runtime it found, the one a scan would use, its rootless status and isolation level, and the two pinned images it needs (BusyBox for the canary and runner, PostgreSQL for the synthetic database) with the pull command for a missing one. **creep never pulls an image**: pull them yourself with the command doctor prints, which targets the same engine creep checked (`docker --host=<endpoint> pull <ref>` or `podman --remote=false pull <ref>`).
 
+## Engine versions
+
+A runtime is usable only with a patched engine, because older ones let a build escape through links a Dockerfile check cannot see (CVE-2024-21626, CVE-2024-1753, CVE-2024-23652; [ADR 0016](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0016-sandbox-runtime.md), #311):
+
+| Runtime | Minimum |
+|---|---|
+| Docker | Docker Engine >= 25.0.2 (it embeds BuildKit 0.12.5) whose default runtime is runc >= 1.1.12 |
+| Podman | Buildah >= 1.35.3, and runc >= 1.1.12 or crun >= 1.4.4 |
+
+creep reads the versions offline from the engine it checked (`docker version`, `docker info`'s `DefaultRuntime`, `podman info`). Below a minimum is `old_runtime`; a missing, unparsable or doubled version, or another OCI runtime, is `unknown_version`. Either makes the runtime unusable: `creep doctor` names the reason, a scan builds nothing (`no_runtime`, findings stay `probable`) and `creep reproduce` exits 3. A distribution that backported the fixes to an older version is refused, since creep can read only the version.
+
 Only `creep scan --mode nightly` (or a GitHub Actions `schedule` event) and `creep reproduce` use the sandbox. See [Verification statuses](Verification-statuses) for what it changes in the report and [CI with the Action](CI-with-the-Action) for the gates.
 
 ## What runs where

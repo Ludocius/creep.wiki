@@ -65,3 +65,19 @@ No. It cannot set the model, endpoint, `egress.allow`, `sandbox.*`, `scanners.en
 ## Does the Action run on Windows runners?
 
 No. Linux and macOS (X64, ARM64) only, until a release check for the `.zip` archives exists.
+
+## `creep doctor` says `old_runtime` or `unknown_version`
+
+Your engine is older than the minimum, or creep could not read its version: Docker Engine >= 25.0.2 with runc >= 1.1.12 as its default runtime, or Podman with Buildah >= 1.35.3 and runc >= 1.1.12 or crun >= 1.4.4. Older engines let a build escape through links a Dockerfile check cannot see, so creep builds nothing (`no_runtime`) and findings stay `probable`. Upgrade the engine; a distribution backport to an older version is refused. See [Sandbox](Sandbox#engine-versions).
+
+## Two scans of the same code found different things. Which one is right?
+
+A live model can propose different entry points and sinks on each run. `--stability N` (1 to 5) sends every discovery batch and hypothesis N times and labels a probable finding seen in fewer runs, for example `unstable discovery: seen in 2 of 3 runs` (JSON `stability`). It never lowers a finding or changes the gate, and costs about N times the calls (`creep estimate --stability N` shows it). `--record`/`--replay` keep repeated runs identical. See [ADR 0024](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0024-discovery-stability.md).
+
+## Can I write my own rules?
+
+Recipes are the format for that ([ADR 0025](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0025-recipes.md)). `creep recipe new <file.json>` writes a template, `creep recipe lint` checks it with no model call, and `creep recipe test` loads it through the reader and your model: its vulnerable fixture must be flagged and its safe fixture clean. `creep scan` loads no recipe yet; installing recipes pinned to a commit is v0.3 (#34).
+
+## Is the `codex` preset safe to use?
+
+Not on untrusted code. Its shell, image, web and app tools are off (checked with codex-cli 0.171.0, #272), but `apply_patch` cannot be switched off and lets injected code learn whether a host file exists and holds a given line, and the CLI reads `~/.codex/AGENTS.md`. So the preset stays unverified and creep warns at `creep doctor` and every scan. Prefer `claude-code` or `ollama`.

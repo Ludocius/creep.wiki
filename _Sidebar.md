@@ -1,6 +1,6 @@
 **[Home](Home)**
 
-Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [FAQ](FAQ)
+Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [FAQ](FAQ)
 
 1. [Architecture](Architecture)
 2. [v0.1 Progress](v0.1-Progress)
