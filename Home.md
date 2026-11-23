@@ -28,6 +28,12 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 - [Nightly scan](Nightly-scan): a scheduled workflow that verifies
 - [FAQ](FAQ)
 
+## Contributor guides (v0.3)
+
+- [Writing recipes](Writing-recipes): write, lint and test a recipe with your model, then install it pinned to a commit (`creep recipe add` needs the release with #34)
+- [Using creep from an agent (MCP)](Using-creep-from-an-agent): `creep mcp` and its read-only tools; requires the release that includes #32
+- [Sharing model results](Sharing-model-results): draft; the format comes from `creep bench` (#35)
+
 ## Pages
 
 1. [Architecture](Architecture): context, pipeline, components and layers diagrams; principles, fitness functions, evolutionary architecture
