@@ -117,7 +117,7 @@ From then on, every `creep scan` checks each installed file against `creep.lock`
 recipes: checking the fixtures of 1 installed recipe files from ~/.creep/recipes/creep.lock, redacted, with the model before the scan uses their hints
 ```
 
-A changed or missing file (`installed recipe does not match creep.lock`), a refused recipe or a source the policy no longer allows fails the scan with exit 2 before any model call; a model failure exits 3. To stop using a source, remove its entries from `creep.lock`.
+A changed or missing file (`installed recipe does not match creep.lock`), a file that no longer passes `lint`'s rules or a source the policy no longer allows fails the scan with exit 2 before any model call. A recipe whose fixtures fail with your model also fails the scan with exit 2; a model failure exits 3. To stop using a source, remove its entries from `creep.lock`.
 
 **Org allowlist.** The org policy (`CREEP_POLICY`, an absolute path) may limit which sources can be installed and loaded:
 
