@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · Current release: [`v0.2.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.2.0)
 
 Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [FAQ](FAQ)
 

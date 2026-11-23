@@ -1,6 +1,6 @@
 # Quickstart
 
-Mirrors the [README quick start](https://github.com/sneakercreepers/creep#quick-start) for `main` (v0.2). If they disagree, the README wins.
+Mirrors the [README quick start](https://github.com/sneakercreepers/creep#quick-start) for the current release (v0.2.0). If they disagree, the README wins.
 
 ## 1. Install
 
@@ -10,7 +10,7 @@ From a release, verified ([Install and verify](Install-and-verify)), or with Go:
 go install github.com/sneakercreepers/creep/cmd/creep@latest
 ```
 
-`@latest` installs the latest release (v0.1.0 until v0.2 is tagged). The v0.2 commands and options below need a build of `main` (`@main`).
+`@latest` installs the latest release, `v0.2.0`, which has every command and option below.
 
 ## 2. Configure the model, outside the repository
 
