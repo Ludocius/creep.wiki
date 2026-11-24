@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-22, the v0.2 per-version review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-24, the v0.3 per-version review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/sneakercreepers/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/sneakercreepers/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/sneakercreepers/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -13,6 +13,10 @@ flowchart LR
   creep -- "fixed args, offline" --> scanners["gitleaks, osv-scanner<br/>(optional)"]
   creep -- "CLI via os/exec, local endpoint only (sandbox, nightly scans)" --> docker["Docker / Podman<br/>(offline app build, internal run network,<br/>PoC runner, images pulled by the operator)"]
   base[("Baseline file<br/>--baseline, base commit in a PR")] --> creep
+  agent["Coding agent<br/>(may be prompt-injected)"] -- "MCP over stdio only (creep mcp, v0.3)" --> creep
+  clone[("Operator's git clone<br/>at a full commit SHA")] -- "creep recipe add (no fetch)" --> store[("~/.creep/recipes<br/>files + creep.lock")]
+  store -- "verified each scan" --> creep
+  docker -. "rootless Podman build only, after a canary" .-> mirror["Operator's mirror network<br/>(sandbox.mirror, v0.3)"]
   creep --> out[("Reports SARIF/JSON/MD<br/>run state JSONL, .creep/lock<br/>egress.log, payloads/<br/>.creep/bundles/")]
 ```
 
@@ -47,7 +51,7 @@ flowchart LR
   verify -.->|"PoC request"| gw
 ```
 
-Step 2 has no per-language code ([#265](https://github.com/sneakercreepers/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod`'s only direct dependency is `go.yaml.in/yaml/v3`.
+Step 2 has no per-language code ([#265](https://github.com/sneakercreepers/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
 
 A command model passes the tool canary at `creep doctor` and at every scan start; a reply that leaves files in the CLI's empty working directory is dropped. Each call runs in a private `<user cache>/creep/model/run-*` directory (never the system temp directory): every ancestor up to home must be a real directory others cannot write to, and empty `.env`, `.gemini/.env` and `.git` stop files end the CLIs' upward searches there (#229, ADR 0014 amended).
 
@@ -58,7 +62,7 @@ Arrows point from a package to what it may import. `planner` imports no internal
 ```mermaid
 flowchart BT
   subgraph L0["layer 0"]
-    exitcode; buildinfo; presets; gitindextest["gitindex/gitindextest"]
+    exitcode; buildinfo; presets; gitindextest["gitindex/gitindextest"]; bench["bench (v0.3)"]
   end
   subgraph L1["layer 1"]
     config; redact; gitindex; repofile
@@ -73,7 +77,7 @@ flowchart BT
     calibrate; planner; reader; discover
   end
   subgraph L5["layer 5"]
-    report; scanrun; sandbox
+    report; scanrun; sandbox; recipe
   end
   subgraph L6["layer 6"]
     verify; baseline; mcp["mcp (v0.3)"]
@@ -95,9 +99,10 @@ flowchart BT
   report --> state & config & buildinfo
   scanrun --> repofile
   sandbox --> repofile
+  recipe --> reader & models & gateway & redact
   verify --> sandbox & state & config
   baseline --> report
-  mcp --> report & state & config
+  mcp --> report & exitcode
   cli -->|"any lower layer (*)"| L6 & L5 & L4 & L3 & L2 & L1 & L0
   cmd --> cli
 ```
@@ -113,7 +118,7 @@ flowchart BT
 
 `state` takes an exclusive, non-blocking lock on `.creep/lock` in `NewRun` and `Resume`, held until `Run.Close` (`flock` on Unix, an unshared handle on Windows, standard library only; other platforms fail closed). A second run fails at once with `state.ErrLocked` (exit 2); the OS drops the lock when a process dies. `creep scan` takes the lock before it removes old reports (#160).
 
-Built in v0.2 for verification (#24, #25, ADR 0019, ADR 0020): the sandbox builds the app offline, starts the database and the app behind the canary, and runs each PoC from a pinned BusyBox runner on the run network. `verify` owns the closed templates, their rendering and every oracle; it starts no process and opens no connection (`Runner` is `*sandbox.Sandbox`). The CLI owns the wiring: it asks the model for a PoC through the gateway, runs it 5 times, applies the rate and writes the redacted bundle. `baseline` (#27, ADR 0022) sits beside it on layer 6 and imports only `report`. Not built yet: `mcp` (v0.3).
+Built in v0.2 for verification (#24, #25, ADR 0019, ADR 0020): the sandbox builds the app offline, starts the database and the app behind the canary, and runs each PoC from a pinned BusyBox runner on the run network. `verify` owns the closed templates, their rendering and every oracle; it starts no process and opens no connection (`Runner` is `*sandbox.Sandbox`). The CLI owns the wiring: it asks the model for a PoC through the gateway, runs it 5 times, applies the rate and writes the redacted bundle. `baseline` (#27, ADR 0022) sits beside it on layer 6 and imports only `report`. `mcp` was built in v0.3 (see below).
 
 ```mermaid
 sequenceDiagram
@@ -134,6 +139,66 @@ sequenceDiagram
   end
   cli->>sb: Close (containers, network, images)
 ```
+
+## Added in v0.3
+
+`bench` (layer 0) imports no internal package and reads only its embedded corpus; `recipe` (layer 5) gained the lock and source rules but still does no file I/O (the CLI owns the store); `mcp` (layer 6) imports only `report`, `exitcode` and the MCP SDK. Tools outside the product: `internal/tools/linkcheck` (link-time proof that no third-party code reaches the network or a process start, ADR 0027) and `internal/tools/benchgate` (bench regression gate).
+
+### MCP server (ADR 0027, #32)
+
+```mermaid
+sequenceDiagram
+  participant a as agent (untrusted)
+  participant m as mcp (SDK, IOTransport)
+  participant c as cli (Backend, scanDeps.forMCP)
+  a->>m: tools/call scan, findings or why (1 MiB cap)
+  m->>m: check args: 1-1000 report.ValidPath paths, report.ValidID, closed statuses, pages 1-200
+  m->>c: Backend scan, findings or why
+  c->>c: pr scan of the listed files: no sandbox, PoC, scanner, consent prompt,<br/>calibration run or state-key creation; writes only under .creep/
+  c-->>m: ScanRun, report.Finding
+  m-->>a: results, every path and error escaped (report.Visible) and bounded
+```
+
+Only stdio is linked: `make budget` exempts the SDK from the net and process reach checks only where `internal/mcp` imports it (`linkProven`), because `linkcheck` proves on every release binary that no third-party symbol reaches `net`, `net/http`, `net/rpc`, `net/smtp`, `os/exec`, `crypto/tls` or `os.StartProcess`.
+
+### Recipe install and lock (ADR 0028, #34)
+
+```mermaid
+flowchart LR
+  op["operator: git clone,<br/>git checkout --detach SHA"] --> add["creep recipe add<br/>github.com/o/r@SHA clone"]
+  add -->|".git is a directory; HEAD detached at SHA;<br/>origin is github.com/o/r; policy recipe_sources"| parse["recipe.Parse each recipes/*.json"]
+  parse --> write["~/.creep/recipes/o/r/SHA/*.json,<br/>then creep.lock (SHA-256 per file)"]
+  write --> scan["creep scan"]
+  scan -->|"Pin.Verify every file, Allowed,<br/>fixtures pass at the tier"| hint["reader HINT block<br/>(never the planner)"]
+  scan -->|"any fault"| x2(("exit 2, no model call"))
+```
+
+The scanned repository and `./creep.yaml` never add a source or a lock. Residual (ADR 0028): the clone's working tree is trusted, not re-hashed against the commit.
+
+### Build mirror (ADR 0029, #277)
+
+```mermaid
+flowchart LR
+  cfg["sandbox.mirror.bridge, .proxy<br/>(operator layers only)"] --> chk{"rootless Podman?<br/>network inspect: internal IPv4 bridge?<br/>canary: reaches itself, nothing public?"}
+  chk -->|yes| b["podman build --network=bridge<br/>+ proxy build arguments"]
+  chk -->|"no, or Docker (BuildKit)"| r["mirror_refused:<br/>verification unavailable, the scan goes on"]
+  b --> run["run phase unchanged:<br/>--network=none or the run network"]
+```
+
+### Bench and CI (ADR 0030, #35, #36)
+
+```mermaid
+flowchart LR
+  corpus[("internal/bench/corpus<br/>vulnerable and safe twins,<br/>disjoint from calibration")] --> bc["creep bench<br/>discover, planner, reader at S/M/L"]
+  bc -->|"--replay: embedded fixture"| pub[("docs/bench/results.json, results.md<br/>byte for byte")]
+  nightly["bench.yml job local<br/>nightly and dispatch, pinned Ollama model"] --> bc
+  cloud["bench.yml job cloud<br/>dispatch only, bench-cloud environment"] --> bc
+  bc --> res[("results artifact, 14 days")]
+  res --> gate["tools/benchgate<br/>recall, honesty, FP rate vs baseline.json, max drift 0.10"]
+  gate --> rel["release.yml job bench-gate<br/>blocks the release"]
+```
+
+`changes.yml`, a reusable workflow called by `ci.yml` and `codeql.yml`, runs `prcheck -ci-scope` from the base commit: when every changed path is prose that no check reads, the heavy jobs skip while required checks still report; a push to `main` or a failed classification runs everything (ADR 0018 amendment).
 
 ## Trust rules after the v0.1 pentest
 
@@ -158,6 +223,10 @@ flowchart LR
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.3 (2026-11-24, `7d5843c`)
+
+Version diff `v0.2.0..7d5843c`: 175 files, +9368/-167. Layers hold, no file over 400 lines, no Critical or High. Findings go to the release fix PR (no issues, by maintainer decision): Medium docs gaps (no §9 row and no ADR 0029 fitness line for the build mirror; `creep.lock` and the bench results JSON missing from §4; §6 matrix still at v0.2), and Lows: `tools/budget` past its 1803-line cap (1830), recipe store logic in `cli`, `benchgate` re-deriving the bench rates, the sandbox mirror set by a setter after `Open`. Automation candidates: a `make budget` check of the `tools/budget` size cap, and a test that every accepted ADR has a `Fitness function:` line.
 
 ### v0.2 (2026-11-22, `5d7d2cb`)
 
@@ -186,7 +255,7 @@ Which findings could become automated checks: unused layer allowances could be a
 
 ## Fitness functions
 
-[docs/architecture.md §9](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`). The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
+[docs/architecture.md §9](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
 
 ## Evolutionary architecture
 
