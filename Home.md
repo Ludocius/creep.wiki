@@ -6,7 +6,9 @@
 
 ## Status (2026-11-22)
 
-**[`v0.2.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.2.0) released (2026-11-22).** Every [v0.2](https://github.com/sneakercreepers/creep/milestone/2) issue is closed and the v0.2 release pentest findings are fixed (#307, #308, #311, #319). It is the current release; how to check it: [Install and verify](Install-and-verify). The previous release is [`v0.1.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.1.0) (2026-11-17). Every issue and PR: [v0.2 Progress](v0.2-Progress). Next: v0.3.
+**[`v0.3.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.3.0) released (2026-11-24).** Every [v0.3](https://github.com/sneakercreepers/creep/milestone/3) issue is closed and the v0.3 release pentest and architecture review findings are fixed (#330). It is the current release; how to check it: [Install and verify](Install-and-verify). Previous releases: [`v0.2.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.2.0) (2026-11-22) and [`v0.1.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.1.0) (2026-11-17). Every issue and PR: [v0.3 Progress](v0.3-Progress).
+
+v0.3.0 adds: the read-only **MCP server** `creep mcp` (#32, [ADR 0027](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0027-mcp-server.md)); **pinned recipe installs** with `creep recipe add` and `creep.lock` (#34, [ADR 0028](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md)); the public **`creep bench`** with safe twins, an honesty metric and a nightly run on a free local model that gates releases (#35, #36, [ADR 0030](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0030-creep-bench.md)); a **registry mirror** for the sandbox build, Podman only (#277, [ADR 0029](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0029-build-mirror.md)); guides [Writing recipes](Writing-recipes), [Using creep from an agent](Using-creep-from-an-agent) and [Sharing model results](Sharing-model-results) (#38).
 
 v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0017-language-agnostic-analysis.md)); the optional **sandbox** with offline app build, PoC verification 5 times against HEAD and `creep reproduce` (#21–#25), which needs Docker Engine >= 25.0.2 with runc >= 1.1.12, or Podman with Buildah >= 1.35.3 and runc >= 1.1.12 or crun >= 1.4.4 (#311); **`--mode pr|nightly`** (#28), **`--baseline`** and `creep accept` (#27), **`--changed`** (#26), **`--stability N`** (#37, [ADR 0024](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0024-discovery-stability.md)); **`creep recipe new|lint|test`** (#309, [ADR 0025](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0025-recipes.md)); the **GitHub Action** (#29). The `codex` preset stays unverified: its flags were checked with codex-cli 0.171.0, but `apply_patch` cannot be switched off and probes host files (#272, #316). Commits on `main` must be signed ([ADR 0026](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0026-signed-commits.md), #313). Live tracking: [Roadmap project](https://github.com/orgs/sneakercreepers/projects/1).
 
@@ -16,7 +18,7 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 |---|---|
 | **v0.1** (released: `v0.1.0`) | `scan`, `why`, `estimate`, `--stats`, `doctor`; Python (Flask, FastAPI) and JS/TS (Express) via static analysis, replaced in v0.2; calibration, planner, reader; HTTP and command contracts with tool canary and presets; redaction, gateway, `egress.log`; gitleaks and osv-scanner offline; SARIF, JSON, Markdown; protection tests; signed release workflow |
 | **v0.2** (released: `v0.2.0`) | Language-agnostic analysis (#265); sandbox runtime, run network, synthetic database and canary, offline build, PoC verification and `creep reproduce` (#21–#25), minimum engine versions (#311); `--changed` (#26), baseline and accepted risks (#27), gate per mode and nightly scan (#28), GitHub Action (#29), guides (#31), `--stability N` (#37); coverage gaps (#213, #214), scan deadline (#260), redaction, gateway and config hardening; preset policy (#229, #258, #272); signed commits (#49) |
-| v0.3 (next) | Read-only MCP server (#32), installing pinned recipes (#34; format and `creep recipe` already built, #33), public `creep-bench` (#35, #36), registry mirror for the app build (#277), recipe, MCP and model results guides (#38) |
+| **v0.3** (released: `v0.3.0`) | Read-only MCP server (#32), recipes and pinned installs with `creep.lock` (#33, #34), public `creep bench` and nightly bench CI with a release gate (#35, #36), registry mirror for the app build (#277), recipe, MCP and model results guides (#38); release review fixed (#330) |
 | v1.0 and later | HTML report; differential verification (v2); suggested fixes with an oracle (v3) |
 
 ## Guides (v0.2, `main`)
@@ -30,7 +32,7 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 
 ## Contributor guides (v0.3)
 
-These describe `main`; `creep recipe add`, `creep mcp` and `creep bench` ship with v0.3 (until then, `go install github.com/sneakercreepers/creep/cmd/creep@main`).
+`creep recipe add`, `creep mcp` and `creep bench` ship in `v0.3.0`.
 
 - [Writing recipes](Writing-recipes): write, lint and test a recipe with your model, then install it pinned to a commit with `creep recipe add` and `creep.lock` (#33, #34)
 - [Using creep from an agent (MCP)](Using-creep-from-an-agent): register `creep mcp` in Claude Code or any MCP client; its read-only tools `scan`, `findings` and `why` (#32)

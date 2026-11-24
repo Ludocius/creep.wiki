@@ -1,4 +1,4 @@
-**[Home](Home)** · Current release: [`v0.2.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.2.0)
+**[Home](Home)** · Current release: [`v0.3.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.3.0)
 
 Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [FAQ](FAQ)
 
@@ -7,9 +7,10 @@ Contributing: [Writing recipes](Writing-recipes) · [Using creep from an agent (
 1. [Architecture](Architecture)
 2. [v0.1 Progress](v0.1-Progress)
 3. [v0.2 Progress](v0.2-Progress)
-4. [Decisions](Decisions)
-5. [Development Workflow](Development-Workflow)
-6. [Install and verify](Install-and-verify)
-7. [Nightly scan](Nightly-scan)
+4. [v0.3 Progress](v0.3-Progress)
+5. [Decisions](Decisions)
+6. [Development Workflow](Development-Workflow)
+7. [Install and verify](Install-and-verify)
+8. [Nightly scan](Nightly-scan)
 
 [Repository](https://github.com/sneakercreepers/creep) · [Roadmap](https://github.com/orgs/sneakercreepers/projects/1)
