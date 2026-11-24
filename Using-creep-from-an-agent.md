@@ -1,7 +1,7 @@
 # Using creep from an agent (MCP)
 
 > [!IMPORTANT]
-> **Requires the release that includes #32.** `creep mcp` is in review in [PR #323](https://github.com/sneakercreepers/creep/pull/323) ([ADR 0027](https://github.com/sneakercreepers/creep/blob/feat/32-mcp/docs/adr/0027-mcp-server.md), Proposed). No released version has it yet, and details on this page may change before it merges. If this page and the README disagree, the README wins.
+> **Versions.** `creep mcp` is on `main` since #32 ([PR #323](https://github.com/sneakercreepers/creep/pull/323), [ADR 0027](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0027-mcp-server.md)) and ships with v0.3; `v0.2.0` does not have it (`creep help` lists `mcp` when yours does). Until v0.3 is released, install from `main`: `go install github.com/sneakercreepers/creep/cmd/creep@main`. If this page and the [README](https://github.com/sneakercreepers/creep#mcp-server) disagree, the README wins.
 
 `creep mcp` lets a coding agent (Claude Code, an IDE agent, any MCP client) call creep as a tool over the Model Context Protocol, on stdio only. creep opens no socket for it: the agent starts `creep mcp` as a child process and talks over its stdin and stdout.
 
@@ -31,8 +31,11 @@ Start it from the repository root. In an MCP client config:
 With Claude Code, from the repository root:
 
 ```sh
-claude mcp add creep -- creep mcp
+claude mcp add creep -- creep mcp                    # for you, in this project
+claude mcp add --scope project creep -- creep mcp    # shared with the team in .mcp.json
 ```
+
+The client starts the server in its working directory, and that directory is the repository creep scans: `findings` and `why` read its `.creep/report.json`, so keep `json` in `report.formats` (it is there by default). Global flags such as `--config <path>` go in `args` next to `mcp`. To check the server by hand, run `creep mcp` in a terminal: it waits for JSON-RPC on stdin and exits when stdin closes (Ctrl-D; Ctrl-Z then Enter on Windows).
 
 `creep mcp` refuses `--mode nightly`, `--record` and `--recalibrate`, and the per-command rules refuse `--changed`, `--stability`, `--baseline` and `--baseline-write`.
 
@@ -45,6 +48,8 @@ claude mcp add creep -- creep mcp
 | `why` | `id` of a finding | its evidence (line ranges), stability and note, as `creep why` |
 
 Each finding has `id`, `class`, `status`, `path`, `line` and, when set, `confidence`, `reason`, `partial`, `suppressed`. Statuses and exit codes are those of the CLI ([Verification statuses](Verification-statuses)): an exit code 4 means the scan is incomplete, not clean.
+
+A refused call comes back as a tool error the agent can read, not a crash: for example `findings: no scan report in this directory (run creep scan with json in report.formats)` before any scan, or a `scan` refusal until step 1 has been done.
 
 A typical agent loop: after editing, call `scan` with the files it changed, then `why` for each `probable` finding, and show the evidence to its user.
 

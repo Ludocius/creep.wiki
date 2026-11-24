@@ -2,12 +2,12 @@
 
 A recipe teaches creep about one kind of sink: a hint for the model and two fixtures, one vulnerable and one safe, that prove the hint works with your model. Recipes are JSON data, never code. The rules behind them: [ADR 0025](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0025-recipes.md) (format and trust) and [ADR 0028](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md) (installing pinned recipes). If this page and the README disagree, the README wins.
 
-**Versions.** `creep recipe new|lint|test` are in `v0.2.0`. `creep recipe add`, `creep.lock` and scans that use installed recipes need the release that includes #34; until it is out, install from `main`: `go install github.com/sneakercreepers/creep/cmd/creep@main`.
+**Versions.** `creep recipe new|lint|test` are in `v0.2.0`. `creep recipe add`, `creep.lock` and scans that use installed recipes are on `main` since #34 and ship with v0.3; until v0.3 is released, install from `main`: `go install github.com/sneakercreepers/creep/cmd/creep@main`.
 
 ## 1. Before you start
 
 - A model configured in **your** config (`~/.creep/config.yaml`), as in the [Quickstart](Quickstart). `creep recipe test` sends the recipe's hint and its two fixtures, redacted, to that model, and calibrates it first if no calibration is cached.
-- The first send to an endpoint asks for consent on the terminal (`[y/N]`). Run `recipe test` from a terminal the first time; in CI, consent comes only from the org policy's `consent` list.
+- The first send to an endpoint asks for consent on the terminal (`[y/N]`). Run `recipe test` from a terminal the first time: without one (a pipe, CI) the prompt declines on its own and the test exits 2 with `no consent to send code to this endpoint; nothing was sent`. In CI, consent comes only from the org policy's `consent` list (`consent: ["<endpoint>"]` in the file `CREEP_POLICY` names). The endpoint is the URL for an HTTP model, or `command://<program>-<hash>` for a model CLI; `recipe test` prints it on its first line.
 - Git, if you want to publish the recipe for others (step 5).
 
 Recipes never come from the repository you scan: creep reads only the file you name, and scans read only what you installed under `~/.creep/recipes`.
@@ -74,13 +74,15 @@ creep recipe lint recipes/python-subprocess-shell.json   # format only, no model
 creep recipe test recipes/python-subprocess-shell.json   # both fixtures through your model
 ```
 
-Expected output (the second line names your model):
+Expected output, here with Claude Haiku through `claude -p` as a model CLI (the second line names your model's endpoint, the last your model's calibrated tier):
 
 ```text
 recipe python-subprocess-shell-true: valid (command_injection); its fixtures are not checked yet: run creep recipe test recipes/python-subprocess-shell.json
-recipe test: sends the recipe's hint and its two fixtures, redacted, to <your model endpoint>
-recipe python-subprocess-shell-true: loaded at tier S: the vulnerable fixture was flagged and the safe fixture was clean
+recipe test: sends the recipe's hint and its two fixtures, redacted, to the model command claude at command://claude-10154e3465d165d6
+recipe python-subprocess-shell-true: loaded at tier M: the vulnerable fixture was flagged and the safe fixture was clean
 ```
+
+The first `recipe test` with a model calibrates it first, which takes minutes (about 13 with a model CLI); later runs reuse the cached calibration for 30 days and take a few calls. Run state and the calibration cache go to `.creep/` in the current directory, which creep keeps out of git with its own `.gitignore`.
 
 | Exit | `recipe test` means | What to do |
 |---|---|---|
@@ -109,7 +111,11 @@ git -C recipe-src checkout --detach <40-hex commit sha>
 creep recipe add github.com/<owner>/<repo>@<40-hex commit sha> recipe-src
 ```
 
-`add` refuses a branch, tag, short or upper-case SHA (exit 2), a clone whose `HEAD` is not that commit detached, or whose `origin` is not that repository (`https://github.com/...`, `git@github.com:...` or `ssh://git@github.com/...`). It checks every recipe file with `lint`'s rules, copies them to `~/.creep/recipes/<owner>/<repo>/<commit>/` and pins each file's SHA-256 in `~/.creep/recipes/creep.lock`. Installing the same source again replaces its pin.
+`add` refuses a branch, tag, short or upper-case SHA (exit 2), a clone whose `HEAD` is not that commit detached, or whose `origin` is not that repository (`https://github.com/...`, `git@github.com:...` or `ssh://git@github.com/...`). The clone must be a plain clone with a `.git` directory: a git worktree or submodule (a `.git` file) is refused. creep runs no git command; it reads `.git/HEAD` and `.git/config` itself. It checks every recipe file with `lint`'s rules, copies them to `~/.creep/recipes/<owner>/<repo>/<commit>/` and pins each file's SHA-256 in `~/.creep/recipes/creep.lock`. Installing the same source again replaces its pin. On success it prints:
+
+```text
+recipe: installed 1 recipe files from github.com/<owner>/<repo>@<commit> into ~/.creep/recipes and pinned them in creep.lock; each scan checks their checksums, then their fixtures with the model, before using them
+```
 
 From then on, every `creep scan` checks each installed file against `creep.lock` and runs its fixtures through your model before discovery:
 

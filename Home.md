@@ -30,9 +30,11 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 
 ## Contributor guides (v0.3)
 
-- [Writing recipes](Writing-recipes): write, lint and test a recipe with your model, then install it pinned to a commit (`creep recipe add` needs the release with #34)
-- [Using creep from an agent (MCP)](Using-creep-from-an-agent): `creep mcp` and its read-only tools; requires the release that includes #32
-- [Sharing model results](Sharing-model-results): draft; the format comes from `creep bench` (#35)
+These describe `main`; `creep recipe add`, `creep mcp` and `creep bench` ship with v0.3 (until then, `go install github.com/sneakercreepers/creep/cmd/creep@main`).
+
+- [Writing recipes](Writing-recipes): write, lint and test a recipe with your model, then install it pinned to a commit with `creep recipe add` and `creep.lock` (#33, #34)
+- [Using creep from an agent (MCP)](Using-creep-from-an-agent): register `creep mcp` in Claude Code or any MCP client; its read-only tools `scan`, `findings` and `why` (#32)
+- [Sharing model results](Sharing-model-results): run `creep bench` with your model or copy your calibration table; what is safe to share and where (#35)
 
 ## Pages
 
