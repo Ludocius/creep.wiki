@@ -55,7 +55,7 @@ Replace the template with your own class of sink. A complete example, Python com
 | Field | Rules |
 |---|---|
 | `version` | `1` |
-| `id` | your recipe's name |
+| `id` | your recipe's name: 2 to 63 bytes of `a-z`, `0-9` and `-`, starting with a letter or digit |
 | `class` | one of `sql_injection`, `command_injection`, `path_traversal`, `ssrf`, `template_injection`, `nosql_injection` |
 | `applies_to` | file extensions the hint is used for, such as `[".py"]` |
 | `sources`, `sinks` | lexical signatures: 2 to 64 bytes of printable ASCII, at most 16 each. The fixture's `source_line` must contain one of `sources` and its `sink_line` one of `sinks` |
@@ -74,7 +74,7 @@ creep recipe lint recipes/python-subprocess-shell.json   # format only, no model
 creep recipe test recipes/python-subprocess-shell.json   # both fixtures through your model
 ```
 
-Expected output, here with Claude Haiku through `claude -p` as a model CLI (the second line names your model's endpoint, the last your model's calibrated tier):
+Expected output. This run used a model CLI set by hand in the config, not a preset: `model: {contract: command, run: 'claude -p --model haiku --tools "" --strict-mcp-config --output-format text'}`. The second line names your model and its endpoint; with a preset it also says `(preset <name>)`, as in `the model command claude (preset claude-code) at command://claude-...`. The last line names your model's calibrated tier:
 
 ```text
 recipe python-subprocess-shell-true: valid (command_injection); its fixtures are not checked yet: run creep recipe test recipes/python-subprocess-shell.json
@@ -97,7 +97,7 @@ creep recipe test --record recipes/python-subprocess-shell.json
 creep recipe test --replay recipes/python-subprocess-shell.json   # no model call
 ```
 
-A replay with no recorded answer fails, and a replay still needs the same model config (for a model CLI, the program must still be on `PATH`, though it is not run). Any change to the recipe changes the request, so record again after editing.
+A replay with no recorded answer exits 3 (a model error: nothing is sent), and a replay still needs the same model config (for a model CLI, the program must still be on `PATH`, though it is not run). Any change to the recipe changes the request, so record again after editing.
 
 A recipe that passes with one model can fail with another. Say in your PR or README which models and tiers you tested.
 
@@ -135,4 +135,4 @@ An empty list allows none. Only the policy can set it; a user config or `creep.y
 
 ## 6. Share it
 
-Propose a recipe with the [Recipe proposal](https://github.com/sneakercreepers/creep/issues/new?template=5-recipe_proposal.yml) issue form: the class or CWE, the language and frameworks, the recipe JSON, and the `recipe test` output with the model and tier it ran on. To share how a model does on recipes or calibration, see [Sharing model results](Sharing-model-results).
+Propose a recipe with the [Recipe proposal](https://github.com/sneakercreepers/creep/issues/new?template=5-recipe_proposal.yml) issue form: the class or CWE, the language and frameworks, the recipe JSON, and the `recipe test` output with the model and tier it ran on. Drop the endpoint from its first line before you post it: it can name an internal host. To share how a model does on recipes or calibration, see [Sharing model results](Sharing-model-results).

@@ -49,7 +49,7 @@ calibration: model "<name>" · tier M · calibrated 2026-11-24 (seed 1234, task 
 
 The report's **Coverage by class** table in `.creep/report.md` (`coverage.classes` in `.creep/report.json`: `detected`, `tasks`, `ci_low`, `ci_high`) holds the per-class calibration score and its 95% Wilson interval. Those numbers come from tasks creep generates; they hold no code of yours. Copy that table, not the rest of the report. Without a repository of your own to scan, run `creep scan` in a small directory with one source file you wrote for the purpose.
 
-For a recipe, the `creep recipe test` output and the tier it ran at ([Writing recipes](Writing-recipes)).
+For a recipe, the `creep recipe test` output and the tier it ran at ([Writing recipes](Writing-recipes)), without the endpoint on its first line.
 
 ## 3. What is safe to share
 
@@ -58,7 +58,7 @@ For a recipe, the `creep recipe test` output and the tier it ran at ([Writing re
 | `bench-results.json` or the Markdown `creep bench` prints: model contract and name, corpus hash, counts and rates. It holds no endpoint and no code but the embedded corpus | `egress.log`: it holds every request body, which for a scan is your redacted code |
 | The calibration line and the Coverage by class table | Findings, evidence, paths, `creep why` output or whole reports of a private repository |
 | `creep version`, the model, its version and where it runs; hardware for a local model | API keys, tokens, endpoint URLs with credentials or internal host names |
-| `creep recipe test` output | The `bench-fixture.json` that `creep bench --record` writes: it records your endpoint URL and every reply; maintainers publish one only after review |
+| `creep recipe test` output, with the endpoint on its first line removed (it can name an internal host) | The `bench-fixture.json` that `creep bench --record` writes: it records your endpoint URL and every reply; maintainers publish one only after review |
 
 Redaction removes secrets before any model call, but it does not make your source code public data: only creep's own corpus and calibration tasks are.
 
