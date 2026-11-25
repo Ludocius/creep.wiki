@@ -28,16 +28,18 @@ Or an HTTP API: `model: { contract: openai, endpoint: "https://<host>/v1", name:
 From the repository root:
 
 ```sh
+creep init             # optional: write a commented-out ./creep.yaml for the project (never overwrites)
 creep config explain   # every effective value and its layer, then the scan mode and gate
 creep doctor           # the model (tool canary for a model CLI) and the sandbox runtime
 creep estimate         # calls, tokens and time of a scan, without calling a model
 creep scan             # pr mode; reports in .creep/ (report.json, report.md, report.sarif)
 creep why <id>         # the evidence behind one finding
+creep resume <run>     # continue an interrupted scan (same settings, files and tier; finished steps are not sent again)
 ```
 
 The first send to an endpoint asks for your consent (in CI only the policy's consent list grants it). Each finding is `verified`, `probable`, `discarded` or `not_evaluated` ([Verification statuses](Verification-statuses)). Exit codes: 0 ok, 1 gate, 2 usage or config, 3 model or sandbox, 4 incomplete.
 
-Useful v0.2 options:
+Useful options:
 
 | Option | What it does |
 |---|---|
@@ -46,6 +48,7 @@ Useful v0.2 options:
 | `creep accept <id> --expires 90d --reason "..."` | record a finding as an accepted risk |
 | `--mode nightly` | the nightly gate; verifies findings when the sandbox is on |
 | `--stability 3` | send each discovery batch and hypothesis 3 times (1 to 5); a probable finding seen in fewer runs is labeled `unstable discovery: seen in 2 of 3 runs`; never changes the gate, costs about 3x the calls |
+| `creep resume <run>` | continue a killed or interrupted scan from `.creep/`; any changed setting, `model.env` value, baseline, file or tier is refused with exit 2 before anything is sent; the budget and deadline carry over (v0.4, ADR 0032) |
 | `budget.max_seconds` (config) | scan deadline, default 7200 s; past it the run ends incomplete (exit 4) |
 
 All of them: [CI with the Action](CI-with-the-Action).
