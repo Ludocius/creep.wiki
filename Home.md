@@ -22,7 +22,7 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 | **v0.2** (released: `v0.2.0`) | Language-agnostic analysis (#265); sandbox runtime, run network, synthetic database and canary, offline build, PoC verification and `creep reproduce` (#21–#25), minimum engine versions (#311); `--changed` (#26), baseline and accepted risks (#27), gate per mode and nightly scan (#28), GitHub Action (#29), guides (#31), `--stability N` (#37); coverage gaps (#213, #214), scan deadline (#260), redaction, gateway and config hardening; preset policy (#229, #258, #272); signed commits (#49) |
 | **v0.3** (released: `v0.3.0`) | Read-only MCP server (#32), recipes and pinned installs with `creep.lock` (#33, #34), public `creep bench` and nightly bench CI with a release gate (#35, #36), registry mirror for the app build (#277), recipe, MCP and model results guides (#38); release review fixed (#330) |
 | **v0.4** (released: `v0.4.0`) | `creep init` (#334), `creep resume` continuation (#335), codex checked with a ChatGPT login and `gemini` verified with an AI Studio key (#333, #338); release review fixed (#342) |
-| v1.0 and later | HTML report; differential verification (v2); suggested fixes with an oracle (v3) |
+| v0.5 (in progress) | Homebrew tap and Scoop bucket published by the release workflow (#344, #346, [ADR 0033](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0033-package-managers.md)) |
 
 ## Guides (v0.2, `main`)
 
