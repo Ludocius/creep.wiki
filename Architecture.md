@@ -242,6 +242,30 @@ sequenceDiagram
 
 Any difference refuses with exit 2 and nothing sent. Residuals (threat model R27): `egress.log` is unsigned, the cut call's time is not counted, and a cut call is charged twice.
 
+## Added in v0.5
+
+No layer or Go package change in the product; one new tool package, `internal/tools/releasescripts`, runs the push script against a fake `gh`.
+
+### Package-manager publish path (ADR 0033, #346, #349)
+
+```mermaid
+flowchart LR
+  t["signed v* tag on main"] --> g["bench-gate + ancestry"]
+  g --> e1{{"release environment<br/>maintainer approval"}}
+  e1 --> r["release job: goreleaser builds archives,<br/>checksums.txt, cask, manifest (skip_upload)"]
+  r --> s["cosign signature, SBOM, provenance<br/>draft, verify, publish"]
+  s --> e2{{"release environment<br/>second approval"}}
+  e2 --> p["package-repos job: fresh runner, contents: read,<br/>only holder of PACKAGE_REPOS_TOKEN"]
+  p --> v["cosign verify-blob checksums.txt<br/>url/hash/version bound to the tag<br/>refuse a downgrade"]
+  v --> tap["sneakercreepers/homebrew-tap<br/>Casks/creep.rb"]
+  v --> bucket["sneakercreepers/scoop-bucket<br/>bucket/creep.json"]
+  tap --> u["brew / scoop users: SHA-256 only"]
+  bucket --> u
+  pr["pull request"] -.->|"dry-run: snapshot, no secrets"| r
+```
+
+Both repos refuse deletion and force-push. A prerelease tag or a missing token skips the push; a failed push is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5).
+
 ## Trust rules after the v0.1 pentest
 
 The release pentest fixes ([#231](https://github.com/sneakercreepers/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
@@ -267,6 +291,10 @@ flowchart LR
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.5 (2026-11-25, `9863f4e`)
+
+Version diff `v0.4.0..9863f4e`: 10 files, +293/-8. Layers hold, no Go product change, no Critical or High. Every finding is fixed in [#349](https://github.com/sneakercreepers/creep/pull/349). Medium: A1 (the push script's fail-closed cases lived in a non-required job; now `tools/releasescripts` in `protections`), A2 (the token test was not a listed protection and had no broken fixtures). Low: duplicated pin check, hard-coded pin counts, a spoofable committer signal, stale threat-model status. Pentest: the token shared a runner with the build tools (R1, now its own job), no downgrade guard (R2), pins not bound to URL and version (R4), the rendered cask unchecked (R5). Automation added: the script tests and a table of broken workflows for the token check.
 
 ### v0.4 (2026-11-24, `ac8f140`)
 

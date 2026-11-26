@@ -14,17 +14,17 @@ This builds from source through the Go module proxy and checksum database, so th
 
 ## From the GitHub release
 
-Download your archive (linux, darwin, windows · amd64, arm64), `checksums.txt` and `checksums.txt.sigstore.json` from [Releases](https://github.com/sneakercreepers/creep/releases). The current one is [`v0.4.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.4.0).
+Download your archive (linux, darwin, windows · amd64, arm64), `checksums.txt` and `checksums.txt.sigstore.json` from [Releases](https://github.com/sneakercreepers/creep/releases). The current one is [`v0.5.1`](https://github.com/sneakercreepers/creep/releases/tag/v0.5.1).
 
-Verify before running it, with cosign v3+ and the GitHub CLI ([SECURITY.md](https://github.com/sneakercreepers/creep/blob/main/SECURITY.md#verifying-a-release)). For `v0.4.0` on linux/amd64:
+Verify before running it, with cosign v3+ and the GitHub CLI ([SECURITY.md](https://github.com/sneakercreepers/creep/blob/main/SECURITY.md#verifying-a-release)). For `v0.5.1` on linux/amd64:
 
 ```sh
 cosign verify-blob \
-  --certificate-identity 'https://github.com/sneakercreepers/creep/.github/workflows/release.yml@refs/tags/v0.4.0' \
+  --certificate-identity 'https://github.com/sneakercreepers/creep/.github/workflows/release.yml@refs/tags/v0.5.1' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --bundle checksums.txt.sigstore.json checksums.txt
 sha256sum --check --ignore-missing checksums.txt   # macOS: shasum -a 256 --check --ignore-missing checksums.txt
-gh attestation verify creep_0.4.0_linux_amd64.tar.gz \
+gh attestation verify creep_0.5.1_linux_amd64.tar.gz \
   --repo sneakercreepers/creep \
   --signer-workflow sneakercreepers/creep/.github/workflows/release.yml
 ```
@@ -33,7 +33,7 @@ A certificate or attestation naming any other workflow, ref or repository means 
 
 ## With Homebrew or Scoop
 
-From v0.5.0 the release workflow also publishes a Homebrew cask (macOS and Linux, amd64 and arm64) and a Scoop manifest (Windows, amd64 and arm64):
+The release workflow also publishes a Homebrew cask (macOS and Linux, amd64 and arm64) and a Scoop manifest (Windows, amd64 and arm64):
 
 ```sh
 brew install sneakercreepers/tap/creep

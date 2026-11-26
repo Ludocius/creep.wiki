@@ -9,6 +9,7 @@ Contributing: [Writing recipes](Writing-recipes) · [Using creep from an agent (
 3. [v0.2 Progress](v0.2-Progress)
 4. [v0.3 Progress](v0.3-Progress)
 5. [v0.4 Progress](v0.4-Progress)
+6. [v0.5 Progress](v0.5-Progress)
 6. [Decisions](Decisions)
 7. [Development Workflow](Development-Workflow)
 8. [Install and verify](Install-and-verify)
