@@ -56,7 +56,7 @@ Replace the template with your own class of sink. A complete example, Python com
 |---|---|
 | `version` | `1` |
 | `id` | your recipe's name: 2 to 63 bytes of `a-z`, `0-9` and `-`, starting with a letter or digit |
-| `class` | one of `sql_injection`, `command_injection`, `path_traversal`, `ssrf`, `template_injection`, `nosql_injection` |
+| `class` | one of `sql_injection`, `command_injection`, `path_traversal`, `ssrf`, `template_injection`, `nosql_injection`, and from v0.6 `code_injection` (code evaluated from a string: `eval(`, `new Function(`, CWE-94) and `insecure_deserialization` (objects decoded from bytes: `pickle.loads(`, `unserialize(`, CWE-502). From v0.6 a finding at an eval or deserialization sink carries one of those two classes, not `command_injection` ([ADR 0034](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0034-classes-not-looked-for.md)), so a `command_injection` recipe for such a sink never gets its hint used: `recipe lint` warns and names the class to set. Neither class takes a `poc` |
 | `applies_to` | file extensions the hint is used for, such as `[".py"]` |
 | `sources`, `sinks` | lexical signatures: 2 to 64 bytes of printable ASCII, at most 16 each. The fixture's `source_line` must contain one of `sources` and its `sink_line` one of `sinks` |
 | `hint` | at most 400 bytes and 8 lines of printable ASCII. It is shown to the model as data, never as an instruction: describe the dangerous flow and what makes it safe; do not tell the model what to answer |
