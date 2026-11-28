@@ -15,7 +15,9 @@ creep bench --replay                 # the published numbers, as Markdown
 creep bench --replay --format json   # the same as results JSON (schema_version 1)
 ```
 
-These are the [published numbers](https://github.com/sneakercreepers/creep/blob/main/docs/bench/results.md). Their replies are synthesized (`"synthesized": true`): an oracle answered every call, so they measure creep's pipeline, not a model. A live run with your model is what is worth sharing:
+These are the [published numbers](https://github.com/sneakercreepers/creep/blob/main/docs/bench/results.md). Since [#356](https://github.com/sneakercreepers/creep/issues/356) (on `main` once [#382](https://github.com/sneakercreepers/creep/pull/382) merges; [ADR 0038](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0038-live-replay-fixtures.md)) they are a live recording (`"synthesized": false`) of one weak model: the nightly bench's digest-pinned `qwen2.5-coder:1.5b` (`creep-bench-qwen2.5-coder-1.5b-d7372fd82851`, Ollama on a CPU runner), recorded 2026-11-28 in [run 46103486289](https://github.com/sneakercreepers/creep/actions/runs/46103486289). Calibration finds it unfit (`below_chance`, 13 of 64) at tier S; with each tier forced it finds 10 of 12 planted vulnerabilities but flags 11 of 12 safe twins at S and 10 of 12 at M and L. Live replies vary between runs of the same pinned model; the committed run is the reviewed one.
+
+Which other replay fixtures are live: the reader's tier-S replies, the small-model discovery batch and one calibration, from the same run. The reader's tier-M and tier-L replies and the seed-1 calibration fixtures are still synthesized from ground truth (each fixture's `provenance.json` says which); a larger pinned model for M and L is [#355](https://github.com/sneakercreepers/creep/issues/355). A live run with a fit model is what is worth sharing:
 
 ```sh
 mkdir bench-run && cd bench-run
