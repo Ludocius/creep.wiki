@@ -44,10 +44,13 @@ A rate over nothing is `null` (shown as `none`). The `corpus.sha256` names the e
 Every scan calibrates the model per class (cached 30 days; `--recalibrate` forces a new run) and prints the line that makes results comparable:
 
 ```text
-calibration: model "<name>" · tier M · calibrated 2026-11-24 (seed 1234, task set 0123456789ab, prompts v1)
+calibration: model "<name>" · tier M · calibrated 2026-11-27 (seed 1234, task set 0123456789ab, prompts v2)
+calibration scope: calibration measures following data from an input to a sink on language-neutral pseudocode tasks, not knowledge of the repository's languages
 ```
 
-The report's **Coverage by class** table in `.creep/report.md` (`coverage.classes` in `.creep/report.json`: `detected`, `tasks`, `ci_low`, `ci_high`) holds the per-class calibration score and its 95% Wilson interval. Those numbers come from tasks creep generates; they hold no code of yours. Copy that table, not the rest of the report. Without a repository of your own to scan, run `creep scan` in a small directory with one source file you wrote for the purpose.
+From v0.6 ([#358](https://github.com/sneakercreepers/creep/issues/358), ADR 0037) the tasks are language-neutral pseudocode and the line reads `prompts v2`; a result with `prompts v1` was measured on the earlier Python and JavaScript set and is not comparable.
+
+The report's **Coverage by class** table in `.creep/report.md` (`coverage.classes` in `.creep/report.json`: `detected`, `tasks`, `ci_low`, `ci_high`) holds the per-class calibration score and its 95% Wilson interval. Treat per-class scores as indicative: the interval assumes independent tasks, but each class's 8 tasks come from 2 templates, so only the overall fitness floor and the tier are decisions. Those numbers come from tasks creep generates; they hold no code of yours. Copy that table, not the rest of the report. Without a repository of your own to scan, run `creep scan` in a small directory with one source file you wrote for the purpose.
 
 For a recipe, the `creep recipe test` output and the tier it ran at ([Writing recipes](Writing-recipes)), without the endpoint on its first line.
 
