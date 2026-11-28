@@ -1,6 +1,6 @@
 **[Home](Home)** · Current release: [`v0.4.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.4.0)
 
-Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [FAQ](FAQ)
+Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [Local models](Local-models) · [FAQ](FAQ)
 
 Contributing: [Writing recipes](Writing-recipes) · [Using creep from an agent (MCP)](Using-creep-from-an-agent) · [Sharing model results](Sharing-model-results)
 
