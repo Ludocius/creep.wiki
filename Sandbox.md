@@ -41,7 +41,7 @@ Only `creep scan --mode nightly` (or a GitHub Actions `schedule` event) and `cre
 | the `docker` or `podman` CLI | host, started only by `internal/sandbox`, fixed argv, no shell, filtered environment | local socket or named pipe only |
 | the app build | the container engine's builder, from the repository's own root compose file or `Dockerfile` | `--network=none`; base images must already be local |
 | the app | a container on the run's internal network `creep-<run>`, as `app` | internal network only, no published port |
-| the synthetic database | a PostgreSQL container on the same network, as `db`, seeded only from the project's SQL migrations, data on tmpfs, synthetic credentials | internal network only |
+| the synthetic database | a PostgreSQL container on the same network, as `db`, starts empty (since v0.6, #364), data on tmpfs, synthetic credentials | internal network only |
 | the network canary | a BusyBox container, before every PoC batch and before the database starts | must fail to reach a public IP and resolve a public name, or the run aborts |
 | PoC requests | a BusyBox runner container that sends creep's rendered request bytes with `nc` to `app:<port>` | internal network only |
 | the database marker lookup | a `psql` client container with a fixed query | internal network only |
@@ -52,7 +52,7 @@ What never happens: model output is never executed, on the host or anywhere (inv
 
 **The build** is the repository's code, so it is treated as hostile: offline (`--network=none`, no pull, no build arguments, secrets or SSH), a staged context without `.env` files, `.git` or credential files, a 15-minute timeout, and a compose file or Dockerfile feature that could escape (privileged or host-network services, host volumes, remote contexts, build secrets, `ADD` of a URL, a `# syntax=` frontend) refuses the build. A refused or failed build is *verification unavailable*, never a failed scan. Residual: build steps run with the builder's defaults (root in the build container, no creep resource limits), bounded only by the timeout.
 
-The app must declare its port with `EXPOSE`, or verification is unavailable (`no_port`). The run's database is PostgreSQL; creep gives the app no database URL, so a marker PoC verifies only if the app reaches `db:5432` from its own configuration.
+The app must declare its port with `EXPOSE`, or verification is unavailable (`no_port`). The run's database is PostgreSQL and starts empty. Since v0.6 (#364, #374) the app gets creep's synthetic settings (`DATABASE_URL`, `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`) as environment variables and as a read-only `.env` mounted in its working directory, never on a container command line. The app sets up its own schema: a root compose `migrate` service with a `command` list (`["python", "migrate.py"]`, `["alembic", "upgrade", "head"]`) runs once in the built app image, with the same hardening, after the database is ready and before the app starts; `.sql` files no longer seed it by themselves. The `Live verify` workflow checks this nightly on `testdata/apps/flaskpg` (Flask and PostgreSQL, offline wheels): its SQL injection and path traversal must verify 5 of 5 and its safe twin nothing.
 
 ## Isolation levels
 

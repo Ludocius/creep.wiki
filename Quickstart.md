@@ -30,7 +30,7 @@ From the repository root:
 ```sh
 creep init             # optional: write a commented-out ./creep.yaml for the project (never overwrites)
 creep config explain   # every effective value and its layer, then the scan mode and gate
-creep doctor           # the model (tool canary for a model CLI) and the sandbox runtime
+creep doctor           # tool canary for a model CLI, two synthetic model probes (schema and canary, context size), the sandbox runtime
 creep estimate         # calls, tokens and time of a scan, without calling a model
 creep scan             # pr mode; reports in .creep/ (report.json, report.md, report.sarif)
 creep why <id>         # the evidence behind one finding

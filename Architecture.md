@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/sneakercreepers/creep/pull/340), `creep resume` [#341](https://github.com/sneakercreepers/creep/pull/341), `gemini` preset verified [#339](https://github.com/sneakercreepers/creep/pull/339); review fixes [#342](https://github.com/sneakercreepers/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/sneakercreepers/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/sneakercreepers/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/sneakercreepers/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-29, the v0.6 per-version review (v0.6 ready to tag: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/sneakercreepers/creep/pull/386), [#389](https://github.com/sneakercreepers/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/sneakercreepers/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/sneakercreepers/creep/pull/340), `creep resume` [#341](https://github.com/sneakercreepers/creep/pull/341), `gemini` preset verified [#339](https://github.com/sneakercreepers/creep/pull/339); review fixes [#342](https://github.com/sneakercreepers/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/sneakercreepers/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/sneakercreepers/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/sneakercreepers/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -26,7 +26,11 @@ flowchart LR
 ```mermaid
 flowchart LR
   res["creep resume RUN (v0.4)"] -->|"header, files, tier checked;<br/>exit 2 before any send"| cal
-  cal["1 calibrate<br/>tier S/M/L"] --> plan
+  cal["1 calibrate<br/>language-neutral tasks (ADR 0037)<br/>tier S/M/L + fitness verdict"] -->|"fit"| plan
+  cal -->|"unfit (ADR 0036)"| unfit{{"--allow-unfit-model?"}}
+  unfit -->|"no"| x3(("exit 3"))
+  unfit -->|"yes: run and every model finding<br/>labelled unreliable_model"| plan
+  doc["creep doctor (ADR 0035)<br/>two synthetic probes, no repo text:<br/>canary-only discovery batch,<br/>context probe of the tier's discovery size"] --> gw
   subgraph disc["2 discover (language-agnostic, ADR 0017)"]
     direction TB
     inv["inventory<br/>languages, manifests, containers<br/>by file name and bytes"] --> trip["tripwire<br/>sink signatures on redacted bytes"]
@@ -39,7 +43,7 @@ flowchart LR
   verify --> fix["6 fix (v3)"]
   read --> bl["baseline<br/>fingerprints, expiries;<br/>gate skips, report lists"]
   verify --> bl
-  bl --> report["7 report<br/>SARIF, JSON, Markdown<br/>exit 4 if incomplete"]
+  bl --> report["7 report<br/>SARIF, JSON, Markdown<br/>exit 4 if incomplete;<br/>not_looked_for list (memory_safety, xss, xxe, ...);<br/>code_injection, insecure_deserialization<br/>are their own classes (ADR 0034)"]
   scan["scanrun<br/>gitleaks, osv-scanner"] --> report
   subgraph gw["gateway (calibrate, discovery, reader and PoC calls)"]
     direction LR
@@ -266,6 +270,62 @@ flowchart LR
 
 Both repos refuse deletion and force-push. A prerelease tag or a missing token skips the push; a failed push is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5).
 
+## Added in v0.6
+
+One new product package, `internal/vendortree` (layer 5, imports `repofile` and `gitindex`, opens nothing itself: `cli` passes the confined tree), from the v0.6 review (#386). The pipeline diagram above shows the calibration fitness floor, `creep doctor`'s probes and the not-looked-for list.
+
+### Walk and discovery (ADR 0039, #366, #380, #386, #389)
+
+```mermaid
+flowchart LR
+  w["walk in os.Root<br/>links never followed"] --> t{"text file?<br/>(no NUL in first 8 KiB)"}
+  t -->|"no"| bin["binary, listed"]
+  t -->|"yes"| v{"vendor proof"}
+  v --> ig["repository .gitignore + info/exclude<br/>ignore it or a directory above"]
+  ig --> ut["git index tracks nothing in the tree"]
+  ut --> ix{"index agrees with the files on disk?"}
+  ix -->|"yes"| vend["vendor, unread"]
+  ix -->|"no"| bound{"within the vendor bound?<br/>(bytes creep reads whole)"}
+  bound -->|"yes"| vend
+  bound -->|"no"| exr["vendor_exceeds_read<br/>exit 4"]
+  v -->|"ignore caps exceeded, unsupported pattern,<br/>ignore file unreadable, linked or swapped"| none["prove nothing: walk again,<br/>read every file;<br/>coverage.vendor_not_proven"]
+  vend --> tot["every format: vendor totals<br/>coverage.vendor_skipped files, bytes"]
+  ut -->|"tracked"| read["read like your own code"]
+  none --> read
+  v -->|"not ignored"| read
+  read --> disc["discovery: whole redacted files,<br/>too_large or read_failed: exit 4"]
+```
+
+Ignore caps per walk: 2,048 patterns, 8,192 pattern names, 64 KiB of names, 4 KiB of wildcard names, no name over 256 bytes. Ignore is decided per directory, git-style, so cost does not grow with depth. `TestProofsAgreeWithGit` compares the proofs with `git ls-files -o -i --exclude-standard` on 3,000 seeded trees.
+
+### Sandbox and verify (#364, #374)
+
+```mermaid
+flowchart LR
+  db["synthetic PostgreSQL<br/>starts empty"] --> mig["the app's own migrate step<br/>(repository code)"]
+  env[("synthetic env file<br/>mounted read-only,<br/>never on argv")] --> mig
+  env --> app["app container<br/>internal run network"]
+  mig --> app
+  app --> poc["PoC runner x5<br/>creep-owned oracles;<br/>table oracle uses a per-run nonce"]
+  poc --> out["verified / rate / probable"]
+  live["live-verify.yml: flaskpg<br/>Flask + PostgreSQL, offline wheels"] -.->|"vulnerable twin 5/5 verified,<br/>safe twin none"| poc
+```
+
+### CI and release (ADR 0038, #355, #356, #357, #367)
+
+```mermaid
+flowchart LR
+  e2e["ollama-e2e.yml<br/>nightly: init, doctor, estimate, scan<br/>pinned qwen2.5-coder:1.5b"] --> sum["run summary, 14-day artifact<br/>no release reads it"]
+  rec["live-record.yml<br/>dispatch on main, same 1.5B"] --> fx[("tier-S reader, discovery,<br/>calibration and bench fixtures<br/>reviewed, committed by a maintainer")]
+  lv["live-verify.yml<br/>nightly flaskpg end to end"] --> issue["failed schedule: one tracking issue"]
+  bench["bench.yml nightly<br/>pinned qwen2.5-coder:7b"] --> res[("results.json")]
+  base[("tools/benchgate/baseline.json<br/>first baseline set by the maintainer, #384")] --> gate
+  res --> gate["tools/benchgate"] --> rel["release.yml bench-gate"]
+  rel --> pr["package-repos"] --> pc["package-check.yml<br/>brew on macOS, scoop on Windows"]
+```
+
+Tiers M and L reader fixtures stay synthesized until #385.
+
 ## Trust rules after the v0.1 pentest
 
 The release pentest fixes ([#231](https://github.com/sneakercreepers/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
@@ -279,8 +339,8 @@ flowchart LR
 ```
 
 - **Project file only tightens.** `./creep.yaml` cannot set `model.contract`, `model.endpoint`, `model.run`, `model.env`, `model.preset`, `model.name`, `egress.allow`, `sandbox.enabled`, `sandbox.runtime`, `scanners.enabled` (#62, ADR 0013 amended), `model.tier`, `report.formats` or `output.format` (#250); it may only make gates stricter than the built-in gate, the policy limit and the inherited gate from the user file or policy defaults (#249), and only lower `budget.max_tokens`, `budget.max_calls`, `model.timeout_seconds`, `model.max_output_bytes` and `calibration.cache_days`. A violation is a config error (exit 2) that names both sources. A lowered budget, model timeout or output cap cannot hide work: a budget skip, refused call or cut reply makes the run incomplete (exit 4). `CREEP_POLICY` must be absolute and `./creep.yaml` opens without following links (#63).
-- **Skips need evidence.** A vendor tree is listed unread only when it is installed: its package manager's mark is a regular file with exact case (`node_modules/<pkg>/package.json`, `venv/pyvenv.cfg`, `.venv/pyvenv.cfg`) **and** the root git index tracks nothing inside it or above it, judged by file identity so NTFS short names, case or Unicode aliases count (`internal/gitindex`, #267). Go and PHP marks vouch for nothing; with no git index creep can read whole, every vendor file is read. Any other declared skip (unproven vendor path, generator header, minified shape) is believed only for a file discovery read in full with no candidate. A complete run prints how many files it left out by design (vendor, generated, minified) in text, Markdown and SARIF (ADR 0009 amendment #213). Residual: a `.git` that came with the scanned tree (an archive) is trusted.
-- **Exit 0 needs a full read** (ADR 0017 D2, ADR 0009 note for #265). A run exits 0 only when every inventoried source file not left out by design was read in full by discovery, every discovery canary was found and every tripwire candidate was evaluated, on top of ADR 0009's rules (early stops, skipped sinks, partial slices, failed scanners). A missed canary or invalid reply makes its batch `parse_failed`; a file that fits no discovery call is `too_large`, never split; a repository read in full with no candidate exits 0 with its readable classes covered. `no_routes`, `unsupported_language` and `syntax_error` are no longer emitted (still valid in report v1, which does not change). Residuals: a file whose extension the inventory lacks (plain HTML, shell, SQL, config) is neither read nor listed; a sink with no tripwire signature that an injected file hides from the model is missed (threat model R9, R19).
+- **Skips need evidence.** Since v0.6 (ADR 0039, #366, #380, #386, #389) a tree is listed `vendor` unread only when the repository's own `.gitignore` files or `.git/info/exclude` ignore it, the git index tracks nothing in it, and that index agrees with the working tree; no directory name or package-manager mark counts by itself. An index that disagrees is not trusted beyond the vendor bound (`vendor_exceeds_read`, exit 4). Ignore files past the caps, with an unsupported pattern, or unreadable, linked or swapped prove nothing: every file is read and the report names why (`coverage.vendor_not_proven`). Any other declared skip (generator header, minified shape) is believed only for a file discovery read in full with no candidate. Every report states the vendor totals (`coverage.vendor_skipped`: files, bytes). Residual: a `.git` that came with the scanned tree (an archive) is trusted (threat model R9).
+- **Exit 0 needs a full read** (ADR 0017 D2, ADR 0009 note for #265). A run exits 0 only when every inventoried source file not left out by design was read in full by discovery, every discovery canary was found and every tripwire candidate was evaluated, on top of ADR 0009's rules (early stops, skipped sinks, partial slices, failed scanners). A missed canary or invalid reply makes its batch `parse_failed`; a file that fits no discovery call is `too_large`, never split; a repository read in full with no candidate exits 0 with its readable classes covered. `no_routes`, `unsupported_language` and `syntax_error` are no longer emitted (still valid in report v1, which does not change). Since v0.6 every regular text file is read, in any language and under any name (#366). Residual: a sink with no tripwire signature that an injected file hides from the model is missed (threat model R9, R19).
 - **Scan deadline.** `budget.max_seconds` (default 7200, project file may only lower it) bounds discovery, redaction, the reader and the scanners after calibration; past it nothing more is read, every file and hypothesis left is `budget`, reports are written and the run exits 4 (#269, ADR 0009 amendment #260). `creep estimate` is bounded the same way (`PARTIAL ESTIMATE`).
 - **Planted state fails closed.** A planted `.creep` file or link, or a `lock` that is a directory, link or FIFO, stops the scan with exit 2 before anything is scanned. A malformed or non-regular cache entry is a miss in live mode (never served) and fails closed in replay (exit 4). Production opens state only with `state.OpenUser`; `state.OpenWithSecret` (the public fixture key) works only in a `go test` binary, and a `state.key` with a fixed pattern is refused (#160, threat model R18).
 - **`.creep` is cleaned.** Every `.creep/report.*` is removed before a run (a link is removed, not followed; an unremovable name stops with exit 2 before any model call), and `.creep/.gitignore` is written when missing. The scan cache key includes the endpoint.
@@ -291,6 +351,10 @@ flowchart LR
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.6 (2026-11-29, ready to tag)
+
+Version diff `v0.5.1..main`. No Critical or High. Fixed in [#386](https://github.com/sneakercreepers/creep/pull/386): the vendor proof moved to `internal/vendortree` (Medium), ignore-pattern caps with a fail-safe re-walk (Medium), `gatewaytest` test-only imports marked (Info); pentest: vendor totals in every format (Low), `live-record.yml` never runs for a fork (Low), threat model X17 on migrate-planted data (Info). Fixed in [#389](https://github.com/sneakercreepers/creep/pull/389): an ignore file creep cannot read whole, a link or a swap proves nothing (Medium, Low). Not fixed: shared `flaskpg` wheels (Low, twins need their own build context). Follow-ups in v0.7: #385 (M and L live fixtures), #387 (canary entry and sink lines apart), #388 (slash-free wildcard cost).
 
 ### v0.5 (2026-11-25, `9863f4e`)
 

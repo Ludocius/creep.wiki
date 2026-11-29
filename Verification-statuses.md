@@ -18,7 +18,7 @@ Every finding has exactly one of four statuses. Strongest first:
 
 Only a **nightly** scan (`--mode nightly`, or a GitHub Actions `schedule` event) with `sandbox.enabled` and a usable runtime verifies. A pr scan never builds the app or runs a PoC, and prints `verification: pr mode builds no app and runs no PoC, so findings stay probable; --mode nightly verifies`.
 
-1. After the analysis, creep builds the app offline from the repository's own compose file or `Dockerfile`, reads its port (`EXPOSE`), starts the synthetic database when the repository has migrations, and starts the app.
+1. After the analysis, creep builds the app offline from the repository's own compose file or `Dockerfile`, reads its port (`EXPOSE`), starts the synthetic database empty, runs the app's own `migrate` command when its compose file has one (v0.6, #364), mounts creep's synthetic env file read-only, and starts the app.
 2. For each `probable` finding whose class has a template, in report order and at most 16 per scan, the model is asked (through the gateway, redacted slice only) for a PoC: one closed template with typed parameters.
 
    | Class | Templates | Oracle (decided by creep) |
@@ -47,7 +47,7 @@ The outcome never fails the scan and never makes it incomplete. It changes the e
 
 ## Reproduction bundle
 
-Each verified finding gets `.creep/bundles/<id>.json` (version 1): the finding and class, the commit (HEAD from `.git`), the image IDs, the database seed (migration paths and a SHA-256 digest), the port, the PoC, the rate and every run with its requests, responses, oracle and timings. Every request and response passes through the scan's redactor, and credential header values and session tokens are masked (`<CREDENTIAL>`); text it cannot redact is withheld. The next scan removes old bundles.
+Each verified finding gets `.creep/bundles/<id>.json` (version 1): the finding and class, the commit (HEAD from `.git`), the image IDs, the migrate command's digest, the port, the PoC, the rate and every run with its requests, responses, oracle and timings. Every request and response passes through the scan's redactor, and credential header values and session tokens are masked (`<CREDENTIAL>`); text it cannot redact is withheld. The next scan removes old bundles.
 
 ## `creep reproduce <id>`
 
