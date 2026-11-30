@@ -1,4 +1,4 @@
-**[Home](Home)** · Current release: [`v0.5.1`](https://github.com/sneakercreepers/creep/releases/tag/v0.5.1) · v0.6 ready to tag
+**[Home](Home)** · Current release: [`v0.6.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.6.0)
 
 Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [Local models](Local-models) · [FAQ](FAQ)
 
