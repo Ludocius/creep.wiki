@@ -1,6 +1,6 @@
 # FAQ
 
-For `main` (v0.2). The [README](https://github.com/sneakercreepers/creep#readme) and the [ADRs](Decisions) win where this page disagrees.
+For `main` (v0.2). The [README](https://github.com/Ludocius/creep#readme) and the [ADRs](Decisions) win where this page disagrees.
 
 ## Do I need Docker?
 
@@ -72,11 +72,11 @@ Your engine is older than the minimum, or creep could not read its version: Dock
 
 ## Two scans of the same code found different things. Which one is right?
 
-A live model can propose different entry points and sinks on each run. `--stability N` (1 to 5) sends every discovery batch and hypothesis N times and labels a probable finding seen in fewer runs, for example `unstable discovery: seen in 2 of 3 runs` (JSON `stability`). It never lowers a finding or changes the gate, and costs about N times the calls (`creep estimate --stability N` shows it). `--record`/`--replay` keep repeated runs identical. See [ADR 0024](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0024-discovery-stability.md).
+A live model can propose different entry points and sinks on each run. `--stability N` (1 to 5) sends every discovery batch and hypothesis N times and labels a probable finding seen in fewer runs, for example `unstable discovery: seen in 2 of 3 runs` (JSON `stability`). It never lowers a finding or changes the gate, and costs about N times the calls (`creep estimate --stability N` shows it). `--record`/`--replay` keep repeated runs identical. See [ADR 0024](https://github.com/Ludocius/creep/blob/main/docs/adr/0024-discovery-stability.md).
 
 ## Can I write my own rules?
 
-Recipes are the format for that ([ADR 0025](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0025-recipes.md)). `creep recipe new <file.json>` writes a template, `creep recipe lint` checks it with no model call, and `creep recipe test` loads it through the reader and your model: its vulnerable fixture must be flagged and its safe fixture clean. `creep scan` loads no recipe yet; installing recipes pinned to a commit is v0.3 (#34).
+Recipes are the format for that ([ADR 0025](https://github.com/Ludocius/creep/blob/main/docs/adr/0025-recipes.md)). `creep recipe new <file.json>` writes a template, `creep recipe lint` checks it with no model call, and `creep recipe test` loads it through the reader and your model: its vulnerable fixture must be flagged and its safe fixture clean. `creep scan` loads no recipe yet; installing recipes pinned to a commit is v0.3 (#34).
 
 ## Is the `codex` preset safe to use?
 

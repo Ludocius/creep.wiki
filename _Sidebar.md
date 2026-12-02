@@ -1,4 +1,4 @@
-**[Home](Home)** · Current release: [`v0.6.0`](https://github.com/sneakercreepers/creep/releases/tag/v0.6.0)
+**[Home](Home)** · Current release: [`v0.6.0`](https://github.com/Ludocius/creep/releases/tag/v0.6.0)
 
 Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [Local models](Local-models) · [FAQ](FAQ)
 
@@ -11,9 +11,10 @@ Contributing: [Writing recipes](Writing-recipes) · [Using creep from an agent (
 5. [v0.4 Progress](v0.4-Progress)
 6. [v0.5 Progress](v0.5-Progress)
 7. [v0.6 Progress](v0.6-Progress)
-8. [Decisions](Decisions)
-9. [Development Workflow](Development-Workflow)
-10. [Install and verify](Install-and-verify)
-11. [Nightly scan](Nightly-scan)
+8. [v0.7 Progress](v0.7-Progress) (in progress)
+9. [Decisions](Decisions)
+10. [Development Workflow](Development-Workflow)
+11. [Install and verify](Install-and-verify)
+12. [Nightly scan](Nightly-scan)
 
-[Repository](https://github.com/sneakercreepers/creep) · [Roadmap](https://github.com/orgs/sneakercreepers/projects/1)
+[Repository](https://github.com/Ludocius/creep) · [Roadmap](https://github.com/users/Ludocius/projects/5) · Install: `brew tap Ludocius/creep https://github.com/Ludocius/creep`, `scoop bucket add creep https://github.com/Ludocius/creep` ([details](Install-and-verify))

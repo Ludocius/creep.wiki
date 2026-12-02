@@ -1,16 +1,25 @@
 # Quickstart
 
-Mirrors the [README quick start](https://github.com/sneakercreepers/creep#quick-start) for the current release (v0.2.0). If they disagree, the README wins.
+Mirrors the [README quick start](https://github.com/Ludocius/creep#quick-start) for the current release (v0.6.0). If they disagree, the README wins.
 
 ## 1. Install
 
-From a release, verified ([Install and verify](Install-and-verify)), or with Go:
+From a release, verified ([Install and verify](Install-and-verify)), with Homebrew or Scoop, or with Go.
 
 ```sh
-go install github.com/sneakercreepers/creep/cmd/creep@latest
+# Go, from v0.7.0 on (module path with a capital L)
+go install github.com/Ludocius/creep/cmd/creep@latest
+
+# Homebrew (macOS, Linux): the cask lives in the creep repository
+brew tap Ludocius/creep https://github.com/Ludocius/creep
+brew install --cask Ludocius/creep/creep
+
+# Scoop (Windows): the manifest lives in the creep repository
+scoop bucket add creep https://github.com/Ludocius/creep
+scoop install creep/creep
 ```
 
-`@latest` installs the latest release, `v0.2.0`, which has every command and option below.
+Until v0.7.0 is tagged, `@latest` on the new path fails (it resolves v0.6.0, whose `go.mod` names the old path); install the current release with `go install github.com/sneakercreepers/creep/cmd/creep@v0.6.0`. The repository moved from `sneakercreepers/creep` to `Ludocius/creep` on 2026-12-02 ([ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md)); the old `sneakercreepers/tap` and `sneakercreepers` bucket are retired.
 
 ## 2. Configure the model, outside the repository
 

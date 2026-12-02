@@ -1,12 +1,12 @@
 # CI with the Action
 
-Summarizes [`action.yml`](https://github.com/sneakercreepers/creep/blob/main/action.yml), [ADR 0023](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) and the [README CI and Action sections](https://github.com/sneakercreepers/creep#ci-pull-request-and-nightly-scans) for `main` (v0.2). If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
+Summarizes [`action.yml`](https://github.com/Ludocius/creep/blob/main/action.yml), [ADR 0023](https://github.com/Ludocius/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/Ludocius/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) and the [README CI and Action sections](https://github.com/Ludocius/creep#ci-pull-request-and-nightly-scans) for `main` (v0.2). If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
 
 > `--mode`, `--changed` and `--baseline` need creep v0.2. With an older `version`, setting the `mode` or `baseline` input makes creep exit 2, which fails the job, and so does a pull request with the default `incremental: true`, which passes `--changed`: set `incremental: "false"` with v0.1.0.
 
 ## A pull request and main workflow
 
-Copy [`docs/examples/creep-action.yml`](https://github.com/sneakercreepers/creep/blob/main/docs/examples/creep-action.yml) to `.github/workflows/creep.yml` and replace the placeholders:
+Copy [`docs/examples/creep-action.yml`](https://github.com/Ludocius/creep/blob/main/docs/examples/creep-action.yml) to `.github/workflows/creep.yml` and replace the placeholders:
 
 ```yaml
 name: creep
@@ -36,7 +36,7 @@ jobs:
             egress: { allow: ["<host>"] }
           consent: ["https://<host>"]
           EOF
-      - uses: sneakercreepers/creep@<commit SHA of the release tag> # <release tag>
+      - uses: Ludocius/creep@<commit SHA of the release tag> # <release tag>
         env:
           CREEP_POLICY: ${{ runner.temp }}/creep-policy.yaml
         with:
@@ -118,7 +118,7 @@ Use `-z`: creep refuses a quoted entry, an absolute path, a `..` and a backslash
 
 ## Baselines: `--baseline`
 
-To gate only on new findings ([ADR 0022](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md)):
+To gate only on new findings ([ADR 0022](https://github.com/Ludocius/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md)):
 
 ```sh
 creep scan --baseline creep-baseline.json --baseline-write   # once, from a complete run; commit the file

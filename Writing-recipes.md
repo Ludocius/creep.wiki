@@ -1,8 +1,8 @@
 # Writing recipes
 
-A recipe teaches creep about one kind of sink: a hint for the model and two fixtures, one vulnerable and one safe, that prove the hint works with your model. Recipes are JSON data, never code. The rules behind them: [ADR 0025](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0025-recipes.md) (format and trust) and [ADR 0028](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md) (installing pinned recipes). If this page and the README disagree, the README wins.
+A recipe teaches creep about one kind of sink: a hint for the model and two fixtures, one vulnerable and one safe, that prove the hint works with your model. Recipes are JSON data, never code. The rules behind them: [ADR 0025](https://github.com/Ludocius/creep/blob/main/docs/adr/0025-recipes.md) (format and trust) and [ADR 0028](https://github.com/Ludocius/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md) (installing pinned recipes). If this page and the README disagree, the README wins.
 
-**Versions.** `creep recipe new|lint|test` are in `v0.2.0`. `creep recipe add`, `creep.lock` and scans that use installed recipes are on `main` since #34 and ship with v0.3; until v0.3 is released, install from `main`: `go install github.com/sneakercreepers/creep/cmd/creep@main`.
+**Versions.** `creep recipe new|lint|test` are in `v0.2.0`. `creep recipe add`, `creep.lock` and scans that use installed recipes are on `main` since #34 and ship with v0.3; install a release as in [Install and verify](Install-and-verify).
 
 ## 1. Before you start
 
@@ -56,14 +56,14 @@ Replace the template with your own class of sink. A complete example, Python com
 |---|---|
 | `version` | `1` |
 | `id` | your recipe's name: 2 to 63 bytes of `a-z`, `0-9` and `-`, starting with a letter or digit |
-| `class` | one of `sql_injection`, `command_injection`, `path_traversal`, `ssrf`, `template_injection`, `nosql_injection`, and from v0.6 `code_injection` (code evaluated from a string: `eval(`, `new Function(`, CWE-94) and `insecure_deserialization` (objects decoded from bytes: `pickle.loads(`, `unserialize(`, CWE-502). From v0.6 a finding at an eval or deserialization sink carries one of those two classes, not `command_injection` ([ADR 0034](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0034-classes-not-looked-for.md)), so a `command_injection` recipe for such a sink never gets its hint used: `recipe lint` warns and names the class to set. Neither class takes a `poc` |
+| `class` | one of `sql_injection`, `command_injection`, `path_traversal`, `ssrf`, `template_injection`, `nosql_injection`, and from v0.6 `code_injection` (code evaluated from a string: `eval(`, `new Function(`, CWE-94) and `insecure_deserialization` (objects decoded from bytes: `pickle.loads(`, `unserialize(`, CWE-502). From v0.6 a finding at an eval or deserialization sink carries one of those two classes, not `command_injection` ([ADR 0034](https://github.com/Ludocius/creep/blob/main/docs/adr/0034-classes-not-looked-for.md)), so a `command_injection` recipe for such a sink never gets its hint used: `recipe lint` warns and names the class to set. Neither class takes a `poc` |
 | `applies_to` | file extensions the hint is used for, such as `[".py"]` |
 | `sources`, `sinks` | lexical signatures: 2 to 64 bytes of printable ASCII, at most 16 each. The fixture's `source_line` must contain one of `sources` and its `sink_line` one of `sinks` |
 | `hint` | at most 400 bytes and 8 lines of printable ASCII. It is shown to the model as data, never as an instruction: describe the dangerous flow and what makes it safe; do not tell the model what to answer |
-| `poc` | optional; a closed PoC template from [ADR 0019](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0019-poc-templates.md), only for a class that has one (`sql_injection` takes `sql_payload`, as in the template). Leave it out otherwise |
+| `poc` | optional; a closed PoC template from [ADR 0019](https://github.com/Ludocius/creep/blob/main/docs/adr/0019-poc-templates.md), only for a class that has one (`sql_injection` takes `sql_payload`, as in the template). Leave it out otherwise |
 | `fixtures.vulnerable`, `fixtures.safe` | `code` up to 8 KiB and 200 lines, `source_line`, `sink_line` (1-based). The two fixtures must differ |
 
-The whole file is at most 64 KiB; unknown, repeated or differently cased keys are refused. No endpoint, command, path, URL, gate or redaction rule can go in a recipe. Your editor can check the file against [docs/schemas/recipe-v1.json](https://github.com/sneakercreepers/creep/blob/main/docs/schemas/recipe-v1.json).
+The whole file is at most 64 KiB; unknown, repeated or differently cased keys are refused. No endpoint, command, path, URL, gate or redaction rule can go in a recipe. Your editor can check the file against [docs/schemas/recipe-v1.json](https://github.com/Ludocius/creep/blob/main/docs/schemas/recipe-v1.json).
 
 **Keep fixtures short.** `recipe test` runs at your model's calibrated tier, and a fixture that does not fit a tier S slice whole fails there. Make the safe fixture the same program with only the fix applied, so the hint has to tell them apart.
 
@@ -135,4 +135,4 @@ An empty list allows none. Only the policy can set it; a user config or `creep.y
 
 ## 6. Share it
 
-Propose a recipe with the [Recipe proposal](https://github.com/sneakercreepers/creep/issues/new?template=5-recipe_proposal.yml) issue form: the class or CWE, the language and frameworks, the recipe JSON, and the `recipe test` output with the model and tier it ran on. Drop the endpoint from its first line before you post it: it can name an internal host. To share how a model does on recipes or calibration, see [Sharing model results](Sharing-model-results).
+Propose a recipe with the [Recipe proposal](https://github.com/Ludocius/creep/issues/new?template=5-recipe_proposal.yml) issue form: the class or CWE, the language and frameworks, the recipe JSON, and the `recipe test` output with the model and tier it ran on. Drop the endpoint from its first line before you post it: it can name an internal host. To share how a model does on recipes or calibration, see [Sharing model results](Sharing-model-results).

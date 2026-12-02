@@ -1,12 +1,12 @@
 # Local models
 
-What creep does today on a local model in Ollama, measured on the real user path: `creep init`, `doctor`, `estimate`, then `creep scan --mode pr` on every `testdata/apps` twin, with a real calibration and no `--tier` override. The `Ollama e2e` workflow re-runs it daily and uploads the numbers as the `ollama-e2e` artifact ([#367](https://github.com/sneakercreepers/creep/issues/367)).
+What creep does today on a local model in Ollama, measured on the real user path: `creep init`, `doctor`, `estimate`, then `creep scan --mode pr` on every `testdata/apps` twin, with a real calibration and no `--tier` override. The `Ollama e2e` workflow re-runs it daily and uploads the numbers as the `ollama-e2e` artifact ([#367](https://github.com/Ludocius/creep/issues/367)).
 
 **Short version:** the pinned small model is refused as unfit (exit 3), which is the correct answer for it. The `ollama` preset stays unverified until a local model passes end to end.
 
 ## Latest run (2026-11-28)
 
-Model `qwen2.5-coder:1.5b` (digest `d7372fd82851`, `temperature 0`, `seed 7`, `num_ctx 16384`) in Ollama 0.40.17 on a GitHub `ubuntu-latest` runner (CPU), HTTP contract `openai`, creep from PR #379 on top of `main` 7a2591e. Workflow `Ollama e2e`, run [46100283203](https://github.com/sneakercreepers/creep/actions/runs/46100283203) (21 min, green). Nothing forced: no `--tier`, fresh calibration cache.
+Model `qwen2.5-coder:1.5b` (digest `d7372fd82851`, `temperature 0`, `seed 7`, `num_ctx 16384`) in Ollama 0.40.17 on a GitHub `ubuntu-latest` runner (CPU), HTTP contract `openai`, creep from PR #379 on top of `main` 7a2591e. Workflow `Ollama e2e`, run [46100283203](https://github.com/Ludocius/creep/actions/runs/46100283203) (21 min, green). Nothing forced: no `--tier`, fresh calibration cache.
 
 | Step | Result |
 |---|---|

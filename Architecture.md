@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/sneakercreepers/creep/pull/386), [#389](https://github.com/sneakercreepers/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/sneakercreepers/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/sneakercreepers/creep/pull/340), `creep resume` [#341](https://github.com/sneakercreepers/creep/pull/341), `gemini` preset verified [#339](https://github.com/sneakercreepers/creep/pull/339); review fixes [#342](https://github.com/sneakercreepers/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/sneakercreepers/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/sneakercreepers/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/sneakercreepers/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/sneakercreepers/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/sneakercreepers/creep/pull/297), `--changed` [#299](https://github.com/sneakercreepers/creep/pull/299), baseline [#301](https://github.com/sneakercreepers/creep/pull/301), gate per mode [#300](https://github.com/sneakercreepers/creep/pull/300), GitHub Action [#302](https://github.com/sneakercreepers/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/sneakercreepers/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -59,7 +59,7 @@ flowchart LR
   cache -.->|"unfinished steps only"| gw
 ```
 
-Step 2 has no per-language code ([#265](https://github.com/sneakercreepers/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
+Step 2 has no per-language code ([#265](https://github.com/Ludocius/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
 
 A command model passes the tool canary at `creep doctor` and at every scan start; a reply that leaves files in the CLI's empty working directory is dropped. Each call runs in a private `<user cache>/creep/model/run-*` directory (never the system temp directory): every ancestor up to home must be a real directory others cannot write to, and empty `.env`, `.gemini/.env` and `.git` stop files end the CLIs' upward searches there (#229, ADR 0014 amended).
 
@@ -76,16 +76,16 @@ flowchart BT
     config; redact; gitindex; repofile
   end
   subgraph L2["layer 2"]
-    gateway; gatewaytest["gateway/gatewaytest"]
+    gateway
   end
   subgraph L3["layer 3"]
-    models; state
+    models; state; gatewaytest["gateway/gatewaytest"]
   end
   subgraph L4["layer 4"]
     calibrate; planner; reader; discover
   end
   subgraph L5["layer 5"]
-    report; scanrun; sandbox; recipe
+    report; scanrun; sandbox; recipe; vendortree["vendortree (v0.6)"]
   end
   subgraph L6["layer 6"]
     verify; baseline; mcp["mcp (v0.3)"]; recipestore
@@ -101,6 +101,7 @@ flowchart BT
   gateway --> config & redact & exitcode
   models --> gateway & config
   state --> config
+  gatewaytest --> gateway & presets
   calibrate --> models & gateway & redact & state & config
   reader --> models & gateway & redact & state & config & repofile
   discover --> models & gateway & redact & state & config & repofile
@@ -108,6 +109,7 @@ flowchart BT
   scanrun --> repofile
   sandbox --> repofile
   recipe --> reader & models & gateway & redact
+  vendortree --> discover & redact & gitindex & repofile
   verify --> sandbox & state & config
   baseline --> report
   mcp --> report & exitcode
@@ -116,7 +118,7 @@ flowchart BT
   cmd --> cli
 ```
 
-`repofile` (layer 1, no internal imports) holds the language-neutral file rules moved out of `static` (#265 step C): vendor, generated and minified marks, vendor evidence, optional-scanner lookup with final-path refusal, and the line escaping shared by the reader and discovery. `gitindex` reads the paths a git index tracks without running git, so the CLI can prove an installed vendor tree (#213). `discover` is never imported by `planner`; the CLI copies only its IDs, enums and flags into `planner.Input`.
+`repofile` (layer 1, no internal imports) holds the language-neutral file rules moved out of `static` (#265 step C): vendor, generated and minified marks, vendor evidence, optional-scanner lookup with final-path refusal, and the line escaping shared by the reader and discovery. `gitindex` reads the paths a git index tracks without running git, so the CLI can prove an installed vendor tree (#213). `discover` is never imported by `planner`; the CLI copies only its IDs, enums and flags into `planner.Input`. `gateway/gatewaytest` (layer 3, imports `gateway` and `presets`) holds the replay and live-recording helpers; `calibrate`, `reader` and `discover` import it from tests only, as `vendortree` does `gitindex/gitindextest`. `vendortree` (layer 5) proves which walked files are vendor without reading them (ADR 0039).
 
 `sandbox` is built (#21): runtime detection (rootless, then Docker Desktop `vm`, then rootful with a warning), a local endpoint only (`unix://` or `npipe://` pinned with `--host`, no remote Podman), and one hardened `run` builder (`--network=none`, `--cap-drop=ALL`, `no-new-privileges`, read-only root, user 65534, pids, memory and CPU limits, `--log-driver=none`, every proxy variable empty, `--pull=never`, digest-pinned images, an image `VOLUME` only when one of the package's own tmpfs mounts covers it). Containers carry per-run labels; `creep clean` removes containers first, then networks. Built in #22 (ADR 0016 amendment, accepted):
 
@@ -250,7 +252,7 @@ Any difference refuses with exit 2 and nothing sent. Residuals (threat model R27
 
 No layer or Go package change in the product; one new tool package, `internal/tools/releasescripts`, runs the push script against a fake `gh`.
 
-### Package-manager publish path (ADR 0033, #346, #349)
+### Package-manager publish path (ADR 0033, #346, #349; ADR 0040, #403)
 
 ```mermaid
 flowchart LR
@@ -261,14 +263,15 @@ flowchart LR
   s --> e2{{"release environment<br/>second approval"}}
   e2 --> p["package-repos job: fresh runner, contents: read,<br/>only holder of PACKAGE_REPOS_TOKEN"]
   p --> v["cosign verify-blob checksums.txt<br/>url/hash/version bound to the tag<br/>refuse a downgrade"]
-  v --> tap["sneakercreepers/homebrew-tap<br/>Casks/creep.rb"]
-  v --> bucket["sneakercreepers/scoop-bucket<br/>bucket/creep.json"]
-  tap --> u["brew / scoop users: SHA-256 only"]
-  bucket --> u
+  v --> br["branch packages/creep-vX.Y.Z off main<br/>one commit via createCommitOnBranch (GitHub-signed)<br/>never writes main"]
+  br --> rp["release pull request into Ludocius/creep<br/>Casks/creep.rb + bucket/creep.json"]
+  rp --> pc{{"package-check (required):<br/>cosign-verify that tag's checksums.txt,<br/>pin check with the base branch's script,<br/>install on macOS arm64 + Intel and Windows"}}
+  pc --> m["maintainer merges<br/>(diff only the two files)"]
+  m --> u["brew tap Ludocius/creep / scoop bucket add creep:<br/>SHA-256 only"]
   pr["pull request"] -.->|"dry-run: snapshot, no secrets"| r
 ```
 
-Both repos refuse deletion and force-push. A prerelease tag or a missing token skips the push; a failed push is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5).
+Since ADR 0040 (#403) the cask and the manifest live in the creep repository itself; the separate `homebrew-tap` and `scoop-bucket` repositories of v0.5 are retired. `PACKAGE_REPOS_TOKEN` is a fine-grained token scoped to `Ludocius/creep` (Contents and Pull requests), held only by `package-repos` in the `release` environment. Every URL must sit under `https://github.com/Ludocius/creep/releases/download/<tag>/`, every sha256 must be a line of the verified `checksums.txt`. A prerelease tag or a missing token skips the pull request; a failed run is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5, TB12).
 
 ## Added in v0.6
 
@@ -296,7 +299,7 @@ flowchart LR
   read --> disc["discovery: whole redacted files,<br/>too_large or read_failed: exit 4"]
 ```
 
-Ignore caps per walk: 2,048 patterns, 8,192 pattern names, 64 KiB of names, 4 KiB of wildcard names, no name over 256 bytes. Ignore is decided per directory, git-style, so cost does not grow with depth. `TestProofsAgreeWithGit` compares the proofs with `git ls-files -o -i --exclude-standard` on 3,000 seeded trees.
+Ignore caps per walk: 2,048 patterns, 8,192 pattern names, 64 KiB of names, 8 Ki wildcard units (a byte and a state per wildcard name, each ignore file rounded up to 64; one Shift-And automaton per file since #388/#402), no name over 256 bytes. Ignore is decided per directory, git-style, so cost does not grow with depth. `TestProofsAgreeWithGit` compares the proofs with `git ls-files -o -i --exclude-standard` on 3,000 seeded trees.
 
 ### Sandbox and verify (#364, #374)
 
@@ -311,7 +314,7 @@ flowchart LR
   live["live-verify.yml: flaskpg<br/>Flask + PostgreSQL, offline wheels"] -.->|"vulnerable twin 5/5 verified,<br/>safe twin none"| poc
 ```
 
-### CI and release (ADR 0038, #355, #356, #357, #367)
+### CI and release (ADR 0038, #355, #356, #357, #367; #385, #403)
 
 ```mermaid
 flowchart LR
@@ -321,14 +324,17 @@ flowchart LR
   bench["bench.yml nightly<br/>pinned qwen2.5-coder:7b"] --> res[("results.json")]
   base[("tools/benchgate/baseline.json<br/>first baseline set by the maintainer, #384")] --> gate
   res --> gate["tools/benchgate"] --> rel["release.yml bench-gate"]
-  rel --> pr["package-repos"] --> pc["package-check.yml<br/>brew on macOS, scoop on Windows"]
+  loc["local recorder, maintainer's machine<br/>CREEP_LIVE_PRESET=claude-code, CREEP_LIVE_TIER=M or L<br/>calls through EgressLog.Exec, tool canary, reply hygiene"] --> fxml[("tier-M and tier-L reader fixtures<br/>claude-haiku-5-5 (M), claude-sonnet-5-5 (L)<br/>reviewed, committed by the maintainer")]
+  rel --> prj["package-repos"] --> relpr["release PR packages/creep-vX.Y.Z<br/>Casks/creep.rb, bucket/creep.json"]
+  anypr["every pull request"] --> pc["package-check.yml (required)<br/>skips unless a manifest, its workflow<br/>or the package script changed;<br/>brew on macOS arm64 + Intel, scoop on Windows"]
+  relpr --> pc
 ```
 
-Tiers M and L reader fixtures stay synthesized until #385.
+Tiers M and L reader fixtures are live since #385 ([#401](https://github.com/Ludocius/creep/pull/401), ADR 0038 amendment, Proposed): recorded through the embedded `claude-code` preset on the maintainer's machine, not in CI.
 
 ## Trust rules after the v0.1 pentest
 
-The release pentest fixes ([#231](https://github.com/sneakercreepers/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
+The release pentest fixes ([#231](https://github.com/Ludocius/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
 
 ```mermaid
 flowchart LR
@@ -354,15 +360,15 @@ flowchart LR
 
 ### v0.6 (2026-11-29, released as `v0.6.0`)
 
-Version diff `v0.5.1..main`. No Critical or High. Fixed in [#386](https://github.com/sneakercreepers/creep/pull/386): the vendor proof moved to `internal/vendortree` (Medium), ignore-pattern caps with a fail-safe re-walk (Medium), `gatewaytest` test-only imports marked (Info); pentest: vendor totals in every format (Low), `live-record.yml` never runs for a fork (Low), threat model X17 on migrate-planted data (Info). Fixed in [#389](https://github.com/sneakercreepers/creep/pull/389): an ignore file creep cannot read whole, a link or a swap proves nothing (Medium, Low). Not fixed: shared `flaskpg` wheels (Low, twins need their own build context). Follow-ups in v0.7: #385 (M and L live fixtures), #387 (canary entry and sink lines apart), #388 (slash-free wildcard cost).
+Version diff `v0.5.1..main`. No Critical or High. Fixed in [#386](https://github.com/Ludocius/creep/pull/386): the vendor proof moved to `internal/vendortree` (Medium), ignore-pattern caps with a fail-safe re-walk (Medium), `gatewaytest` test-only imports marked (Info); pentest: vendor totals in every format (Low), `live-record.yml` never runs for a fork (Low), threat model X17 on migrate-planted data (Info). Fixed in [#389](https://github.com/Ludocius/creep/pull/389): an ignore file creep cannot read whole, a link or a swap proves nothing (Medium, Low). Not fixed: shared `flaskpg` wheels (Low, twins need their own build context). Follow-ups in v0.7: #385 (M and L live fixtures), #387 (canary entry and sink lines apart), #388 (slash-free wildcard cost).
 
 ### v0.5 (2026-11-25, `9863f4e`)
 
-Version diff `v0.4.0..9863f4e`: 10 files, +293/-8. Layers hold, no Go product change, no Critical or High. Every finding is fixed in [#349](https://github.com/sneakercreepers/creep/pull/349). Medium: A1 (the push script's fail-closed cases lived in a non-required job; now `tools/releasescripts` in `protections`), A2 (the token test was not a listed protection and had no broken fixtures). Low: duplicated pin check, hard-coded pin counts, a spoofable committer signal, stale threat-model status. Pentest: the token shared a runner with the build tools (R1, now its own job), no downgrade guard (R2), pins not bound to URL and version (R4), the rendered cask unchecked (R5). Automation added: the script tests and a table of broken workflows for the token check.
+Version diff `v0.4.0..9863f4e`: 10 files, +293/-8. Layers hold, no Go product change, no Critical or High. Every finding is fixed in [#349](https://github.com/Ludocius/creep/pull/349). Medium: A1 (the push script's fail-closed cases lived in a non-required job; now `tools/releasescripts` in `protections`), A2 (the token test was not a listed protection and had no broken fixtures). Low: duplicated pin check, hard-coded pin counts, a spoofable committer signal, stale threat-model status. Pentest: the token shared a runner with the build tools (R1, now its own job), no downgrade guard (R2), pins not bound to URL and version (R4), the rendered cask unchecked (R5). Automation added: the script tests and a table of broken workflows for the token check.
 
 ### v0.4 (2026-11-24, `ac8f140`)
 
-Version diff `v0.3.0..ac8f140`: 56 files, +2039/-213. Layers hold, no file over 400 lines, no Critical or High; the release pentest found 4 Low and 2 Info. Every finding is fixed in [#342](https://github.com/sneakercreepers/creep/pull/342). Medium: A1 (a refused resume relied on sequential sends; `respond` now refuses out-of-order steps), A2 (ADR 0032 fields missing from §4 and the fixtures), A3 (no fitness lines for ADR 0031 and 0032; now checked by `TestADRsNameFitnessFunction`). Low: files read twice for the digest, `session` size, hand-kept §6 numbers, the ADR index, AGENTS.md drift. Pentest: the files digest is bounded and cancellable (P1), `model.env` values are in the keyed header (P2), `gemini` is verified only with `GEMINI_CLI_HOME` (P3), scanner and PoC time count on resume (P4). Automation added: the ADR fitness-line check, an out-of-order step refusal test, v1 fixtures with every optional field. New benchmark: `BenchmarkFilesDigest` (about 190 MB/s on the review machine).
+Version diff `v0.3.0..ac8f140`: 56 files, +2039/-213. Layers hold, no file over 400 lines, no Critical or High; the release pentest found 4 Low and 2 Info. Every finding is fixed in [#342](https://github.com/Ludocius/creep/pull/342). Medium: A1 (a refused resume relied on sequential sends; `respond` now refuses out-of-order steps), A2 (ADR 0032 fields missing from §4 and the fixtures), A3 (no fitness lines for ADR 0031 and 0032; now checked by `TestADRsNameFitnessFunction`). Low: files read twice for the digest, `session` size, hand-kept §6 numbers, the ADR index, AGENTS.md drift. Pentest: the files digest is bounded and cancellable (P1), `model.env` values are in the keyed header (P2), `gemini` is verified only with `GEMINI_CLI_HOME` (P3), scanner and PoC time count on resume (P4). Automation added: the ADR fitness-line check, an out-of-order step refusal test, v1 fixtures with every optional field. New benchmark: `BenchmarkFilesDigest` (about 190 MB/s on the review machine).
 
 ### v0.3 (2026-11-24, `7d5843c`)
 
@@ -370,7 +376,7 @@ Version diff `v0.2.0..7d5843c`: 175 files, +9368/-167. Layers hold, no file over
 
 ### v0.2 (2026-11-22, `5d7d2cb`)
 
-Review PR: [#306](https://github.com/sneakercreepers/creep/pull/306) (findings table there; no issues by maintainer decision). `internal/redact` benchmarks, one run (`-count 1 -benchmem`), Windows amd64, i7-10510U, measured while `make check` and other jobs ran on the same machine, so read them as an upper bound:
+Review PR: [#306](https://github.com/Ludocius/creep/pull/306) (findings table there; no issues by maintainer decision). `internal/redact` benchmarks, one run (`-count 1 -benchmem`), Windows amd64, i7-10510U, measured while `make check` and other jobs ran on the same machine, so read them as an upper bound:
 
 | Benchmark | Time per op | Note |
 |---|---|---|
@@ -391,12 +397,12 @@ Which findings could become automated checks: unused layer allowances could be a
 
 ## Engineering principles
 
-[docs/architecture.md §8](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#8-engineering-principles): defaults the developer follows and the auditor checks on every PR (patterns only for real duplication, deep modules, tests on edge cases and failure paths, bounded work, Go-style SOLID, plain functions first).
+[docs/architecture.md §8](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#8-engineering-principles): defaults the developer follows and the auditor checks on every PR (patterns only for real duplication, deep modules, tests on edge cases and failure paths, bounded work, Go-style SOLID, plain functions first).
 
 ## Fitness functions
 
-[docs/architecture.md §9](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
+[docs/architecture.md §9](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
 
 ## Evolutionary architecture
 
-[docs/architecture.md §10](https://github.com/sneakercreepers/creep/blob/main/docs/architecture.md#10-evolutionary-architecture): which ideas from *Building Evolutionary Architectures* creep adopts for a single-binary CLI (fitness functions, incremental change, anticorruption layer, data over code) and which it skips on purpose.
+[docs/architecture.md §10](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#10-evolutionary-architecture): which ideas from *Building Evolutionary Architectures* creep adopts for a single-binary CLI (fitness functions, incremental change, anticorruption layer, data over code) and which it skips on purpose.

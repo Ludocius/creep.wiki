@@ -1,6 +1,6 @@
 # Sandbox
 
-Summarizes [ADR 0016](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0016-sandbox-runtime.md) (runtime, profile, network, build), [ADR 0019](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0019-poc-templates.md) (PoC runner) and the [README sandbox section](https://github.com/sneakercreepers/creep#commands-and-flags) for `main` (v0.2). If they disagree, the ADRs win.
+Summarizes [ADR 0016](https://github.com/Ludocius/creep/blob/main/docs/adr/0016-sandbox-runtime.md) (runtime, profile, network, build), [ADR 0019](https://github.com/Ludocius/creep/blob/main/docs/adr/0019-poc-templates.md) (PoC runner) and the [README sandbox section](https://github.com/Ludocius/creep#commands-and-flags) for `main` (v0.2). If they disagree, the ADRs win.
 
 The sandbox is **optional**. Without it creep scans as in v0.1: findings stay `probable`, and nothing runs in a container. With it, a **nightly** scan can raise a finding to `verified` by running a proof of concept (PoC) against the app the repository builds. A pr scan never uses it.
 
@@ -20,7 +20,7 @@ Then `creep doctor` lists each runtime it found, the one a scan would use, its r
 
 ## Engine versions
 
-A runtime is usable only with a patched engine, because older ones let a build escape through links a Dockerfile check cannot see (CVE-2024-21626, CVE-2024-1753, CVE-2024-23652; [ADR 0016](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0016-sandbox-runtime.md), #311):
+A runtime is usable only with a patched engine, because older ones let a build escape through links a Dockerfile check cannot see (CVE-2024-21626, CVE-2024-1753, CVE-2024-23652; [ADR 0016](https://github.com/Ludocius/creep/blob/main/docs/adr/0016-sandbox-runtime.md), #311):
 
 | Runtime | Minimum |
 |---|---|
@@ -46,7 +46,7 @@ Only `creep scan --mode nightly` (or a GitHub Actions `schedule` event) and `cre
 | PoC requests | a BusyBox runner container that sends creep's rendered request bytes with `nc` to `app:<port>` | internal network only |
 | the database marker lookup | a `psql` client container with a fixed query | internal network only |
 
-What never happens: model output is never executed, on the host or anywhere (invariant 4). The model picks a closed PoC template and typed parameters; creep renders the HTTP request bytes itself, with no host, scheme or port the model can choose ([ADR 0019](https://github.com/sneakercreepers/creep/blob/main/docs/adr/0019-poc-templates.md)). The host never connects to the app; no container mounts the runtime socket or host credentials.
+What never happens: model output is never executed, on the host or anywhere (invariant 4). The model picks a closed PoC template and typed parameters; creep renders the HTTP request bytes itself, with no host, scheme or port the model can choose ([ADR 0019](https://github.com/Ludocius/creep/blob/main/docs/adr/0019-poc-templates.md)). The host never connects to the app; no container mounts the runtime socket or host credentials.
 
 **Every container** runs with `--rm`, `--pull=never`, no network unless it joins the run network, `--cap-drop=ALL`, `no-new-privileges`, a read-only root with a small `noexec` `/tmp`, user `65534:65534`, 128 pids, 512 MB memory, 1 CPU, private IPC, no log driver, and empty proxy variables. Mounts are read-only single files from creep's own 0700 work directory.
 
