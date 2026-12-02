@@ -1,7 +1,7 @@
 # Using creep from an agent (MCP)
 
 > [!IMPORTANT]
-> **Versions.** `creep mcp` is on `main` since #32 ([PR #323](https://github.com/Ludocius/creep/pull/323), [ADR 0027](https://github.com/Ludocius/creep/blob/main/docs/adr/0027-mcp-server.md)) and ships with v0.3; `v0.2.0` does not have it (`creep help` lists `mcp` when yours does). Install a release as in [Install and verify](Install-and-verify). If this page and the [README](https://github.com/Ludocius/creep#mcp-server) disagree, the README wins.
+> **Versions.** `creep mcp` is on `main` since #32 ([PR #323](https://github.com/Ludocius/creep/pull/323), [ADR 0027](https://github.com/Ludocius/creep/blob/main/docs/adr/0027-mcp-server.md)) and ships with v0.3; `v0.2.0` does not have it (`creep help` lists `mcp` when yours does). Install a release as in [Install and verify](Install-and-verify). If this page and [ADR 0027](https://github.com/Ludocius/creep/blob/main/docs/adr/0027-mcp-server.md) disagree, the ADR wins.
 
 `creep mcp` lets a coding agent (Claude Code, an IDE agent, any MCP client) call creep as a tool over the Model Context Protocol, on stdio only. creep opens no socket for it: the agent starts `creep mcp` as a child process and talks over its stdin and stdout.
 

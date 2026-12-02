@@ -1,6 +1,6 @@
 # Install and verify
 
-Mirrors the [README install section](https://github.com/Ludocius/creep#install) and [SECURITY.md](https://github.com/Ludocius/creep/blob/main/SECURITY.md#verifying-a-release). If they disagree, SECURITY.md wins.
+The full install guide; the [README](https://github.com/Ludocius/creep#install) keeps a short form. Verification follows [SECURITY.md](https://github.com/Ludocius/creep/blob/main/SECURITY.md#verifying-a-release). If they disagree, SECURITY.md wins.
 
 ## With Go (quickest)
 
@@ -82,4 +82,4 @@ creep doctor
 creep scan
 ```
 
-Presets, the HTTP contract, exit codes and config rules: [README](https://github.com/Ludocius/creep#quick-start).
+Presets and the HTTP contract: [Models and presets](Models-and-presets); exit codes: [Output and exit codes](Output-and-exit-codes); config rules: [Configuration](Configuration); every command: [Commands and flags](Commands-and-flags).

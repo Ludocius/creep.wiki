@@ -2,6 +2,8 @@
 
 Guides: [Quickstart](Quickstart) · [Sandbox](Sandbox) · [Verification statuses](Verification-statuses) · [CI with the Action](CI-with-the-Action) · [Nightly scan](Nightly-scan) · [Local models](Local-models) · [FAQ](FAQ)
 
+Reference: [Commands and flags](Commands-and-flags) · [Output and exit codes](Output-and-exit-codes) · [Configuration](Configuration) · [Models and presets](Models-and-presets) · [Calibration](Calibration) · [Languages](Languages) · [Guarantees and limits](Guarantees-and-limits) · [Roadmap](Roadmap)
+
 Contributing: [Writing recipes](Writing-recipes) · [Using creep from an agent (MCP)](Using-creep-from-an-agent) · [Sharing model results](Sharing-model-results)
 
 1. [Architecture](Architecture)

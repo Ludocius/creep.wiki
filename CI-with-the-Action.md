@@ -1,6 +1,6 @@
 # CI with the Action
 
-Summarizes [`action.yml`](https://github.com/Ludocius/creep/blob/main/action.yml), [ADR 0023](https://github.com/Ludocius/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/Ludocius/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) and the [README CI and Action sections](https://github.com/Ludocius/creep#ci-pull-request-and-nightly-scans) for `main` (v0.2). If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
+Summarizes [`action.yml`](https://github.com/Ludocius/creep/blob/main/action.yml), [ADR 0023](https://github.com/Ludocius/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/Ludocius/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) for `main`. If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
 
 > `--mode`, `--changed` and `--baseline` need creep v0.2. With an older `version`, setting the `mode` or `baseline` input makes creep exit 2, which fails the job, and so does a pull request with the default `incremental: true`, which passes `--changed`: set `incremental: "false"` with v0.1.0.
 
@@ -98,7 +98,7 @@ Nothing else. Verifying creep's public release attestation needs no permission. 
 
 - A nightly scan also reads `gates.pr`, so it never passes what a pr scan of the same commit fails.
 - A nightly scan that could not verify (sandbox off, verification unavailable, or a PoC candidate with no completed run) reads `gates.nightly` at probable: `verified:high` becomes `probable:high`.
-- A finding no PoC template can verify (`ssrf`, `command_injection`, `nosql_injection`, scanner findings) is always read at probable in nightly mode; accept it with a baseline entry.
+- A finding no PoC template can verify (`ssrf`, `command_injection`, `code_injection`, `insecure_deserialization`, `nosql_injection`, scanner findings) is always read at probable in nightly mode; accept it with a baseline entry.
 - A PoC that ran and never verified leaves a `probable` finding: `gates.pr` still fails a critical one, but a 0/5 probable high passes both default gates. Set `gates.nightly: probable:high` in the user file or policy to fail on those too.
 - The policy's `limits.gates.pr` and `limits.gates.nightly` floor both keys in every mode; the project file may only make either stricter.
 - Every scan prints one `gate:` line on stderr, for example `gate: nightly mode (GitHub Actions schedule event): gates.nightly "verified:high" (default) read as "probable:high": verification unavailable (no_runtime); gates.pr "probable:critical" (default) also applies; a finding with no PoC template is read at probable`. `creep config explain` ends with `mode` and `gate` rows.
@@ -152,3 +152,32 @@ creep scan --baseline "$RUNNER_TEMP/baseline.json"
 | 2 | usage or configuration error (bad `--mode`, bad baseline, ...) | fails |
 | 3 | model or sandbox error | fails |
 | 4 | incomplete run: report written, not everything evaluated (budget, `budget.max_seconds` deadline, ...) | fails |
+
+## The Action in brief
+
+Moved from the README (2026-12-02).
+
+The repository root is a composite Action ([ADR 0023](https://github.com/Ludocius/creep/blob/main/docs/adr/0023-github-action.md)). Full example: [docs/examples/creep-action.yml](https://github.com/Ludocius/creep/blob/main/docs/examples/creep-action.yml).
+
+```yaml
+permissions:
+  contents: read
+  security-events: write   # SARIF upload to code scanning
+  pull-requests: write     # the pull request comment; not needed with comment: "false"
+steps:
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    with: { fetch-depth: 2, persist-credentials: false }
+  - uses: Ludocius/creep@<commit SHA of the release tag> # <release tag>
+    env:
+      CREEP_POLICY: ${{ runner.temp }}/creep-policy.yaml   # model, endpoint and consent, written by an earlier step
+    with:
+      version: <release tag>
+      api-key: ${{ secrets.CREEP_API_KEY }}
+```
+
+- **Verified install.** It downloads the release archive for the runner (Linux or macOS, X64 or ARM64) and runs it only after its SHA-256 matches `checksums.txt` and `gh attestation verify` accepts its build provenance from this repository's release workflow at that tag, built on a GitHub-hosted runner. `version` defaults to the tag the Action is used at; pinned by commit SHA, set it. There is no moving `v0` tag.
+- **Forks and events.** It runs on `pull_request`, `push`, `schedule`, `workflow_dispatch` and `merge_group`, and fails on any other event (never use `pull_request_target`). On a pull request from a fork it fails if a model key is set, and otherwise runs without the comment. A fork's pull request gets no key, so the example skips that job and scans the change on push after review.
+- **Verdict.** Every exit code but `0` fails the job, and `4` (incomplete) fails exactly like `1`: a pull request whose `creep.yaml` lowers its own budget cannot pass. SARIF upload and the comment still run first.
+- **Pull requests.** With `incremental` (default) it scans only the changed files (`--changed`, from the base commit; check out with `fetch-depth: 2`). The `baseline` input is read from the base commit on a pull request or a merge group, so the change under review cannot suppress its own finding.
+- **Comment and annotations.** One comment, found by a hidden marker and updated in place, holding creep's Markdown report, which escapes every repository and model string. It is found again among the token account's comments: the workflow token's or a personal token's; with a GitHub App token a new comment is posted each run. Annotations come from code scanning, which marks on a pull request only the alerts its SARIF adds; keep `working-directory` at the repository root when uploading. creep emits no fixes yet, so there are no `suggestion` blocks (deferred to the v3 fix stage).
+- **Inputs.** `version`, `api-key`, `config` (`--config`), `mode` (`--mode`), `baseline`, `incremental`, `working-directory`, `upload-sarif`, `comment`, `github-token`; outputs `exit-code`, `sarif`, `report`, `markdown`. `creep-path` exists only for the Action's own self-test (CI job `action`) and runs an unverified binary.

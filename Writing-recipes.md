@@ -1,6 +1,6 @@
 # Writing recipes
 
-A recipe teaches creep about one kind of sink: a hint for the model and two fixtures, one vulnerable and one safe, that prove the hint works with your model. Recipes are JSON data, never code. The rules behind them: [ADR 0025](https://github.com/Ludocius/creep/blob/main/docs/adr/0025-recipes.md) (format and trust) and [ADR 0028](https://github.com/Ludocius/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md) (installing pinned recipes). If this page and the README disagree, the README wins.
+A recipe teaches creep about one kind of sink: a hint for the model and two fixtures, one vulnerable and one safe, that prove the hint works with your model. Recipes are JSON data, never code. The rules behind them: [ADR 0025](https://github.com/Ludocius/creep/blob/main/docs/adr/0025-recipes.md) (format and trust) and [ADR 0028](https://github.com/Ludocius/creep/blob/main/docs/adr/0028-recipe-install-and-lock.md) (installing pinned recipes). If this page and the ADRs disagree, the ADRs win; the command reference is in [Commands and flags](Commands-and-flags).
 
 **Versions.** `creep recipe new|lint|test` are in `v0.2.0`. `creep recipe add`, `creep.lock` and scans that use installed recipes are on `main` since #34 and ship with v0.3; install a release as in [Install and verify](Install-and-verify).
 

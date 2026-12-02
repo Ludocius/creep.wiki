@@ -1,6 +1,6 @@
 # FAQ
 
-For `main` (v0.2). The [README](https://github.com/Ludocius/creep#readme) and the [ADRs](Decisions) win where this page disagrees.
+For `main` (v0.2). The [ADRs](Decisions) win where this page disagrees.
 
 ## Do I need Docker?
 

@@ -1,6 +1,6 @@
 # Sharing model results
 
-creep calibrates your model per vulnerability class instead of trusting public benchmarks, so results from other people's models help everyone choose one. This page says what to run, what is safe to post and where. The rules behind it: [ADR 0030](https://github.com/Ludocius/creep/blob/main/docs/adr/0030-creep-bench.md) (creep-bench) and the calibration section of the [README](https://github.com/Ludocius/creep#readme). If this page and the README disagree, the README wins.
+creep calibrates your model per vulnerability class instead of trusting public benchmarks, so results from other people's models help everyone choose one. This page says what to run, what is safe to post and where. The rules behind it: [ADR 0030](https://github.com/Ludocius/creep/blob/main/docs/adr/0030-creep-bench.md) (creep-bench) and [Calibration](Calibration). If this page and the ADRs disagree, the ADRs win.
 
 **Versions.** `creep bench` is on `main` since #35 and ships with v0.3; `v0.2.0` does not have it. Install a release as in [Install and verify](Install-and-verify). Calibration results (section 2) work with every release.
 

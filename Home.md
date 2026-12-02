@@ -1,6 +1,6 @@
 # creep wiki
 
-`creep` is a model-agnostic CLI, written in Go as a single binary (Apache-2.0), that finds vulnerabilities in your own local source code with whatever model you have, small or large, local or cloud. It calibrates your model per vulnerability class, reports what it did **not** check (exit 4 for an incomplete run), redacts secrets before any model call and logs every call in `egress.log`. See the [README](https://github.com/Ludocius/creep#readme).
+`creep` is a model-agnostic CLI, written in Go as a single binary (Apache-2.0), that finds vulnerabilities in your own local source code with whatever model you have, small or large, local or cloud. It calibrates your model per vulnerability class, reports what it did **not** check (exit 4 for an incomplete run), redacts secrets before any model call and logs every call in `egress.log`. See the [README](https://github.com/Ludocius/creep#readme) for install and a quick start; the details live here, under [Reference](#reference-moved-from-the-readme).
 
 [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md) is the source of truth. This wiki summarizes and links to it.
 
@@ -22,6 +22,8 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 
 ## Roadmap
 
+The README's version table with every issue and ADR: [Roadmap](Roadmap). Live tracking: [Roadmap project](https://github.com/users/Ludocius/projects/5).
+
 | Version | Themes |
 |---|---|
 | **v0.1** (released: `v0.1.0`) | `scan`, `why`, `estimate`, `--stats`, `doctor`; Python (Flask, FastAPI) and JS/TS (Express) via static analysis, replaced in v0.2; calibration, planner, reader; HTTP and command contracts with tool canary and presets; redaction, gateway, `egress.log`; gitleaks and osv-scanner offline; SARIF, JSON, Markdown; protection tests; signed release workflow |
@@ -31,6 +33,20 @@ v0.2.0 adds: **language-agnostic analysis** (#265, [ADR 0017](https://github.com
 | **v0.5** (released: `v0.5.1`) | Homebrew tap and Scoop bucket published by the release workflow (#344, #346, [ADR 0033](https://github.com/Ludocius/creep/blob/main/docs/adr/0033-package-managers.md)), `go install` first (#345); release review fixed (#349); first tap and bucket publish fixed (#352) |
 | **v0.7** (in progress) | Live tier-M and tier-L reader fixtures (#385), canary spacing (#387), bounded wildcard cost (#388); move to `Ludocius/creep` with the cask and the manifest in the repository and `package-check` required (#403, #400, ADR 0040); release review pending |
 | **v0.6** (released: `v0.6.0`) | Unfit-model floor (#363), language-neutral calibration (#358), `creep doctor` model probes (#362), classes not looked for (#365, #371), any text file read and a proven vendor (#366, #380), `flaskpg` verified end to end (#364, #374), Ollama end-to-end job, live fixtures and a pinned 7B bench baseline (#367, #356, #355), package installs checked (#357); release review fixed (#386, #389) |
+
+## Reference (moved from the README)
+
+The README keeps what creep does, install, a quick start and links; since 2026-12-02 everything else is here.
+
+- [Commands and flags](Commands-and-flags): every command and flag; incremental scans with `--changed`
+- [Output and exit codes](Output-and-exit-codes): report files, exit codes 0 to 4, baselines and accepted risks
+- [Configuration](Configuration): layers, what the repository's `creep.yaml` cannot do, the scan deadline, optional scanners
+- [Models and presets](Models-and-presets): `claude-code`, `gemini`, `codex`, `ollama`, the HTTP contract, your own model CLI, `creep doctor` probes
+- [Local models](Local-models): Ollama setup and what a small local model does today
+- [Calibration](Calibration): tiers, cost, cache and the unfit-model floor
+- [Languages](Languages): what is read, what is not, and the language limits
+- [Guarantees and limits](Guarantees-and-limits): the pipeline, the fixed guarantees, classes not looked for, redaction, vendor and link limits
+- [Roadmap](Roadmap): every version and its scope
 
 ## Guides (v0.2, `main`)
 
