@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -17,7 +17,7 @@ flowchart LR
   clone[("Operator's git clone<br/>at a full commit SHA")] -- "creep recipe add (no fetch)" --> store[("~/.creep/recipes<br/>files + creep.lock")]
   store -- "verified each scan" --> creep
   docker -. "rootless Podman build only, after a canary" .-> mirror["Operator's mirror network<br/>(sandbox.mirror, v0.3)"]
-  creep --> out[("Reports SARIF/JSON/MD<br/>run state JSONL (header digests, step records),<br/>.creep/lock, egress.log (+ reserve),<br/>payloads/, .creep/bundles/")]
+  creep --> out[("Reports SARIF/JSON/MD/HTML<br/>(.creep/report.html: one inert page, v0.8)<br/>run state JSONL (header digests, step records),<br/>.creep/lock, egress.log (+ reserve),<br/>payloads/, .creep/bundles/")]
   creep -- "creep init: create-exclusive in os.Root (v0.4)" --> yaml[("./creep.yaml<br/>template v1, never overwritten")]
 ```
 
@@ -43,7 +43,7 @@ flowchart LR
   verify --> fix["6 fix (v3)"]
   read --> bl["baseline<br/>fingerprints, expiries;<br/>gate skips, report lists"]
   verify --> bl
-  bl --> report["7 report<br/>SARIF, JSON, Markdown<br/>exit 4 if incomplete;<br/>not_looked_for list (memory_safety, xss, xxe, ...);<br/>code_injection, insecure_deserialization<br/>are their own classes (ADR 0034)"]
+  bl --> report["7 report<br/>SARIF, JSON, Markdown, HTML (v0.8)<br/>exit 4 if incomplete;<br/>not_looked_for list (memory_safety, xss, xxe, ...);<br/>code_injection, insecure_deserialization<br/>are their own classes (ADR 0034)"]
   scan["scanrun<br/>gitleaks, osv-scanner"] --> report
   subgraph gw["gateway (calibrate, discovery, reader and PoC calls)"]
     direction LR
@@ -257,7 +257,9 @@ No layer or Go package change in the product; one new tool package, `internal/to
 ```mermaid
 flowchart LR
   t["signed v* tag on main"] --> g["bench-gate + ancestry"]
-  g --> e1{{"release environment<br/>maintainer approval"}}
+  g --> pt["package-token job (v0.8, #416)<br/>preflight: token valid, fine-grained,<br/>not expiring, Pull requests write"]
+  pt -->|"bad token: run fails,<br/>nothing built or published"| stop(("fail"))
+  pt --> e1{{"release environment<br/>maintainer approval"}}
   e1 --> r["release job: goreleaser builds archives,<br/>checksums.txt, cask, manifest (skip_upload)"]
   r --> s["cosign signature, SBOM, provenance<br/>draft, verify, publish"]
   s --> e2{{"release environment<br/>second approval"}}
@@ -325,12 +327,52 @@ flowchart LR
   base[("tools/benchgate/baseline.json<br/>first baseline set by the maintainer, #384")] --> gate
   res --> gate["tools/benchgate"] --> rel["release.yml bench-gate"]
   loc["local recorder, maintainer's machine<br/>CREEP_LIVE_PRESET=claude-code, CREEP_LIVE_TIER=M or L<br/>calls through EgressLog.Exec, tool canary, reply hygiene"] --> fxml[("tier-M and tier-L reader fixtures<br/>claude-haiku-5-5 (M), claude-sonnet-5-5 (L)<br/>reviewed, committed by the maintainer")]
-  rel --> prj["package-repos"] --> relpr["release PR packages/creep-vX.Y.Z<br/>Casks/creep.rb, bucket/creep.json"]
+  rel --> ptk["package-token preflight (v0.8)"] --> prj["package-repos"] --> relpr["release PR packages/creep-vX.Y.Z<br/>Casks/creep.rb, bucket/creep.json"]
   anypr["every pull request"] --> pc["package-check.yml (required)<br/>skips unless a manifest, its workflow<br/>or the package script changed;<br/>brew on macOS arm64 + Intel, scoop on Windows"]
   relpr --> pc
 ```
 
 Tiers M and L reader fixtures are live since #385 ([#401](https://github.com/Ludocius/creep/pull/401), ADR 0038 amendment, Proposed): recorded through the embedded `claude-code` preset on the maintainer's machine, not in CI.
+
+## Added in v0.8
+
+No new Go package and no layer change. `report` gains an HTML writer over the same `report.Report` (`html.go`, `htmlsections.go`, `html/template` from the standard library); `release.yml` gains a `package-token` job before `release`; `gateway` refuses cmd.exe-special characters for a Windows `.cmd` or `.bat` model CLI (ADR 0014 amendment).
+
+### HTML report path (ADR 0009 amendment, #411, #415)
+
+```mermaid
+flowchart LR
+  cfg["report.formats: [html]<br/>or --format html<br/>(operator layers only; project file refused)"] --> fin["cli finish: writeReports"]
+  st[("run state")] --> rep["report.New<br/>one Report for every format"]
+  rep --> md["WriteMarkdown<br/>visible(): escapes | too"]
+  rep --> ht["WriteHTML<br/>visibleHTML(): control, format,<br/>bidi runes and bad UTF-8 as Go escapes"]
+  ht --> tpl["html/template<br/>escapes markup; no value is a URL,<br/>attribute or CSS"]
+  tpl --> page[(".creep/report.html<br/>inline CSS, no script, link, image or URL,<br/>CSP default-src 'none', no-referrer")]
+  tpl --> so["stdout with --format html<br/>(incomplete mark on stderr)"]
+  fin -->|"name passes report.ValidPath;<br/>old report removed at run start"| page
+  md -.->|"same sections in order:<br/>TestHTMLHeadingsMatchMarkdown"| ht
+```
+
+`TestHTMLEscapesHostileValues` builds a page from hostile values in every text field; `TestHTMLSelfContained` fails on any script, `src`, `href`, `url(` or `@import`; goldens `testdata/golden/{complete,incomplete}.html` pin the page. The default formats stay JSON, Markdown and SARIF; JSON v1 does not change; `creep bench` refuses `--format html`.
+
+### Package-token preflight (ADR 0040 #413 amendment, #416)
+
+```mermaid
+flowchart LR
+  tag["signed v* tag on main"] --> anc["ancestry"]
+  anc --> pt["package-token job<br/>ubuntu-latest, release environment,<br/>contents: read, persist-credentials: false"]
+  pt --> sh["package-token-preflight.sh<br/>token only in this step's env,<br/>never on argv or in output"]
+  sh --> c1{"token set, accepted,<br/>fine-grained, expires > 1 day,<br/>account can write the repo?"}
+  c1 -->|"no"| f(("run fails"))
+  c1 -->|"yes"| probe["probe: pull request main into main"]
+  probe -->|"403 / 404: no Pull requests write"| f
+  probe -->|"422 No commits between"| ok["pass, nothing opened"]
+  probe -->|"201 (should not happen)"| close["close that pull request, fail"]
+  ok --> rel["release (needs bench-gate, ancestry, package-token)"]
+  rel --> pr["package-repos: release pull request"]
+```
+
+`tools/budget:TestPackageReposTokenOnlyInPushStep` allows `PACKAGE_REPOS_TOKEN` in exactly two step envs (the preflight and the push); `tools/releasescripts:TestPackageTokenPreflight` and `TestPackageTokenPreflightCleansUp` run the script under bash with a fake `gh` (threat model P6). Residual: the probe relies on GitHub checking the permission before it validates the pull request.
 
 ## Trust rules after the v0.1 pentest
 
@@ -354,9 +396,13 @@ flowchart LR
 - **`creep init` only writes a commented-out template.** The `./creep.yaml` it writes changes nothing until edited, and the project file still only tightens.
 - **A resume never re-sends a finished step**, never resets a budget or deadline, and refuses (exit 2, nothing sent) any changed setting, `model.env` value, baseline, file, tier or recording (ADR 0032).
 - **Presets close what their flags can.** `gemini` adds `--skip-trust` and blocks MCP servers, and is API-key only (`GEMINI_API_KEY`); since v0.4 it is `verified: true` only when `model.env` declares `GEMINI_CLI_HOME` (`verified_env`, #338), otherwise every scan warns; `codex` adds `--ignore-user-config`, the shell and image tools off and `project_root_markers=[]`. There is no `antigravity` preset: Antigravity CLI cannot switch its tools off (#258). A `verified: true` preset's argv is pinned by `TestVerifiedPresetsArePinned` (#229, ADR 0015 amended).
-- **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
+- **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified; re-checked with codex-cli 0.172.0 in v0.8, #412, which adds the browser and computer-use overrides), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.8 (2026-12-03, `ff71396`)
+
+Version diff `v0.7.0..ff71396` (#415, #416, #417, #420, #421): 64 files, +2006/-167. Layers, contracts and invariants hold; no Critical, High or Medium. Low: the §6 matrix is stale after #421 (`gateway`, `cli`, presets follow-ups); the presets' `tools_off` flags are restated in `models/canary_fix.go` and `cli/doctorexit.go` with only a one-way test; the §9 command-model row does not name the Windows shim refusal or its windows-latest-only test. Info: `TestPackageReposTokenOnlyInPushStep` grew to 70 lines and `cli/scanout.go` sits at 370 of 400; the ADR 0009, 0014, 0015, 0017 and 0040 amendments must be Accepted on `main` before the tag. All are planned for one release-review PR.
 
 ### v0.6 (2026-11-29, released as `v0.6.0`)
 
