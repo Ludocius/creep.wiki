@@ -42,3 +42,14 @@ make protections                  # fixed-protection tests (required CI job `pro
 ```
 
 CI also runs golangci-lint, govulncheck and gitleaks.
+
+## Rotating `PACKAGE_REPOS_TOKEN`
+
+The release workflow's `package-token` job checks this token before anything is built ([#413](https://github.com/Ludocius/creep/issues/413)). To rotate it:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token: resource owner `Ludocius`, **Only select repositories: `Ludocius/creep`**, expiration **90 days or less**, repository permissions **Contents: Read and write** and **Pull requests: Read and write** (Metadata read is added automatically). Nothing else.
+2. Check it before storing it: `make package-token`, then paste the token at the prompt (not echoed), or pipe it from a password manager. Never pass it as an argument. The check asks GitHub for a pull request from `main` into `main`, which GitHub refuses (422) after its permission check, so nothing is opened.
+3. Store it: repository Settings → Environments → `release` → `PACKAGE_REPOS_TOKEN` → Update secret.
+4. Revoke the previous token.
+5. At the next tag, approve `package-token` first; if it fails, nothing was built or published: fix the token and re-run. Then approve `release`, then `package-repos`.
+6. Rotate early when the preflight warns the token expires within 14 days, and right away on any suspicion of a leak.
