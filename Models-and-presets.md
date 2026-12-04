@@ -58,3 +58,19 @@ egress:
 ## Your own model CLI
 
 Your own CLI also works with `contract: command` and `run:` (prompt on stdin, JSON on stdout), or `--model-run <cmd>`. It runs only through the gateway: no shell, an empty private directory under the user cache directory, a minimal environment, a timeout and an output cap ([ADR 0014](https://github.com/Ludocius/creep/blob/main/docs/adr/0014-command-model-through-gateway.md)).
+
+## Weekly live check (#419)
+
+The `Presets live` workflow runs each preset's real CLI every Monday and on dispatch, from `main` only (never on a pull request or a fork), so a CLI release that breaks a preset shows up before a user's scan does.
+
+| Job | CLI | Passes when |
+|---|---|---|
+| `claude-code` | Claude Code | `creep doctor` exits 0 |
+| `gemini` | Gemini CLI, isolated `GEMINI_CLI_HOME` | `creep doctor` exits 0 |
+| `codex` | codex-cli | the tool canary passes, and the tools-on control fails on it (exit 3) |
+
+Each CLI is installed with `npm ci --ignore-scripts` from a committed lockfile (`.github/presets-live/<preset>/`) at the version in the preset header's `Checked with` line; a test fails `make check` when header, lockfile and workflow disagree.
+
+**Keys** live only as secrets of the `presets-live` environment (deploys from `main` only, created by `make repo-settings`): `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, optionally `CODEX_API_KEY`. Use keys with a low spend limit. They reach only the doctor step and the CLI through `model.env`, never argv or the log. A job whose key is missing is skipped with a notice.
+
+**When a job fails**, redo the manual canary check (CONTRIBUTING.md, Model presets) on the new CLI, then update the preset header, the lockfile and the workflow in one pull request. Threat model: row C7.
