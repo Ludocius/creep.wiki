@@ -2,7 +2,7 @@
 
 Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
 
-`creep scan` writes `.creep/report.json` ([schema v1](https://github.com/Ludocius/creep/blob/main/docs/schemas/report-v1.json)), `.creep/report.sarif` and `.creep/report.md`, per `report.formats`. Reports from earlier runs are removed before each run. Each class is `covered`, `partial` or `not_evaluated`, with the reason. Every report also lists the classes no scan looks for (see [Limits](Guarantees-and-limits#limits)), in JSON as `coverage.not_looked_for`; code eval and deserialization sinks are reported as `code_injection` and `insecure_deserialization`. Schema v1 changes additively only; a not-evaluated file can have the reason `unchanged` (left out of an incremental scan).
+`creep scan` writes `.creep/report.json` ([schema v1](https://github.com/Ludocius/creep/blob/main/docs/schemas/report-v1.json)), `.creep/report.sarif`, `.creep/report.md` and `.creep/report.html`, per `report.formats`. Reports from earlier runs are removed before each run. Each class is `covered`, `partial` or `not_evaluated`, with the reason. Every report also lists the classes no scan looks for (see [Limits](Guarantees-and-limits#limits)), in JSON as `coverage.not_looked_for`; code eval and deserialization sinks are reported as `code_injection` and `insecure_deserialization`. Schema v1 changes additively only; a not-evaluated file can have the reason `unchanged` (left out of an incremental scan).
 
 | Code | Meaning |
 |---|---|

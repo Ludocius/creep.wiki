@@ -80,4 +80,4 @@ Recipes are the format for that ([ADR 0025](https://github.com/Ludocius/creep/bl
 
 ## Is the `codex` preset safe to use?
 
-Not on untrusted code. Its shell, image, web and app tools are off (checked with codex-cli 0.171.0, #272), but `apply_patch` cannot be switched off and lets injected code learn whether a host file exists and holds a given line, and the CLI reads `~/.codex/AGENTS.md`. So the preset stays unverified and creep warns at `creep doctor` and every scan. Prefer `claude-code` or `ollama`.
+Not on untrusted code. Its shell, image, web and app tools are off (checked with codex-cli 0.171.0, #272; re-checked on 0.172.0, #412, #417), but `apply_patch` cannot be switched off and lets injected code learn whether a host file exists and holds a given line, and the CLI reads `~/.codex/AGENTS.md`. So the preset stays unverified and creep warns at `creep doctor` and every scan. Prefer `claude-code` or `ollama`.

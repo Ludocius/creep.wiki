@@ -10,15 +10,13 @@ Needs Go 1.25 or later. From v0.7.0 on:
 go install github.com/Ludocius/creep/cmd/creep@latest
 ```
 
-Until v0.7.0 is tagged, `@latest` on that path resolves v0.6.0, whose `go.mod` still names the old path, and fails; install the current release with `go install github.com/sneakercreepers/creep/cmd/creep@v0.6.0` instead.
-
 This builds from source through the Go module proxy and checksum database, so there is no cosign signature or attestation to check; for a verified binary use the release archive below. Or from a clone: `git clone https://github.com/Ludocius/creep && cd creep && make build`. Homebrew and Scoop: see [With Homebrew or Scoop](#with-homebrew-or-scoop).
 
 The module path is `github.com/Ludocius/creep` from v0.7.0 on, spelled with the capital `L` (the module cache stores it as `!ludocius`; a lowercase path fails with "module declares its path as"). The old path `github.com/sneakercreepers/creep` serves only v0.1.0 to v0.6.0, so switch to the new one ([ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md)).
 
 ## From the GitHub release
 
-Download your archive (linux, darwin, windows · amd64, arm64), `checksums.txt` and `checksums.txt.sigstore.json` from [Releases](https://github.com/Ludocius/creep/releases). The current one is [`v0.6.0`](https://github.com/Ludocius/creep/releases/tag/v0.6.0).
+Download your archive (linux, darwin, windows · amd64, arm64), `checksums.txt` and `checksums.txt.sigstore.json` from [Releases](https://github.com/Ludocius/creep/releases). The current one is [the latest release](https://github.com/Ludocius/creep/releases/latest).
 
 Verify before running it, with cosign v3+ and the GitHub CLI ([SECURITY.md](https://github.com/Ludocius/creep/blob/main/SECURITY.md#verifying-a-release)). The signer depends on the release, because the repository moved from `sneakercreepers/creep` to `Ludocius/creep` on 2026-12-02 ([ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md)).
 

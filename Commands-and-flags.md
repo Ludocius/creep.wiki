@@ -36,7 +36,7 @@ Moved from the README (2026-12-02). Where this page and the ADRs disagree, the A
 | `--changed <file>` | `scan`, `estimate` and `resume`: evaluate only the paths listed in the file (see [Incremental scans](Commands-and-flags#incremental-scans)) |
 | `--stability <n>` | `scan`, `estimate` and `resume`: send every discovery batch and hypothesis to the model n times (1 to 5); a probable finding seen in fewer runs is labeled `unstable discovery: seen in 2 of 3 runs` in every report (JSON `stability`), apart from an intermittent PoC; it never lowers a finding or changes the gate, costs about n times the calls (`creep estimate --stability n` shows it), and feeds per-class counts into the calibration line ([ADR 0024](https://github.com/Ludocius/creep/blob/main/docs/adr/0024-discovery-stability.md)) |
 | `--price-in <n>` / `--price-out <n>` | `estimate` and `--stats`: price per 1M input/output tokens, for a cost |
-| `--format`, `--log-level` | Output format (`text`, `json`, `sarif`, `markdown`) and log level |
+| `--format`, `--log-level` | Output format (`text`, `json`, `sarif`, `markdown`, `html`) and log level |
 | `--baseline <file>` | `scan` and `resume`: the gate skips findings a live entry of the file matches, each still listed; `accept`: the file to write |
 | `--baseline-write` | `scan` and `resume`: rewrite `--baseline` from this run's findings (a complete run only); accepted risks are kept, baseline entries expire in 90 days |
 | `--expires <n>d`, `--reason <text>` | `accept`: when the accepted risk expires, and why it is accepted |

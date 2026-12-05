@@ -257,13 +257,13 @@ No layer or Go package change in the product; one new tool package, `internal/to
 ```mermaid
 flowchart LR
   t["signed v* tag on main"] --> g["bench-gate + ancestry"]
-  g --> pt["package-token job (v0.8, #416)<br/>preflight: token valid, fine-grained,<br/>not expiring, Pull requests write"]
+  g --> pt["package-token job (v0.8, #416)<br/>mints a one-hour App token (#429)<br/>preflight: ghs_ token, Contents and Pull requests write"]
   pt -->|"bad token: run fails,<br/>nothing built or published"| stop(("fail"))
   pt --> e1{{"release environment<br/>maintainer approval"}}
   e1 --> r["release job: goreleaser builds archives,<br/>checksums.txt, cask, manifest (skip_upload)"]
   r --> s["cosign signature, SBOM, provenance<br/>draft, verify, publish"]
   s --> e2{{"release environment<br/>second approval"}}
-  e2 --> p["package-repos job: fresh runner, contents: read,<br/>only holder of PACKAGE_REPOS_TOKEN"]
+  e2 --> p["package-repos job: fresh runner, contents: read,<br/>mints its own one-hour App token"]
   p --> v["cosign verify-blob checksums.txt<br/>url/hash/version bound to the tag<br/>refuse a downgrade"]
   v --> br["branch packages/creep-vX.Y.Z off main<br/>one commit via createCommitOnBranch (GitHub-signed)<br/>never writes main"]
   br --> rp["release pull request into Ludocius/creep<br/>Casks/creep.rb + bucket/creep.json"]
@@ -273,7 +273,7 @@ flowchart LR
   pr["pull request"] -.->|"dry-run: snapshot, no secrets"| r
 ```
 
-Since ADR 0040 (#403) the cask and the manifest live in the creep repository itself; the separate `homebrew-tap` and `scoop-bucket` repositories of v0.5 are retired. `PACKAGE_REPOS_TOKEN` is a fine-grained token scoped to `Ludocius/creep` (Contents and Pull requests), held only by `package-repos` in the `release` environment. Every URL must sit under `https://github.com/Ludocius/creep/releases/download/<tag>/`, every sha256 must be a line of the verified `checksums.txt`. A prerelease tag or a missing token skips the pull request; a failed run is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5, TB12).
+Since ADR 0040 (#403) the cask and the manifest live in the creep repository itself; the separate `homebrew-tap` and `scoop-bucket` repositories of v0.5 are retired. Since the #429 amendment `PACKAGE_REPOS_TOKEN` is a one-hour installation token of the maintainer's GitHub App (installed on `Ludocius/creep` only, Contents and Pull requests write), minted per run by `package-token` and `package-repos` in the `release` environment from `PACKAGE_APP_ID` and the secret `PACKAGE_APP_PRIVATE_KEY`; no long-lived token remains. Every URL must sit under `https://github.com/Ludocius/creep/releases/download/<tag>/`, every sha256 must be a line of the verified `checksums.txt`. A prerelease tag or a missing token skips the pull request; a failed run is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5, TB12).
 
 ## Added in v0.6
 
@@ -332,7 +332,7 @@ flowchart LR
   relpr --> pc
 ```
 
-Tiers M and L reader fixtures are live since #385 ([#401](https://github.com/Ludocius/creep/pull/401), ADR 0038 amendment, Proposed): recorded through the embedded `claude-code` preset on the maintainer's machine, not in CI.
+Tiers M and L reader fixtures are live since #385 ([#401](https://github.com/Ludocius/creep/pull/401), ADR 0038 amendment, Accepted 2026-12-02): recorded through the embedded `claude-code` preset on the maintainer's machine, not in CI.
 
 ## Added in v0.8
 
@@ -360,9 +360,9 @@ flowchart LR
 ```mermaid
 flowchart LR
   tag["signed v* tag on main"] --> anc["ancestry"]
-  anc --> pt["package-token job<br/>ubuntu-latest, release environment,<br/>contents: read, persist-credentials: false"]
-  pt --> sh["package-token-preflight.sh<br/>token only in this step's env,<br/>never on argv or in output"]
-  sh --> c1{"token set, accepted,<br/>fine-grained, expires > 1 day,<br/>account can write the repo?"}
+  anc --> pt["package-token job<br/>ubuntu-latest, release environment,<br/>contents: read, persist-credentials: false<br/>mints a one-hour App token"]
+  pt --> sh["package-token-preflight.sh<br/>App token only in this step's env,<br/>never on argv or in output"]
+  sh --> c1{"token set, accepted,<br/>installation token (ghs_)?"}
   c1 -->|"no"| f(("run fails"))
   c1 -->|"yes"| probe["probe: pull request main into main"]
   probe -->|"403 / 404: no Pull requests write"| f

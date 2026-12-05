@@ -8,7 +8,7 @@ The project file comes from the repository being scanned, so it is untrusted. It
 
 - choose where code goes or what reads it: `model.contract`, `model.endpoint`, `model.name`, `model.preset`, `model.run`, `model.env`, `egress.allow`, `model.tier` (unused today: the scan takes the tier from calibration; refused so a future forced-tier option cannot come from the repository);
 - choose the sandbox (`sandbox.enabled`, `sandbox.runtime`, `sandbox.mirror.bridge`, `sandbox.mirror.proxy`) or the scanners (`scanners.enabled`, not even to remove one);
-- choose what creep writes or prints: `report.formats` and `output.format`, so a CI step that uploads `.creep/report.sarif` or reads `report.json` or the terminal output always gets its input;
+- choose what creep writes or prints: `report.formats` and `output.format`, so a CI step that uploads `.creep/report.sarif` or reads `report.json` or `report.html` or the terminal output always gets its input;
 - pick the scan mode: there is no `mode` key in any file, only `--mode` and the CI event;
 - loosen a gate or grant consent: `gates.pr` and `gates.nightly` may only get stricter than the stricter of the built-in gate, the policy limit and the gate the layers before it set (policy defaults, the user file), so a repository cannot hand back the built-in gate to an operator who tightened it;
 - raise a limit: `budget.max_tokens`, `budget.max_calls`, `budget.max_seconds`, `model.timeout_seconds`, `model.max_output_bytes` and `calibration.cache_days` may only be lowered.

@@ -1,6 +1,6 @@
 # Quickstart
 
-Extends the [README quick start](https://github.com/Ludocius/creep#quick-start) for the current release (v0.6.0). Every command: [Commands and flags](Commands-and-flags); models: [Models and presets](Models-and-presets). If this page and the ADRs disagree, the ADRs win.
+Extends the [README quick start](https://github.com/Ludocius/creep#quick-start) for [the latest release](https://github.com/Ludocius/creep/releases/latest). Every command: [Commands and flags](Commands-and-flags); models: [Models and presets](Models-and-presets). If this page and the ADRs disagree, the ADRs win.
 
 ## 1. Install
 
@@ -19,7 +19,7 @@ scoop bucket add creep https://github.com/Ludocius/creep
 scoop install creep/creep
 ```
 
-Until v0.7.0 is tagged, `@latest` on the new path fails (it resolves v0.6.0, whose `go.mod` names the old path); install the current release with `go install github.com/sneakercreepers/creep/cmd/creep@v0.6.0`. The repository moved from `sneakercreepers/creep` to `Ludocius/creep` on 2026-12-02 ([ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md)); the old `sneakercreepers/tap` and `sneakercreepers` bucket are retired.
+The repository moved from `sneakercreepers/creep` to `Ludocius/creep` on 2026-12-02 ([ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md)); the old `sneakercreepers/tap` and `sneakercreepers` bucket are retired.
 
 ## 2. Configure the model, outside the repository
 
@@ -41,7 +41,7 @@ creep init             # optional: write a commented-out ./creep.yaml for the pr
 creep config explain   # every effective value and its layer, then the scan mode and gate
 creep doctor           # tool canary for a model CLI, two synthetic model probes (schema and canary, context size), the sandbox runtime
 creep estimate         # calls, tokens and time of a scan, without calling a model
-creep scan             # pr mode; reports in .creep/ (report.json, report.md, report.sarif)
+creep scan             # pr mode; reports in .creep/ (report.json, report.md, report.sarif, report.html)
 creep why <id>         # the evidence behind one finding
 creep resume <run>     # continue an interrupted scan (same settings, files and tier; finished steps are not sent again)
 ```

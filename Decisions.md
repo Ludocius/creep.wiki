@@ -30,7 +30,8 @@ Architecture Decision Records live in [docs/adr/](https://github.com/Ludocius/cr
 | [0024](https://github.com/Ludocius/creep/blob/main/docs/adr/0024-discovery-stability.md) | Accepted | Discovery stability `--stability N`: a probable finding seen in fewer runs is labeled unstable; the gate is unchanged (#37) |
 | [0025](https://github.com/Ludocius/creep/blob/main/docs/adr/0025-recipes.md) | Accepted | Recipes: closed JSON v1, loaded only when the reader flags the vulnerable fixture and clears the safe one; `creep recipe new\|lint\|test`; `scan` loads none until #34 (#33) |
 | [0026](https://github.com/Ludocius/creep/blob/main/docs/adr/0026-signed-commits.md) | Accepted | Signed commits required on `main`, applied with `make rulesets` (#49) |
-| [0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md) | Proposed | Personal project: repository `Ludocius/creep`, module `github.com/Ludocius/creep` from v0.7.0, new release signer from v0.7.0 (v0.1.0–v0.6.0 keep the `sneakercreepers` identity), cask and Scoop manifest in the creep repository updated by a release pull request, `package-check` required; supersedes 0003's module path, amends 0033 (#403) |
+| [0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md) | Accepted | Personal project: repository `Ludocius/creep`, module `github.com/Ludocius/creep` from v0.7.0, new release signer from v0.7.0 (v0.1.0–v0.6.0 keep the `sneakercreepers` identity), cask and Scoop manifest in the creep repository updated by a release pull request, `package-check` required; supersedes 0003's module path, amends 0033 (#403) |
+| [0041](https://github.com/Ludocius/creep/blob/main/docs/adr/0041-agent-definitions.md) | Accepted | Agent definitions: versioned review agents in `.claude/agents/` and one review template (#432) |
 
 ADRs 0027–0039 are listed in the [ADR index](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#adr-index).
 
