@@ -21,8 +21,8 @@ The README's version table with every issue and ADR: [Roadmap](Roadmap). Live tr
 | **v0.3** (released: `v0.3.0`) | Read-only MCP server (#32), recipes and pinned installs with `creep.lock` (#33, #34), public `creep bench` and nightly bench CI with a release gate (#35, #36), registry mirror for the app build (#277), recipe, MCP and model results guides (#38); release review fixed (#330) |
 | **v0.4** (released: `v0.4.0`) | `creep init` (#334), `creep resume` continuation (#335), codex checked with a ChatGPT login and `gemini` verified with an AI Studio key (#333, #338); release review fixed (#342) |
 | **v0.5** (released: `v0.5.1`) | Homebrew tap and Scoop bucket published by the release workflow (#344, #346, [ADR 0033](https://github.com/Ludocius/creep/blob/main/docs/adr/0033-package-managers.md)), `go install` first (#345); release review fixed (#349); first tap and bucket publish fixed (#352) |
-| **v0.10** (planned) | OpenSSF Best Practices badge (#450) |
-| **v0.9** (in progress) | Package PR passes prcheck on its own (#453), weekly live preset check (#454); release pentest fixed (#456) |
+| **v0.10** (in progress) | OpenSSF Best Practices badge: passing (#450, #457) |
+| **v0.9** (released: `v0.9.0`) | Package PR passes prcheck on its own (#453), weekly live preset check (#454); release pentest fixed (#456) |
 | **v0.8** (released: `v0.8.2`) | HTML report (#415), GitHub App package token (#416, #438), `codex` re-check (#417), Scorecard advisories (#427), review agents and doc checks (#432, #439–#444) |
 | **v0.7** (released: `v0.7.0`) | Move to `Ludocius/creep` (#403, ADR 0040), live tier-M/L fixtures (#385), canary spacing (#387), bounded wildcard cost (#388); release review fixed (#406) |
 | **v0.6** (released: `v0.6.0`) | Unfit-model floor (#363), language-neutral calibration (#358), `creep doctor` model probes (#362), classes not looked for (#365, #371), any text file read and a proven vendor (#366, #380), `flaskpg` verified end to end (#364, #374), Ollama end-to-end job, live fixtures and a pinned 7B bench baseline (#367, #356, #355), package installs checked (#357); release review fixed (#386, #389) |
@@ -68,4 +68,4 @@ The README keeps what creep does, install, a quick start and links; since 2026-1
 6. [Install and verify](Install-and-verify): Go, Homebrew, Scoop or a release archive; check its signature (old and new signer), checksums and provenance
 7. [v0.7 Progress](v0.7-Progress): v0.7.0, the move to `Ludocius/creep`
 8. [v0.8 Progress](v0.8-Progress): v0.8.2, HTML report, GitHub App token, doc checks
-9. [v0.9 Progress](v0.9-Progress): in progress, live preset check
+9. [v0.9 Progress](v0.9-Progress): released as `v0.9.0`, live preset check
