@@ -400,6 +400,21 @@ flowchart LR
 
 ## Per-version review records
 
+### v0.10: redact worst case (MaxFileBytes), v0.10, #647
+
+`BenchmarkFileEveryKeyword`, `-benchtime=1x`, on a GitHub-hosted `ubuntu-latest` runner (AMD EPYC 7763, 4 vCPUs, quiet: `redact-bench.yml`, run 49396818367, head fa56748). The input is a 1 MiB file that wakes every rule, opens every detector gate and runs the encoded-separator pass in every chunk (`TestWorstCaseOpensEveryGate`, `TestWorstCaseEncodedPassInEveryChunk`).
+
+| Shape | Time |
+|---|---|
+| short lines | 1.8 min (106.9 s) |
+| long lines | 2.4 min (144.8 s) |
+| short lines, format char | 3.6 min (213.3 s) |
+| long lines, format char | 4.8 min (289.4 s) |
+
+A second run on an AMD EPYC 9V74 runner (run 49410428917, head 272bcb6) took 1.4, 2.0, 2.9 and 4.0 min for the same shapes.
+
+Plan for 10 minutes per file on a comparable idle CPU. Earlier runs on a loaded i7-10510U (#609, before the encoded pass ran in every chunk) took 3.1 to 17.7 min. Those are upper bounds from a busy laptop, not a trend point. Re-measure at each per-version review with `gh workflow run redact-bench.yml`.
+
 ### v0.8 (2026-12-03, `ff71396`)
 
 Version diff `v0.7.0..ff71396` (#415, #416, #417, #420, #421): 64 files, +2006/-167. Layers, contracts and invariants hold; no Critical, High or Medium. Low: the §6 matrix is stale after #421 (`gateway`, `cli`, presets follow-ups); the presets' `tools_off` flags are restated in `models/canary_fix.go` and `cli/doctorexit.go` with only a one-way test; the §9 command-model row does not name the Windows shim refusal or its windows-latest-only test. Info: `TestPackageReposTokenOnlyInPushStep` grew to 70 lines and `cli/scanout.go` sits at 370 of 400; the ADR 0009, 0014, 0015, 0017 and 0040 amendments must be Accepted on `main` before the tag. All are planned for one release-review PR.
