@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-14, the v0.10 per-version review at `ad2d7ea` (command usage from the CLI's envelope, [#641](https://github.com/Ludocius/creep/pull/641); the weekly live preset check with usage comparison, [#660](https://github.com/Ludocius/creep/issues/660); vendor trees listed once, ADR 0043; file roles, read tier and scan progress; CI shards, weekly report and docs site, ADR 0042); previous: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -9,7 +9,7 @@ flowchart LR
   dev["Developer or CI<br/>(flags, config, policy)"] --> creep["creep<br/>(one Go binary)"]
   repo[("Local repo<br/>untrusted content")] --> creep
   creep -- "HTTPS, allowlisted, consented" --> models["Model endpoints"]
-  creep -- "stdin/stdout, through the gateway" --> cli["Model CLI<br/>(claude, gemini verified;<br/>codex, ollama unverified)"]
+  creep -- "stdin/stdout, through the gateway" --> cli["Model CLI<br/>(claude, gemini verified, usage<br/>from their JSON envelope (v0.10);<br/>codex, ollama unverified)"]
   creep -- "fixed args, offline" --> scanners["gitleaks, osv-scanner<br/>(optional)"]
   creep -- "CLI via os/exec, local endpoint only (sandbox, nightly scans)" --> docker["Docker / Podman<br/>(offline app build, internal run network,<br/>PoC runner, images pulled by the operator)"]
   base[("Baseline file<br/>--baseline, base commit in a PR")] --> creep
@@ -49,7 +49,7 @@ flowchart LR
     direction LR
     r["redact.File"] --> f["fragment"] --> c["consent"] --> b["token budget, AIMD<br/>(reopened log charged, ADR 0032)"] --> e["egress.log write-ahead"]
     e --> s["send: allowlisted dialer (HTTP)"]
-    e --> x["run: EgressLog.Exec (command, ADR 0014)"]
+    e --> x["run: EgressLog.Exec (command, ADR 0014)<br/>charged the CLI's reported usage,<br/>else the #488 bound, marked estimated (v0.10)"]
   end
   cache["run state: finished steps<br/>replay only (reply digest must match)"]
   cal -.-> cache
@@ -59,7 +59,7 @@ flowchart LR
   cache -.->|"unfinished steps only"| gw
 ```
 
-Step 2 has no per-language code ([#265](https://github.com/Ludocius/creep/issues/265), built in #268 and #270). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
+Step 2 has no per-language code for discovery itself ([#265](https://github.com/Ludocius/creep/issues/265), built in #268 and #270); since v0.10 two lexers are the exceptions, each under an ADR 0017 amendment: the Perl line scanner that the declaration rule (#481, #614) runs on every file, and the GitHub Actions expression reader of the CI tripwire rows (#585, #621, #622, #634). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
 
 A command model passes the tool canary at `creep doctor` and at every scan start; a reply that leaves files in the CLI's empty working directory is dropped. Each call runs in a private `<user cache>/creep/model/run-*` directory (never the system temp directory): every ancestor up to home must be a real directory others cannot write to, and empty `.env`, `.gemini/.env` and `.git` stop files end the CLIs' upward searches there (#229, ADR 0014 amended).
 
@@ -374,6 +374,86 @@ flowchart LR
 
 `tools/budget:TestPackageReposTokenOnlyInPushStep` allows `PACKAGE_REPOS_TOKEN` in exactly two step envs (the preflight and the push); `tools/releasescripts:TestPackageTokenPreflight` and `TestPackageTokenPreflightCleansUp` run the script under bash with a fake `gh` (threat model P6). Residual: the probe relies on GitHub checking the permission before it validates the pull request.
 
+## Added in v0.10
+
+No new product package and no layer change (the layer diagram above holds). New build tooling only: `tools/ciscripts`, `tools/commandusage`, `tools/notices`, `tools/sitedocs`, `tools/stubmodel` (`internal/tools/*`, never in the binary). The product changes sit in existing packages: command models are charged the usage their CLI reports (`models`, `gateway`), the live preset check compares that usage with the CLI's own envelope, `scan` and `estimate` walk proven vendor trees once (ADR 0043), a file role orders a partial budget, tier L may read at tier M's step, and a terminal shows counts-only phase progress.
+
+### Command usage: envelope, plausibility, egress.log (ADR 0014 #561 amendment, #483, #488, #641)
+
+```mermaid
+flowchart LR
+  preset["preset output:<br/>claude-json / gemini-json<br/>(--output-format json in args)"] --> cmdm["models: command adapter"]
+  own["operator's own model.run<br/>(no envelope)"] --> cmdm
+  cmdm --> gw["gateway EgressLog.Exec<br/>reserve: 1 token per byte sent + reply cap<br/>+ CommandOverheadTokens (12,288)"]
+  gw --> log1["egress.log request line<br/>(reserve, write-ahead)"] --> cli["model CLI<br/>(stdin prompt, stdout)"]
+  cli --> env["models: envelope decode<br/>one object, exact keys, no duplicate<br/>or trailing data; text + usage"]
+  env --> pl{"gateway plausibleCommandUsage<br/>input >= bytes sent at the bytes-per-token floor,<br/>sum <= 2^22"}
+  pl -->|"yes"| rep["charged: the CLI's reported usage"]
+  pl -->|"no, or no envelope"| est["charged: the #488 bound<br/>result line estimated: true"]
+  rep --> log2["egress.log result line<br/>tokens replace the reservation"]
+  est --> log2
+  log2 --> bud["run and endpoint budget<br/>(budget.max_tokens applies to command models)"]
+  log2 --> rpt["report: estimated tokens marked;<br/>a resume charges them"]
+```
+
+Every embedded preset names an envelope `models` accepts (`cli/modelpricing_test.go:TestPresetEnvelopesAreKnown`); the envelope names live in `presets` and `models`, which may not import each other's layer, so that test keeps them aligned. No stdout can make a call cheaper than an HTTP call of the same bytes (threat model M4a). Fixtures recorded through an envelope drop session IDs, cost and timing fields (threat model B9, `gatewaytest/envelope.go`).
+
+### Weekly live preset check (#454, #643, #660)
+
+```mermaid
+flowchart LR
+  sch["presets-live.yml<br/>weekly schedule or dispatch, main only"] --> envs["presets-live environment<br/>one API key per job, doctor step only"]
+  envs --> cc["claude-code job"] & gm["gemini job<br/>(isolated GEMINI_CLI_HOME)"] & cx["codex job (unverified)"]
+  cc --> inst["install the pinned CLI version<br/>(presets-live.sh install)"]
+  gm --> inst
+  cx --> inst
+  inst --> doc["creep doctor through the preset<br/>(gateway, tool canary)"]
+  doc --> use{"egress.log: every call reported,<br/>no estimated line, tokens equal<br/>the CLI's envelope usage"}
+  use -->|"claude-code, gemini"| ok["pass"]
+  doc -->|"codex: canary only"| ok
+  inst --> ctl["confined doctor, tools-on control<br/>(XDG dirs confined, #667)"]
+  ctl --> must{"tool canary must fail"}
+  must -->|"canary failed, as it must"| ok
+  use -->|"mismatch"| fail(("job fails"))
+  must -->|"canary passed"| fail
+```
+
+`tools/presetslive` (tests only) pins the workflow and the script: `TestPresetsLiveReportedUsage`, `TestPresetsLiveUsageMatchesCLI` and the confined-run tests. The tools-on control proves the canary can still fail with the same CLI build; `models` names the CLI's tool flags when it runs as its own launcher (#669).
+
+### Scan walk, file roles, read tier and progress (ADR 0043, ADR 0017 #568 amendment, ADR 0011 #545 amendment, #610, #615)
+
+```mermaid
+flowchart LR
+  walk["cli walk<br/>(scanWalkOptions, shared with estimate)"] --> vt{"vendortree.Proofs.ProvenDir<br/>and the index agrees?"}
+  vt -->|"yes"| tree["one vendor_tree entry,<br/>not entered (ADR 0043)"]
+  vt -->|"no, cap passed or deadline"| files["every file listed and read<br/>(ADR 0039 rules)"]
+  files --> role["cli/filerole.go tables<br/>production / test / build / generated<br/>(a role only orders; only a row demotes)"]
+  role --> plan["planner: a partial budget goes to<br/>production sinks first (#490)"]
+  plan --> rt{"tier L plans fewer sinks<br/>than tier M's step?"}
+  rt -->|"yes"| rm["read at tier M's step;<br/>read_tier on the run (JSON, SARIF)"]
+  rt -->|"no"| rl["read at the calibrated tier"]
+  walk -.-> prog["terminal only, stderr:<br/>walk and phase progress,<br/>IDs and counts, never a path"]
+```
+
+`TestFileRoleOnlyPromotes` and `TestFileRoleDemotesOnlyByRow` guard the role table (threat model R31); `cli/filerole.go` is in the CODEOWNERS Security-sensitive section. The report adds `file_role` and `source_line` on a finding, `tier`, `contract`, `model`, `calibration` and `read_tier` on the run, and the `vendor_tree` reason, all additive to JSON v1.
+
+### CI, release and docs site (#512, #524, #531, #582, #598, #614, #636, #642, #647, ADR 0042)
+
+```mermaid
+flowchart LR
+  pr["pull request / push"] --> shards["CI test: two shards per OS<br/>(test-shard.sh), cli, sandbox, redact,<br/>calibrate in name parts; a part over 60%<br/>of its timeout fails (#629)"]
+  pr --> sec["gitleaks: the PR's commits (base..head)"]
+  pr --> site["sitedocs: a page per command and flag"]
+  wk["weekly.yml"] --> j1["CodeQL, govulncheck, fuzz"]
+  wk --> j2["gitleaks over every branch (#524)"]
+  wk --> j3["Perl scanner vs perl 5.38 (#614)"]
+  wk --> j4["tester-digest vs go.mod toolchain (#598)"]
+  j1 & j2 & j3 & j4 --> rpt["report job: one tracking issue<br/>(issues: write only, #531)"]
+  disp["workflow_dispatch"] --> rb["redact-bench.yml<br/>MaxFileBytes worst case (#647)"]
+  tag["release tag"] --> arch["archives ship LICENSE, NOTICE,<br/>THIRD_PARTY_NOTICES (tools/notices)"]
+  main["main"] --> pages["pages.yml: Docusaurus site,<br/>VHS GIFs through tools/stubmodel<br/>(no model, key or network)"]
+```
+
 ## Trust rules after the v0.1 pentest
 
 The release pentest fixes ([#231](https://github.com/Ludocius/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
@@ -399,6 +479,57 @@ flowchart LR
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified; re-checked with codex-cli 0.172.0 in v0.8, #412, which adds the browser and computer-use overrides), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.10 (2026-12-14, `ad2d7ea`)
+
+Version diff `v0.9.0..ad2d7ea`: 100 commits, 574 files, +45,862/-1,814. Layers, contracts and invariants hold: no layer row changed, no new product package, no new direct dependency, every contract change additive with its PR note or ADR (0042, 0043 and the ADR 0009, 0011, 0014, 0017 amendments). No Critical or High. Findings for the maintainer to decide (no issues opened yet):
+
+| ID | Severity | Finding |
+|---|---|---|
+| A1 | Medium (scalability) | The `MaxFileBytes` worst case is minutes per file (table below; 4.8 min on a quiet runner): a hostile repository needs only a few dozen such files to spend the default 2 h deadline and force exit 4. It fails closed and is a documented residual (threat model R12), but it is the scan's scaling limit, and this version added detector passes (escaped literals, seed phrases, mixed and host-path words). |
+| A2 | Medium | §6 says `redact` is frozen ("Simplify. Features stay frozen"), yet 16 commits grew it from 3,825 to 5,747 source lines (+50%) and 5,380 to 8,209 test lines, with seven new files. Several fixes undo each other's side effects (mask more: #604, #633; keep text readable: #591, #631). The decision column no longer describes the package. |
+| A3 | Medium | `discover` doubled (2,301 to 4,576 source lines), mostly language-specific Go: the Perl line scanner (`perl*.go`, about 1,130 lines, plus a weekly perl 5.38 differential) and the Actions expression lexer (`tripwire_expr*.go`, about 570). Each step has an ADR 0017 amendment, but §5 still says "no language needs Go code" and this page said "Step 2 has no per-language code". The Perl scanner runs on every file, since perl may load any file, only so the declaration rule (#481) can drop import lines; its slowest 1 MiB input takes 0.7 to 0.8 s on an i7-10510U. Its precision payoff has not been measured against that cost. |
+| A4 | Low | `cli` grew 9,149 to 11,062 source lines; the `estimate` stage is now six files and 1,089 lines, and `filerole.go` (218 lines of path tables) is non-wiring logic. The §6 Watch rule says such logic moves into its own package. |
+| A5 | Low | `tools/budget` is at 1,954 source lines against the 1,861 restart in §6; it crossed during v0.9 (1,951 at `v0.9.0`) unseen. Second time since v0.3 (1,830 over 1,803). |
+| A6 | Low | The §6 matrix is still the v0.8 measurement (2026-12-03), with no v0.9 record here; `discover` and `models` (1,547 to 2,075) have no row although they grew most. |
+| A7 | Low | The device and UNC path rules exist twice, in `gateway/finalpath.go` and `repofile/netpath.go` (#527), kept identical by `tools/budget:TestNetPathRulesMatch`; the same shape as the build-mirror deviation (v0.3 A8), but not listed as an accepted deviation in §8. |
+| A8 | Low | CI shell grew from 1,476 to 2,175 lines (`.github/scripts`, `action`); `presets-live.sh` is 402 lines. The 400-line cap and the complexity ratchet cover Go only. |
+| A9 | Info | `tools/commandusage` reads the Gemini CLI 0.70.0 session layout, which is not a contract; it feeds the bytes-per-token floor data and runs only by hand, so a layout change goes unnoticed until the next sample. |
+| A10 | Info | Test time: `redact` and `calibrate` needed their own shard parts and the 60% per-process limit (#629, #646). Watch before adding CPU-heavy tests. |
+
+`internal/redact` benchmarks at `ad2d7ea`: `go test -run '^$' -bench . -benchmem ./internal/redact/`, one run (default benchtime, so one iteration for the slow ones), Windows 11 amd64, Go 1.27.5, on the maintainer's laptop (Intel Core i7-10510U, 4 cores, 8 threads). Another `go test ./internal/redact/` ran on the same machine during part of the run, so read every figure as an upper bound, not a trend point; the quiet-runner worst case is the #647 record below.
+
+| Benchmark | Time per op | Throughput | Memory per op | v0.2 (same laptop, also loaded) |
+|---|---|---|---|---|
+| `FileEveryKeyword/short_lines` | 219.7 s (3.7 min) | | 76 MB | 133 s |
+| `FileEveryKeyword/long_lines` | 174.2 s (2.9 min) | | 71 MB | 308 s |
+| `FileEveryKeyword/short_lines,_format_char` | 404.3 s (6.7 min) | | 162 MB | 626 s |
+| `FileEveryKeyword/long_lines,_format_char` | 714.9 s (11.9 min) | | 164 MB | not measured |
+| `FileRepoCode` | 6.38 s | 0.16 MB/s | 53 MB | 4.7 s (0.22 MB/s) |
+| `FileWholeFileRules` curl_user, curl_header, freemius_gaps | 4.36 s, 6.38 s, 5.19 s | 0.24, 0.16, 0.20 MB/s | 18, 18, 238 MB | 1.6 s, 5.7 s, 2.4 s |
+| `PrivateKeysRepoCode` | 12.7 ms | 82 MB/s | 6.8 MB | 17.7 ms (59 MB/s) |
+| `PrivateKeysWorstCase` escape_every_other_line, literal_arrays, separators, adjacent, near_miss | 13.2, 10.8, 30.4, 42.5, 9.1 ms | 80, 97, 34, 25, 115 MB/s | 5.3, 3.2, 44, 56, 0.02 MB | adjacent 49.9 ms (21 MB/s) |
+| `Redact/every_keyword`, with format char | 16.4 s, 21.8 s | | 2.7, 5.9 MB | 8.0 s, 16.2 s |
+| `Redact` env_keys, hex_kw, raw_literals | 1.19 s, 913 ms, 835 ms | 0.06, 0.07, 0.08 MB/s | 3.2, 5.6, 9.6 MB | |
+| `Redact`, the other 33 shapes | 104 to 416 ms | 0.16 to 0.63 MB/s | 1.3 to 7.5 MB | |
+| `RedactRepoCode` | 27.8 s | | 284 MB | 10.0 s (a smaller repository: the input is every `.go` file of the repository, so not comparable) |
+| `RedactRepoChunk` | 26.6 s, median 281 ms per chunk | | 285 MB | 5.3 s, median 108 ms per chunk |
+| `SweepGrowth` seen=1500, 12000, 48000 | 99, 124, 105 ms | 0.56, 0.45, 0.53 MB/s | 2.7, 2.3, 2.2 MB | 54, 58, 105 ms |
+| `SweepOverflow` overflow=0; 256; 256 crafted | 356, 391, 201 ms | 0.18, 0.17, 0.33 MB/s | 3.6, 3.3, 7.0 MB | crafted 287 ms |
+| `FileOverflowFull/runs` overflow_full=false, true | 1.76 s, 3.52 s | 0.60, 0.30 MB/s | 14, 24 MB | |
+| `FileOverflowFull/short_runs` overflow_full=true | 3.90 s | 0.27 MB/s | 107 MB | |
+| `FileOverflowFull/short_runs,_format_char` overflow_full=true | 6.22 s | 0.17 MB/s | 216 MB | 7.7 s |
+
+Reading: the overflow sweep stays within its documented memory (about 100 MiB, about doubled by a format character: 107 and 216 MB), but `FileEveryKeyword/long_lines,_format_char` took 11.9 min on this loaded laptop, past the "plan for 10 minutes" figure, which holds only for an idle CPU (4.8 min on the quiet runner, #647). The median per redaction chunk of the repository's own code rose from 108 to 281 ms since v0.2; the chunks' content changed and both runs were loaded, so re-measure it idle before reading it as a regression (finding A1).
+
+Which findings of this version could become automated checks:
+
+- A5: a `tools/budget` source-line cap as a test inside `tools/budget` (test files do not count toward the cap), reusing `checkCap`; first proposed in the v0.3 review and now missed twice.
+- A2 and A5, generalized: a size ratchet for every §6 row whose decision is Simplify or Trim (a recorded ceiling of source lines; raising it is a visible change in the PR).
+- A6: a doclint check that every product package over 1,500 source lines has a §6 row; the numbers and the decision stay manual (v0.4 A7).
+- A8: extend `lineProblems` to `.github/scripts/*.sh` and `action/*.sh` (split `presets-live.sh` first).
+- A1: run `redact-bench.yml` on a monthly schedule with a ceiling per shape on the runner, its failure reported through the weekly report job, so the trend no longer depends on a laptop at the review.
+- Not objective, so they stay with the auditor: A3 (whether per-language code pays for itself), A4 (what is wiring), A7 (whether a duplicate is accepted; each pair already has its parity test), A9, A10.
 
 ### v0.10: redact worst case (MaxFileBytes), v0.10, #647
 
@@ -462,7 +593,7 @@ Which findings could become automated checks: unused layer allowances could be a
 
 ## Fitness functions
 
-[docs/architecture.md §9](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
+[docs/architecture.md §9](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. since v0.10 also command usage checked against the CLI's envelope in the weekly live preset check, a file role that only orders, the site documenting every command and flag, every test in a required job, release archives shipping their licenses, and the Perl line scanner agreeing with perl 5.38. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
 
 ## Evolutionary architecture
 
