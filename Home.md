@@ -71,3 +71,4 @@ The README keeps what creep does, install, a quick start and links; since 2026-1
 8. [v0.8 Progress](v0.8-Progress): v0.8.2, HTML report, GitHub App token, doc checks
 9. [v0.9 Progress](v0.9-Progress): released as `v0.9.0`, live preset check
 10. [v0.10 Progress](v0.10-Progress): released as `v0.10.1`, `creep why`, token charging, redaction
+11. [v0.11 Progress](v0.11-Progress): released as `v0.11.0`, redaction work budget, one release approval, `estimate` and `filerole` packages
