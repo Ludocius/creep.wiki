@@ -460,7 +460,7 @@ flowchart LR
   tag["release tag"] --> anc["ancestry: commit on main;<br/>a final tag needs the README release note<br/>(readme-release.sh, ADR 0045)"]
   anc --> appr["one release approval (ADR 0044);<br/>wait-job.sh orders package-token,<br/>release, package-repos"]
   appr --> arch["archives ship LICENSE, NOTICE,<br/>THIRD_PARTY_NOTICES (tools/notices)"]
-  appr --> prepo["package-repos: checksums.txt immutable<br/>and sha256 = GitHub digest (#705)"]
+  appr --> prepo["package-repos: release immutable<br/>and checksums.txt sha256 = GitHub digest (#705)"]
   main["main"] --> pages["pages.yml: Docusaurus site,<br/>VHS GIFs through tools/stubmodel<br/>(no model, key or network)"]
 ```
 
@@ -521,7 +521,7 @@ Version diff `v0.10.1..c28a95d`. Layers, contracts and invariants hold: two new 
 | P4 | Info | New protections not in `PROTECTION_TESTS` | Fixed in #705 |
 | P5 | Info | A passphrase of common words joined under a key naming text (`password_hint`, `secret_link`) is still sent; seed phrases, scheme credentials and random URL segments stay masked (`text_key.go`, `limits.go`). | Accepted residual, documented in `limits.go` |
 | A1 | Medium | §6 counted newlines, so comments and blank lines moved the caps | Fixed in #705: doclint counts code lines (`codeLines`); large-package threshold 1,000 code lines; redact cap 3,600 (3,516 used) |
-| A2 | Low | §6 header and numbers not re-based for v0.11 | Fixed in #705; `tools/filecaps` row added |
+| A2 | Low | §6 header and numbers not re-based for v0.11 | Fixed in #705 (§6 code-line caps checked by doclint `matrixCheck`); `tools/filecaps` row added |
 | A3 | Low | §3 redact row lacked the `MaxFileWork` refusal | Fixed in #705 |
 | A4 | Low | No §9 row for the per-file work bound | Fixed in #705: "Redaction work per file is bounded" |
 | A5 | Low | AGENTS.md Current state still said the MaxFileBytes worst case takes ~5 min (plan for 10, #661) and did not record #698, #700, #703. | Fixed in the release prep (#706) |
