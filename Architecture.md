@@ -519,17 +519,17 @@ Version diff `v0.10.1..c28a95d`. Layers, contracts and invariants hold: two new 
 | P2 | Info | The weight-1 assumption for prefixed rules was not timed | Fixed in #705: a `prefixed rules' literals` shape in `BenchmarkFileEveryKeyword` (22 s against 63–85 s for the slow-rule shapes, i7-10510U) |
 | P3 | Info | A `redact_failed` from the work limit needs a person in pull request mode | Fixed in #705: `website/docs/ci.md`, `troubleshooting.md` |
 | P4 | Info | New protections not in `PROTECTION_TESTS` | Fixed in #705 |
-| P5 | — | | Accepted residual, no change |
+| P5 | Info | A passphrase of common words joined under a key naming text (`password_hint`, `secret_link`) is still sent; seed phrases, scheme credentials and random URL segments stay masked (`text_key.go`, `limits.go`). | Accepted residual, documented in `limits.go` |
 | A1 | Medium | §6 counted newlines, so comments and blank lines moved the caps | Fixed in #705: doclint counts code lines (`codeLines`); large-package threshold 1,000 code lines; redact cap 3,600 (3,516 used) |
 | A2 | Low | §6 header and numbers not re-based for v0.11 | Fixed in #705; `tools/filecaps` row added |
 | A3 | Low | §3 redact row lacked the `MaxFileWork` refusal | Fixed in #705 |
 | A4 | Low | No §9 row for the per-file work bound | Fixed in #705: "Redaction work per file is bounded" |
-| A5 | — | | Left to the release prep (#706) |
+| A5 | Low | AGENTS.md Current state still said the MaxFileBytes worst case takes ~5 min (plan for 10, #661) and did not record #698, #700, #703. | Fixed in the release prep (#706) |
 | A6 | Low | estimate's canned reply was a bare answer the `claude-code` and `gemini` envelope parsers read as malformed | Fixed in #705: `models.CannedReply` per contract, mode and envelope |
 | A7 | Low | estimate repeated the budget key strings | Fixed in #705: `config.KeyMaxTokens`, `KeyMaxCalls`, `KeyMaxSeconds` |
 | A8 | Low | File-size caps lived inside `tools/budget` | Fixed in #705: `tools/filecaps` (run by `make budget`), shared skip rules in `tools/repotree`; budget cap 1,467 code lines |
 | A9 | Info | The work bound's margin was not checked on dense configs | Fixed in #705: dense YAML and properties at `MaxFileBytes` stay under half of `MaxFileWork` (`TestFileWorkBounds`) |
-| A10 | — | Worktree cleanup | Pending the maintainer's decision |
+| A10 | Info | About 97 agent worktrees (13 locked) remain under `.claude/worktrees/`, against the AGENTS.md rule that throwaway worktrees go outside the repo and are removed. | Pending the maintainer's decision (destructive) |
 | A11 | Info | Workflows were outside the 400-line cap | Fixed in #705 (release.yml 354, ci.yml 360 lines) |
 
 `MaxFileWork` supersedes the v0.10 "plan for 10 minutes per file": a file over the counted budget is refused before any detector runs, and the costliest admitted shapes take about 40–54 s per `File` call on a runner (`redact-bench.yml`, now monthly through `weekly.yml` with a 10-minute ceiling per call).
