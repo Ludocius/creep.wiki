@@ -4,11 +4,13 @@
 
 [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md) is the source of truth. This wiki summarizes and links to it.
 
-## Status (2026-12-04)
+## Status (2026-12-18)
 
-**[`v0.8.2`](https://github.com/Ludocius/creep/releases/tag/v0.8.2) released (2026-12-04):** HTML report (#415), package token from a GitHub App (#438), `codex` re-checked (#417), Scorecard advisories cleared (#427), versioned review agents (#432) and doc checks (#439–#444). Details: [v0.8 Progress](v0.8-Progress).
+**[`v0.11.0`](https://github.com/Ludocius/creep/releases/tag/v0.11.0) released (2026-12-16):** redaction work budget per file (#702), one release approval per run (#690), README release note checked before a final tag (#694), `estimate` and `filerole` packages (#700). Details: [v0.11 Progress](v0.11-Progress).
 
-Earlier: `v0.8.0` and `v0.8.1` tagged, never published; [`v0.7.0`](https://github.com/Ludocius/creep/releases/tag/v0.7.0) (2026-12-03, move to `Ludocius/creep`, [v0.7 Progress](v0.7-Progress)), [`v0.6.0`](https://github.com/Ludocius/creep/releases/tag/v0.6.0) (2026-11-29), [`v0.5.1`](https://github.com/Ludocius/creep/releases/tag/v0.5.1) (2026-11-26), [`v0.4.0`](https://github.com/Ludocius/creep/releases/tag/v0.4.0), [`v0.3.0`](https://github.com/Ludocius/creep/releases/tag/v0.3.0) (2026-11-24), [`v0.2.0`](https://github.com/Ludocius/creep/releases/tag/v0.2.0) (2026-11-22), [`v0.1.0`](https://github.com/Ludocius/creep/releases/tag/v0.1.0) (2026-11-17). Per-version scope: [Roadmap](Roadmap).
+**`v0.12.0` in preparation:** not tagged; `v0.12.0-rc.1` is pending. Details: [v0.12 Progress](v0.12-Progress).
+
+Earlier: [`v0.10.1`](https://github.com/Ludocius/creep/releases/tag/v0.10.1) (2026-12-15, [v0.10 Progress](v0.10-Progress); `v0.10.0` tagged, never published), [`v0.9.0`](https://github.com/Ludocius/creep/releases/tag/v0.9.0) (2026-12-05, [v0.9 Progress](v0.9-Progress)), [`v0.8.2`](https://github.com/Ludocius/creep/releases/tag/v0.8.2) (2026-12-04, [v0.8 Progress](v0.8-Progress); `v0.8.0` and `v0.8.1` tagged, never published), [`v0.7.0`](https://github.com/Ludocius/creep/releases/tag/v0.7.0) (2026-12-03, move to `Ludocius/creep`, [v0.7 Progress](v0.7-Progress)), [`v0.6.0`](https://github.com/Ludocius/creep/releases/tag/v0.6.0) (2026-11-29), [`v0.5.1`](https://github.com/Ludocius/creep/releases/tag/v0.5.1) (2026-11-26), [`v0.4.0`](https://github.com/Ludocius/creep/releases/tag/v0.4.0), [`v0.3.0`](https://github.com/Ludocius/creep/releases/tag/v0.3.0) (2026-11-24), [`v0.2.0`](https://github.com/Ludocius/creep/releases/tag/v0.2.0) (2026-11-22), [`v0.1.0`](https://github.com/Ludocius/creep/releases/tag/v0.1.0) (2026-11-17). Per-version scope: [Roadmap](Roadmap).
 
 ## Roadmap
 
