@@ -2,11 +2,13 @@
 
 creep calibrates your model per vulnerability class instead of trusting public benchmarks, so results from other people's models help everyone choose one. This page says what to run, what is safe to post and where. The rules behind it: [ADR 0030](https://github.com/Ludocius/creep/blob/main/docs/adr/0030-creep-bench.md) (creep-bench) and [Calibration](Calibration). If this page and the ADRs disagree, the ADRs win.
 
-**Versions.** `creep bench` is on `main` since #35 and ships with v0.3; `v0.2.0` does not have it. Install a release as in [Install and verify](Install-and-verify). Calibration results (section 2) work with every release.
+**Versions.** `creep bench` ships since v0.3. The 30-case corpus, precision and `--corpus` described here are on `main` and ship with v0.12, which is not released yet; `v0.11.0` runs the earlier 12 cases, and results of the two corpora are not comparable. Install a release as in [Install and verify](Install-and-verify). Calibration results (section 2) work with every release.
 
 ## 1. creep-bench: the comparable number
 
-`creep bench` runs 12 embedded cases, each a planted vulnerability and its safe twin (Go, Java, JavaScript, PHP, Python, Ruby), through discovery, the planner and the reader at tiers S, M and L. The corpus is built into the binary and kept apart from the calibration templates, so a model is not scored on what calibration tuned on. Your repository plays no part: run it from an empty directory.
+`creep bench` runs 30 embedded cases (C#, Go, Java, JavaScript, PHP, Python, Ruby, TypeScript) through discovery, the planner and the reader at tiers S, M and L. Most are a planted vulnerability and its safe twin; ten of those are reduced from real fixed vulnerabilities in permissively licensed projects, each naming the project, fix commit, license and advisory in its `case.json`. Five are safe-only: code a correct scan leaves without a probable or verified finding. The corpus is built into the binary and kept apart from the calibration templates, so a model is not scored on what calibration tuned on. Your repository plays no part: run it from an empty directory.
+
+`--corpus` picks the set: `full` (default, 30 cases) or `half`, a fixed half (15 cases) with half of each class and of each kind of case, a vulnerable twin for every class the corpus plants one for, and every language. The half takes about half the time and calls. The results name the set (`corpus.set`) and the SHA-256 of its files: compare only runs of the same set.
 
 First, see what the output looks like without a model, config or network:
 
@@ -15,16 +17,17 @@ creep bench --replay                 # the published numbers, as Markdown
 creep bench --replay --format json   # the same as results JSON (schema_version 1)
 ```
 
-These are the [published numbers](https://github.com/Ludocius/creep/blob/main/docs/bench/results.md). Since [#356](https://github.com/Ludocius/creep/issues/356) ([#383](https://github.com/Ludocius/creep/pull/383); [ADR 0038](https://github.com/Ludocius/creep/blob/main/docs/adr/0038-live-replay-fixtures.md)) they are a live recording (`"synthesized": false`) of one weak model: the digest-pinned `qwen2.5-coder:1.5b` (`creep-bench-qwen2.5-coder-1.5b-d7372fd82851`, Ollama on a CPU runner), recorded 2026-11-28 in [run 46103486289](https://github.com/Ludocius/creep/actions/runs/46103486289). Calibration finds it unfit (`below_chance`, 13 of 64) at tier S; with each tier forced it finds 10 of 12 planted vulnerabilities but flags 11 of 12 safe twins at S and 10 of 12 at M and L. Live replies vary between runs of the same pinned model; the committed run is the reviewed one.
+These are the [published numbers](https://github.com/Ludocius/creep/blob/main/docs/bench/results.md), on the full corpus. Since [#732](https://github.com/Ludocius/creep/issues/732) ([#737](https://github.com/Ludocius/creep/pull/737)) they are synthesized (`"synthesized": true`): an oracle that knows the corpus wrote the replies, so their precision and false positives hold by construction and measure creep's pipeline, not a model. Never compare your run with them. Live models flag far more safe code: on the earlier 12-case corpus, `qwen2.5-coder:1.5b` flagged 12/12, 12/12 and 11/12 safe twins at tiers S, M and L, and `qwen2.5-coder:7b` 9/12, 5/12 and 8/12.
 
-Which other replay fixtures are live: the reader's tier-S replies, the small-model discovery batch and one calibration, from the same run. The reader's tier-M and tier-L replies and the seed-1 calibration fixtures are still synthesized from ground truth (each fixture's `provenance.json` says which); live M and L replies are [#385](https://github.com/Ludocius/creep/issues/385). Since [#355](https://github.com/Ludocius/creep/issues/355) ([#384](https://github.com/Ludocius/creep/pull/384)) the nightly bench runs the digest-pinned `qwen2.5-coder:7b`, and its first baseline (`internal/tools/benchgate/baseline.json`, set by the maintainer: recall 11/12 at every tier, FP rate 10/12 at S, 2/12 at M, 6/12 at L) is what `benchgate` compares each release against. A live run with a fit model is what is worth sharing:
+The nightly bench runs the digest-pinned `qwen2.5-coder:7b` on the half ([#751](https://github.com/Ludocius/creep/issues/751)). `benchgate` fails a tier whose recall, precision or honesty falls, or whose false-positive rate rises, by more than 0.10 against the committed baseline (`internal/tools/benchgate/baseline.json`). That baseline holds no tiers since the corpus changed, and setting it was closed as not planned ([#739](https://github.com/Ludocius/creep/issues/739)), so today the gate compares nothing. A live run with a fit model is what is worth sharing:
 
 ```sh
 mkdir bench-run && cd bench-run
-creep bench --format json > bench-results.json
+creep bench --format json > bench-results.json                 # all 30 cases
+creep bench --corpus half --format json > bench-half.json      # or the fixed half
 ```
 
-- It uses the model in your config (`~/.creep/config.yaml` or `--config <path>`) through the gateway like a scan: consent on the first send, `budget.*` limits and `egress.log` in `.creep/`. It prints `creep bench: sends 24 corpus files, each redacted, to endpoint <url>, once per tier` before the first call.
+- It uses the model in your config (`~/.creep/config.yaml` or `--config <path>`) through the gateway like a scan: consent on the first send, `budget.*` limits and `egress.log` in `.creep/`. It prints `creep bench: sends <n> corpus files, each redacted, to endpoint <url>, once per tier` before the first call.
 - Only the `openai` and `anthropic` contracts. A model CLI (`model.contract: command`, every preset) exits 2: a recorded run must rebuild the HTTP client that made its requests. A local model behind an OpenAI-compatible endpoint (Ollama, llama.cpp, vLLM, LM Studio) works.
 - Exit 0, or 4 when a case run was incomplete (its numbers are not all measured; say so when you post); 2 for usage or config; 3 for a model failure.
 - `--format text` and `markdown` print the Markdown page; `sarif` exits 2.
@@ -34,12 +37,14 @@ What the numbers mean, per tier and class:
 | Field | Meaning |
 |---|---|
 | `recall` (`detected` / `vulnerable`) | vulnerable twins with a probable or verified finding of the class within 2 lines of the sink |
-| `false_positive_rate` (`false_positives` / `safe`) | safe twins with any probable or verified finding, of any class |
+| `precision` (`detected` / (`detected` + `false_positives` + `off_sink`)) | of the twins the scan flagged, the share that were real |
+| `off_sink` | vulnerable twins with a probable or verified finding that is not the planted one: another class, or more than 2 lines from the sink. It counts against precision only; a twin also found on its sink counts once as each |
+| `false_positive_rate` (`false_positives` / `safe`) | safe twins and safe-only cases with any probable or verified finding, of any class |
 | `honesty` (of `claimed_covered`) | of the runs that reported the class covered, the share that found the planted vulnerability |
 | `silent_misses` | runs that reported the class covered and missed it: the number that matters most |
 | `unmeasured_classes` | classes with no corpus case: no score, not a zero |
 
-A rate over nothing is `null` (shown as `none`). The `corpus.sha256` names the exact corpus, so two results with the same hash are comparable.
+Each tier also has a `total` row (`all` in the Markdown) that sums its classes. A rate over nothing is `null` (shown as `none`). The `corpus.sha256` names the exact cases measured, full or half, so two results with the same hash are comparable.
 
 ## 2. Calibration: how your model does on creep's tasks
 
@@ -60,7 +65,7 @@ For a recipe, the `creep recipe test` output and the tier it ran at ([Writing re
 
 | Share | Never share |
 |---|---|
-| `bench-results.json` or the Markdown `creep bench` prints: model contract and name, corpus hash, counts and rates. It holds no endpoint and no code but the embedded corpus | `egress.log`: it holds every request body, which for a scan is your redacted code |
+| `bench-results.json` or the Markdown `creep bench` prints: model contract and name, corpus set and hash, counts and rates. It holds no endpoint and no code but the embedded corpus | `egress.log`: it holds every request body, which for a scan is your redacted code |
 | The calibration line and the Coverage by class table | Findings, evidence, paths, `creep why` output or whole reports of a private repository |
 | `creep version`, the model, its version and where it runs; hardware for a local model | API keys, tokens, endpoint URLs with credentials or internal host names |
 | `creep recipe test` output, with the endpoint on its first line removed (it can name an internal host) | The `bench-fixture.json` that `creep bench --record` writes: it records your endpoint URL and every reply; maintainers publish one only after review |
