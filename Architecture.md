@@ -1,6 +1,6 @@
 # Architecture
 
-Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-16, the v0.11 per-version review at `c28a95d` (the per-file redaction work budget `MaxFileWork`, [#702](https://github.com/Ludocius/creep/pull/702); `estimate` and `filerole` out of `cli`, [#700](https://github.com/Ludocius/creep/pull/700); the Perl scanner only up to the last declaration, [#703](https://github.com/Ludocius/creep/pull/703); one release approval and the README release guard, ADR 0044 and 0045; review fixes [#705](https://github.com/Ludocius/creep/pull/705)); previous: 2026-12-14, the v0.10 per-version review at `ad2d7ea` (command usage from the CLI's envelope, [#641](https://github.com/Ludocius/creep/pull/641); the weekly live preset check with usage comparison, [#660](https://github.com/Ludocius/creep/issues/660); vendor trees listed once, ADR 0043; file roles, read tier and scan progress; CI shards, weekly report and docs site, ADR 0042); previous: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
+Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-17, the v0.12 per-version review at `926ab26` (`creep update` and the opt-in update check, verified offline against a pinned Sigstore root, ADR 0047, [#741](https://github.com/Ludocius/creep/pull/741); the offline staleness notice, [#734](https://github.com/Ludocius/creep/pull/734); new packages `selfupdate` and `gateway/sigstore`; the 30-case bench corpus with precision in the gate, [#737](https://github.com/Ludocius/creep/pull/737), [#744](https://github.com/Ludocius/creep/pull/744)); previous: 2026-12-16, the v0.11 per-version review at `c28a95d` (the per-file redaction work budget `MaxFileWork`, [#702](https://github.com/Ludocius/creep/pull/702); `estimate` and `filerole` out of `cli`, [#700](https://github.com/Ludocius/creep/pull/700); the Perl scanner only up to the last declaration, [#703](https://github.com/Ludocius/creep/pull/703); one release approval and the README release guard, ADR 0044 and 0045; review fixes [#705](https://github.com/Ludocius/creep/pull/705)); previous: 2026-12-14, the v0.10 per-version review at `ad2d7ea` (command usage from the CLI's envelope, [#641](https://github.com/Ludocius/creep/pull/641); the weekly live preset check with usage comparison, [#660](https://github.com/Ludocius/creep/issues/660); vendor trees listed once, ADR 0043; file roles, read tier and scan progress; CI shards, weekly report and docs site, ADR 0042); previous: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
 ## Context
 
@@ -19,6 +19,8 @@ flowchart LR
   docker -. "rootless Podman build only, after a canary" .-> mirror["Operator's mirror network<br/>(sandbox.mirror, v0.3)"]
   creep --> out[("Reports SARIF/JSON/MD/HTML<br/>(.creep/report.html: one inert page, v0.8)<br/>run state JSONL (header digests, step records),<br/>.creep/lock, egress.log (+ reserve),<br/>payloads/, .creep/bundles/")]
   creep -- "creep init: create-exclusive in os.Root (v0.4)" --> yaml[("./creep.yaml<br/>template v1, never overwritten")]
+  creep -- "HTTPS GET, fixed hosts, User-Agent only;<br/>creep update or update.mode in an operator layer (v0.12, ADR 0047)" --> gh["GitHub release hosts<br/>(api.github.com, github.com,<br/>release asset hosts)"]
+  creep --> ulog[("user cache dir: creep/update<br/>egress.log (fetch lines), update.lock, last-check")]
 ```
 
 ## Pipeline
@@ -66,21 +68,21 @@ A command model passes the tool canary at `creep doctor` and at every scan start
 
 ## Components and layers
 
-Arrows point from a package to what it may import. `planner` imports no internal package (its row is `-` since the v0.2 review), so it can never reach repository text; `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
+Arrows point from a package to what it may import. `planner` imports no internal package (its row is `-` since the v0.2 review), so it can never reach repository text; `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs and, since v0.12, the new binary's `version` check in `creep update`), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
 
 ```mermaid
 flowchart BT
   subgraph L0["layer 0"]
-    exitcode; buildinfo; presets; gitindextest["gitindex/gitindextest"]; bench["bench (v0.3)"]
+    exitcode; buildinfo["buildinfo (+ commit date, v0.12)"]; presets; gitindextest["gitindex/gitindextest"]; bench["bench (v0.3)"]; sigstoretest["gateway/sigstore/sigstoretest (v0.12)"]
   end
   subgraph L1["layer 1"]
-    config; redact; gitindex; repofile
+    config; redact; gitindex; repofile; sigstore["gateway/sigstore (v0.12)"]
   end
   subgraph L2["layer 2"]
     gateway
   end
   subgraph L3["layer 3"]
-    models; state; gatewaytest["gateway/gatewaytest"]
+    models; state; gatewaytest["gateway/gatewaytest"]; selfupdate["selfupdate (v0.12)"]
   end
   subgraph L4["layer 4"]
     calibrate; planner; reader; discover
@@ -99,10 +101,13 @@ flowchart BT
   end
   config --> exitcode & presets
   gitindex --> gitindextest
+  sigstore -.->|"tests only"| sigstoretest
   gateway --> config & redact & exitcode
   models --> gateway & config
   state --> config
   gatewaytest --> gateway & presets
+  selfupdate --> sigstore
+  selfupdate -.->|"tests only"| sigstoretest
   calibrate --> models & gateway & redact & state & config
   reader --> models & gateway & redact & state & config & repofile
   discover --> models & gateway & redact & state & config & repofile
@@ -121,7 +126,7 @@ flowchart BT
   cmd --> cli
 ```
 
-`repofile` (layer 1, no internal imports) holds the language-neutral file rules moved out of `static` (#265 step C): vendor, generated and minified marks, vendor evidence, optional-scanner lookup with final-path refusal, and the line escaping shared by the reader and discovery. `gitindex` reads the paths a git index tracks without running git, so the CLI can prove an installed vendor tree (#213). `discover` is never imported by `planner`; the CLI copies only its IDs, enums and flags into `planner.Input`. `gateway/gatewaytest` (layer 3, imports `gateway` and `presets`) holds the replay and live-recording helpers; `calibrate`, `reader` and `discover` import it from tests only, as `vendortree` does `gitindex/gitindextest`. `vendortree` (layer 5) proves which walked files are vendor without reading them (ADR 0039). Since v0.11 (#676, #700) `filerole` (layer 5, imports only `planner`) holds the file-role tables and `estimate` (layer 5) the `creep estimate` cost model, both moved out of `cli`. Build tooling under `internal/tools/*` is not drawn; v0.11 added `tools/filecaps` (the 400-line, README and §6 code-line caps) and `tools/repotree` (the skip rules it shares with `tools/budget`, #705).
+`repofile` (layer 1, no internal imports) holds the language-neutral file rules moved out of `static` (#265 step C): vendor, generated and minified marks, vendor evidence, optional-scanner lookup with final-path refusal, and the line escaping shared by the reader and discovery. `gitindex` reads the paths a git index tracks without running git, so the CLI can prove an installed vendor tree (#213). `discover` is never imported by `planner`; the CLI copies only its IDs, enums and flags into `planner.Input`. `gateway/gatewaytest` (layer 3, imports `gateway` and `presets`) holds the replay and live-recording helpers; `calibrate`, `reader` and `discover` import it from tests only, as `vendortree` does `gitindex/gitindextest`. `vendortree` (layer 5) proves which walked files are vendor without reading them (ADR 0039). Since v0.11 (#676, #700) `filerole` (layer 5, imports only `planner`) holds the file-role tables and `estimate` (layer 5) the `creep estimate` cost model, both moved out of `cli`. Since v0.12 (ADR 0047, #741) `gateway/sigstore` (layer 1, standard library only) verifies a Sigstore bundle offline against the public-good root pinned in the binary; it opens nothing and sits under `gateway` only because `crypto/x509` reaches package `net`, which `make budget` allows only in the gateway's tree (finding A1 below: that exemption covers the whole tree, [#746](https://github.com/Ludocius/creep/issues/746)). `selfupdate` (layer 3, imports only `gateway/sigstore`) decides and verifies `creep update`; the CLI hands it the gateway's release client, `ProbeRelease` and `CheckReleaseTarget` as `Deps`, so it opens no connection and starts no process itself. Build tooling under `internal/tools/*` is not drawn; v0.12 added `tools/releaseverify` (the release workflow checks its own bundle the way `creep update` will); v0.11 added `tools/filecaps` (the 400-line, README and §6 code-line caps) and `tools/repotree` (the skip rules it shares with `tools/budget`, #705).
 
 `sandbox` is built (#21): runtime detection (rootless, then Docker Desktop `vm`, then rootful with a warning), a local endpoint only (`unix://` or `npipe://` pinned with `--host`, no remote Podman), and one hardened `run` builder (`--network=none`, `--cap-drop=ALL`, `no-new-privileges`, read-only root, user 65534, pids, memory and CPU limits, `--log-driver=none`, every proxy variable empty, `--pull=never`, digest-pinned images, an image `VOLUME` only when one of the package's own tmpfs mounts covers it). Containers carry per-run labels; `creep clean` removes containers first, then networks. Built in #22 (ADR 0016 amendment, accepted):
 
@@ -483,6 +488,41 @@ flowchart LR
 
 `TestCannedReplyDecodesThroughClient` decodes every contract, mode and envelope through `models.NewHTTP`; before #705 the `claude-code` and `gemini` presets read estimate's bare canned answer as malformed.
 
+## Added in v0.12
+
+Two product packages, `gateway/sigstore` and `selfupdate` (layer diagram above), and a second network peer: GitHub's release hosts, reached only when the user runs `creep update` or sets `update.mode` in the user file, a `--config` file or policy, never a project `creep.yaml` (AGENTS.md invariant 5 as amended by ADR 0047; threat model U1 to U5). The offline staleness notice (#734) opens nothing: `buildinfo` now carries the commit time (`-X .../buildinfo.date`, else `vcs.time`), and `scan`, `doctor` and `version` print one info line when the build is untagged, undated or more than 60 days old.
+
+### creep update (ADR 0047, #730, #741)
+
+```mermaid
+flowchart TB
+  cmd["creep update<br/>or the opt-in check before a command<br/>(update.mode notify/auto; never in CI, mcp, update, version, help;<br/>at most once per update.every_days)"] --> lock{"update.lock<br/>(O_EXCL, stale after 30 min)"}
+  lock -->|"held"| skip(("update: exit 3<br/>check: skipped"))
+  lock --> real["os.Executable through every link"]
+  real --> mgr{"Homebrew, Scoop<br/>or go install path?"}
+  mgr -->|"yes"| own(("manager's own command, exit 3"))
+  mgr -->|"no"| tagq{"running build a release tag?<br/>(else --from-untagged)"}
+  tagq -->|"no"| untag(("untagged build refused, exit 3"))
+  tagq -->|"yes"| tgt["gateway.CheckReleaseTarget<br/>binary, dir, ancestors: no link,<br/>owned, not group/other-writable (U3)"]
+  tgt --> latest["gateway release client: latest tag<br/>(fetch line in user egress.log first)"]
+  latest --> newer{"strictly newer final tag?"}
+  newer -->|"same"| up(("up to date, exit 0"))
+  newer -->|"older"| down(("downgrade refused, exit 3"))
+  newer -->|"yes"| dl["archive, checksums.txt, bundle<br/>(size caps, hosts pinned, redirects among them)"]
+  dl --> sig["gateway/sigstore.Verify offline:<br/>pinned root, Rekor entry, SET, inclusion proof,<br/>checkpoint, Fulcio chain, exact SAN and issuer"]
+  sig --> dig["every name in checksums.txt is this version;<br/>archive SHA-256 matches"]
+  dig --> ext["one creep binary at the archive root,<br/>written O_EXCL beside the old one"]
+  ext --> probe["gateway.ProbeRelease: new binary's version,<br/>no env, timeout, output cap; must equal the tag"]
+  probe --> swap["two renames, old kept as .bak,<br/>rolled back on failure"]
+  sig & dig & ext & probe -->|"any failure"| fail(("nothing replaced, exit 3"))
+```
+
+Exit 3 now also covers a stopped update; the exit-code contract text does not say so yet ([#750](https://github.com/Ludocius/creep/issues/750)). The release workflow runs `tools/releaseverify` on its own `checksums.txt` bundle before publishing, with the same identity (`selfupdate.Signer`), so a release `creep update` would refuse is not published.
+
+### Bench precision (ADR 0030 amendment #732, #737, #740, #744)
+
+The corpus grew from 12 to 30 cases, with safe-only cases and real-fix cases that name their source (`case.json` version 2). Each tier gains precision: detected vulnerable twins over themselves plus flagged safe twins plus vulnerable twins flagged off their sink (`off_sink`), and an `all` row (`total`, additive to results v1). `tools/benchgate` fails a tier whose precision falls by more than 0.10. The corpus change reset `benchgate/baseline.json` to no tiers, so the release `bench-gate` compares nothing until a nightly result of the new corpus is committed ([#739](https://github.com/Ludocius/creep/issues/739), open before the v0.12 tag).
+
 ## Trust rules after the v0.1 pentest
 
 The release pentest fixes ([#231](https://github.com/Ludocius/creep/pull/231)) tightened four boundaries; v0.2 fixes (#239, #245, #253, #257, #263, #267, #269, #270) added the rules marked with their issue. The diagrams above are unchanged; these rules sit on the "untrusted repository" edge of the context diagram and on the release pipeline.
@@ -508,6 +548,49 @@ flowchart LR
 - **Accepted residual.** The `codex` and `gemini` presets can still read host files the tool canary cannot see (user settings, `~/.codex/AGENTS.md`; `codex`'s `apply_patch`, which cannot be switched off, tells whether a host file exists and holds a given line: checked with codex-cli 0.171.0, #272, #316, so `codex` stays unverified; re-checked with codex-cli 0.172.0 in v0.8, #412, which adds the browser and computer-use overrides), so both stay `host_reads: unbounded` (ADR 0015, threat model C6); creep warns at `doctor` and every scan.
 
 ## Per-version review records
+
+### v0.12 (2026-12-17, `926ab26`)
+
+Version diff `v0.11.0..926ab26`: 18 commits, 241 files, +9,755/-1,348. Layers, contracts and invariants hold. Two new product packages have layer rows: `gateway/sigstore` (layer 1, standard library only) and `selfupdate` (layer 3); `gateway/sigstore/sigstoretest` is on layer 0, tests only. One new tool, `tools/releaseverify`. No new direct dependency. ADR 0046 (severity rubric) and ADR 0047 (release updates, which amends invariant 5 in AGENTS.md, §1 and the threat model, U1 to U5) are recorded, and the ADR 0030 and 0045 amendments too. Every contract change is additive: the `update.*` config keys (project file refused), bench results `precision`, `off_sink` and `total`, `case.json` version 2. Exit code 3 also covers a stopped update (A5). CI is green on `926ab26`. The weekly run of 2026-12-16 failed only `secrets`: two synthetic fixtures on abandoned branches, triaged and closed in [#708](https://github.com/Ludocius/creep/issues/708). The empty bench baseline is open as [#739](https://github.com/Ludocius/creep/issues/739) and must be set before the tag. No Critical or High.
+
+| ID | Severity | Finding | Follow-up |
+|---|---|---|---|
+| A1 | Medium | The import and net-reach exemptions cover the whole `internal/gateway` tree (`tools/budget/imports.go:119`, `reach.go:58`, depguard), so `gateway/sigstore` (placed there only because `crypto/x509` reaches `net`) could import `net/http` with no failing check. `CheckReleaseTarget` sits in the gateway for its `syscall`-backed owner check, and `sigstoretest` already relies on the exemption for `net/url`. | [#746](https://github.com/Ludocius/creep/issues/746) |
+| A2 | Low | §6 is still the v0.11 measurement: no rows for `selfupdate` (549 / 607 code lines) or `gateway/sigstore` (530 / 195). `gateway` grew from 2,909 to 3,155 with 11 new exported names, yet its row still says "exported API frozen". `tools/budget` is at 1,466 of its 1,467 cap. | [#747](https://github.com/Ludocius/creep/issues/747) |
+| A3 | Low | `selfupdate/schedule.go:116` `staleSeen` is a mutable package-level test hook outside the §8 accepted deviation, which covers only the gateway's three | [#748](https://github.com/Ludocius/creep/issues/748) |
+| A4 | Low | The release-tag grammar has four Go copies with different rules (`buildinfo`, `selfupdate` twice, `tools/releaseverify`) | [#749](https://github.com/Ludocius/creep/issues/749) |
+| A5 | Low | ADR 0047 says the SLSA attestation is verified, but the code does not verify it. Exit 3's contract text (`exitcode` golden, §3, `website/docs/exit-codes.md`) does not cover `creep update`, and the §3 `gateway` row omits `CheckReleaseTarget`. | [#750](https://github.com/Ludocius/creep/issues/750) |
+
+Reviewed with no finding: `selfupdate` opens nothing and starts nothing; every download, exec and target check comes in through `Deps`, which the CLI wires to the gateway. Its download caps (256 MiB archive, 256 MiB binary) are read only after the digest from a verified `checksums.txt` matches. The bench precision denominator and the additive results fields. `discover.WithBatch` carries the batch number in the call context so the CLI can count only sent batches (#728); this is request-scoped metadata, pinned by `TestBatchFateMatchesEgressLog`.
+
+`MaxFileBytes` worst case (`redact-bench.yml` on `workflow_dispatch`, run [50207531479](https://github.com/Ludocius/creep/actions/runs/50207531479), head `926ab26`, AMD EPYC 7763, 4 vCPUs): short lines 49.2 s, long lines 64.5 s, short lines with a format char 48.7 s, long lines with a format char 64.5 s, the prefixed rules' literals 14.2 s. The ceiling is 10 min per call. v0.11 recorded 40 to 54 s, so the slowest shape rose by about a fifth on the same CPU model. That is within runner variance; re-measure at v0.13 before reading it as a trend.
+
+`internal/redact` benchmarks: `go test -run '^$' -bench . -benchtime 1x ./internal/redact/`, Windows 11 amd64, Go 1.27.5, i7-10510U, other agent work on the same machine, so every figure is an upper bound:
+
+| Benchmark | v0.12 | v0.10 (same laptop, also loaded) |
+|---|---|---|
+| `FileEveryKeyword` short, long, short + format char, long + format char | 54.2, 71.4, 54.3, 77.2 s | 219.7, 174.2, 404.3, 714.9 s (inputs before `MaxFileWork`, not comparable) |
+| `FileEveryKeyword/prefixed_rules'_literals` | 15.2 s | 22 s (v0.11, #705) |
+| `FileRepoCode` | 5.15 s (0.20 MB/s) | 6.38 s |
+| `FileWholeFileRules` curl_user, curl_header, freemius_gaps | 1.85, 3.66, 2.20 s | 4.36, 6.38, 5.19 s |
+| `PrivateKeysRepoCode` | 12.2 ms (86 MB/s) | 12.7 ms |
+| `PrivateKeysWorstCase` (worst: adjacent) | 33.7 ms (31 MB/s) | 42.5 ms |
+| `Redact/every_keyword`, with format char | 8.4, 18.3 s | 16.4, 21.8 s |
+| `Redact`, the other 36 shapes | 86 to 783 ms (env_keys slowest) | 104 ms to 1.19 s |
+| `RedactRepoCode` / `RedactRepoChunk` | 28.9 s / 26.2 s, median 260 ms per chunk | 27.8 s / 26.6 s, median 281 ms |
+| `SweepGrowth` seen=1500, 12000, 48000 | 120, 113, 91 ms | 99, 124, 105 ms |
+| `SweepOverflow` 0; 256; 256 crafted | 276, 283, 172 ms | 356, 391, 201 ms |
+| `FileOverflowFull` runs false, true; short_runs; short_runs + format char | 1.66, 6.69, 8.04, 15.5 s (105 and 223 MB on the last two) | 1.76, 3.52, 3.90, 6.22 s |
+
+`FileOverflowFull` read about twice v0.10's figures. An A/B run of `v0.10.1` against `926ab26`, back to back on the same laptop, found no regression: HEAD was the same or faster in both rounds (for example, short_runs with a format char took 23.4 s and 5.6 s at `v0.10.1`, and 7.2 s and 6.0 s at HEAD). The laptop's load explains the gap; the memory stays within the documented sweep bound.
+
+Which findings of this version could become automated checks:
+
+- A1: yes. Make the budget exemption exact for `internal/gateway`, and give `gateway/sigstore` a reviewed reach-through list (`crypto/x509`), with a broken-fixture test.
+- A2: a doclint rule that every product package added since the last tag has a §6 row, whatever its size.
+- A3: an allowlist of package-level `func` variables in product code (gateway's three, plus any accepted one), so a new hook is a visible change. This is the second package with such a hook.
+- A4: a parity test over one table of tags, or one owner in `buildinfo`.
+- A5: in part. `tools/sitedocs` could require `website/docs/exit-codes.md` to name each command that the exit-code golden names. Whether an ADR's claims match the code stays with the auditor.
 
 ### v0.11 (2026-12-16, `c28a95d`)
 
@@ -647,7 +730,7 @@ Which findings could become automated checks: unused layer allowances could be a
 
 ## Fitness functions
 
-[docs/architecture.md §9](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. since v0.10 also command usage checked against the CLI's envelope in the weekly live preset check, a file role that only orders, the site documenting every command and flag, every test in a required job, release archives shipping their licenses, and the Perl line scanner agreeing with perl 5.38; since v0.11 also redaction work per file bounded (`MaxFileWork`, monthly bench ceiling), §6 caps in code lines, the 400-line cap on CI scripts and workflows (`tools/filecaps`), and the README release note before a final tag. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
+[docs/architecture.md §9](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#9-fitness-functions): automated checks that guard architectural properties. Among them: network only through `gateway`, `os/exec` only in `gateway`, `scanrun` and `sandbox`, every container hardened and cleaned, the layer table, no dependency without an ADR, the 400-line file cap, redaction leak and linearity tests, and no text in planner input, and the tripwire's recall on the testdata apps (`TestTripwireRecall`); since v0.4 also the init template changing no effective value, a resume refusing changed settings, files, tier or recordings with nothing sent, a reopened `egress.log` charging the budget, and every accepted ADR naming its fitness function; since v0.3 also the link-time third-party reach proof (`linkcheck`), MCP tools writing only under `.creep/`, installed recipes used only as pinned, the bench corpus disjoint from calibration, published bench numbers replaying, and the nightly bench regression gate. since v0.10 also command usage checked against the CLI's envelope in the weekly live preset check, a file role that only orders, the site documenting every command and flag, every test in a required job, release archives shipping their licenses, and the Perl line scanner agreeing with perl 5.38; since v0.11 also redaction work per file bounded (`MaxFileWork`, monthly bench ceiling), §6 caps in code lines, the 400-line cap on CI scripts and workflows (`tools/filecaps`), and the README release note before a final tag; since v0.12 also `creep update` installing only a verified newer release (offline Sigstore check against the pinned root, fixed release hosts, no downgrade), and bench precision in the nightly regression gate. The fixed protections each have a test with a broken fixture, run by the required CI job `protections` (`make protections`, #17).
 
 ## Evolutionary architecture
 
