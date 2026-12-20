@@ -4,38 +4,113 @@
 
 Diagrams of `creep`, updated at each per-version architecture review ([ADR 0005](https://github.com/Ludocius/creep/blob/main/docs/adr/0005-auditor-architecture-review.md)). Last update: 2026-12-20, the v0.13 per-version review at `c5457bd` (a model CLI on Windows also ends with its job object, [#762](https://github.com/Ludocius/creep/pull/762); the network rules hold for every package under `internal/gateway`, [#763](https://github.com/Ludocius/creep/pull/763); one release-tag grammar with a parity test, [#760](https://github.com/Ludocius/creep/pull/760); `creep bench --injection`, [#765](https://github.com/Ludocius/creep/pull/765); no layer change); previous: 2026-12-17, the v0.12 per-version review at `926ab26` (`creep update` and the opt-in update check, verified offline against a pinned Sigstore root, ADR 0047, [#741](https://github.com/Ludocius/creep/pull/741); the offline staleness notice, [#734](https://github.com/Ludocius/creep/pull/734); new packages `selfupdate` and `gateway/sigstore`; the 30-case bench corpus with precision in the gate, [#737](https://github.com/Ludocius/creep/pull/737), [#744](https://github.com/Ludocius/creep/pull/744)); previous: 2026-12-16, the v0.11 per-version review at `c28a95d` (the per-file redaction work budget `MaxFileWork`, [#702](https://github.com/Ludocius/creep/pull/702); `estimate` and `filerole` out of `cli`, [#700](https://github.com/Ludocius/creep/pull/700); the Perl scanner only up to the last declaration, [#703](https://github.com/Ludocius/creep/pull/703); one release approval and the README release guard, ADR 0044 and 0045; review fixes [#705](https://github.com/Ludocius/creep/pull/705)); previous: 2026-12-14, the v0.10 per-version review at `ad2d7ea` (command usage from the CLI's envelope, [#641](https://github.com/Ludocius/creep/pull/641); the weekly live preset check with usage comparison, [#660](https://github.com/Ludocius/creep/issues/660); vendor trees listed once, ADR 0043; file roles, read tier and scan progress; CI shards, weekly report and docs site, ADR 0042); previous: 2026-12-03, the v0.8 per-version review at `ff71396` (the HTML report path, [#415](https://github.com/Ludocius/creep/pull/415); the `package-token` preflight job, [#416](https://github.com/Ludocius/creep/pull/416); the Windows shim refusal, [#421](https://github.com/Ludocius/creep/pull/421)); previous: 2026-12-02, v0.7 in progress (the repository moved to `Ludocius/creep`, [ADR 0040](https://github.com/Ludocius/creep/blob/main/docs/adr/0040-personal-project-move.md), [#403](https://github.com/Ludocius/creep/pull/403): layers diagram with `gateway/gatewaytest` on layer 3 and `vendortree` on layer 5, the package publish path as a release pull request, CI and release with `package-check` on every pull request and the local tier-M and tier-L recorder, the walk's wildcard cap after [#402](https://github.com/Ludocius/creep/pull/402)); previous: 2026-11-29, the v0.6 per-version review (v0.6 released as `v0.6.0`: unfit-model floor, `creep doctor` model probes, classes not looked for, any text file read and a proven vendor, `flaskpg` verified end to end, live Ollama jobs and fixtures; review fixes [#386](https://github.com/Ludocius/creep/pull/386), [#389](https://github.com/Ludocius/creep/pull/389)); previous: 2026-11-25, the v0.5 review at `9863f4e` (Homebrew and Scoop, [#349](https://github.com/Ludocius/creep/pull/349)); previous: 2026-11-24, the v0.4 per-version review at `ac8f140` (v0.4: `creep init` [#340](https://github.com/Ludocius/creep/pull/340), `creep resume` [#341](https://github.com/Ludocius/creep/pull/341), `gemini` preset verified [#339](https://github.com/Ludocius/creep/pull/339); review fixes [#342](https://github.com/Ludocius/creep/pull/342)); previous: 2026-11-24, the v0.3 review at `7d5843c` (v0.3 feature-complete: read-only `creep mcp` [#323](https://github.com/Ludocius/creep/pull/323), recipe install and `creep.lock` (#34), build mirror (#324), `creep bench` [#326](https://github.com/Ludocius/creep/pull/326), nightly bench, regression gate and docs-only CI skip [#329](https://github.com/Ludocius/creep/pull/329)); previous: 2026-11-22, the v0.2 review at `5d7d2cb` (v0.2 feature-complete: PoC templates [#295](https://github.com/Ludocius/creep/pull/295), repetitions, bundle and `creep reproduce` [#297](https://github.com/Ludocius/creep/pull/297), `--changed` [#299](https://github.com/Ludocius/creep/pull/299), baseline [#301](https://github.com/Ludocius/creep/pull/301), gate per mode [#300](https://github.com/Ludocius/creep/pull/300), GitHub Action [#302](https://github.com/Ludocius/creep/pull/302)); previous: 2026-11-19 at `9ff3074` (language-agnostic analysis), 2026-11-16 (v0.1 complete). The source of truth is [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md); if they disagree, the document wins. How the build differs from the original design: [docs/design.md](https://github.com/Ludocius/creep/blob/main/docs/design.md#changes-since-the-original-design).
 
-## Context
+## Diagram conventions
+
+Structure follows the [C4 model](https://c4model.com): context (level 1), containers (level 2), components (level 3). Interactions over time are UML sequence diagrams. Processes are flowcharts with one shape and color per meaning:
 
 ```mermaid
 flowchart LR
-  dev["Developer or CI<br/>(flags, config, policy)"] --> creep["creep<br/>(one Go binary)"]
-  repo[("Local repo<br/>untrusted content")] --> creep
-  creep -- "HTTPS, allowlisted, consented" --> models["Model endpoints"]
-  creep -- "stdin/stdout, through the gateway" --> cli["Model CLI<br/>(claude, gemini verified, usage<br/>from their JSON envelope (v0.10);<br/>codex, ollama unverified)"]
-  creep -- "fixed args, offline" --> scanners["gitleaks, osv-scanner<br/>(optional)"]
-  creep -- "CLI via os/exec, local endpoint only (sandbox, nightly scans)" --> docker["Docker / Podman<br/>(offline app build, internal run network,<br/>PoC runner, images pulled by the operator)"]
-  base[("Baseline file<br/>--baseline, base commit in a PR")] --> creep
-  agent["Coding agent<br/>(may be prompt-injected)"] -- "MCP over stdio only (creep mcp, v0.3)" --> creep
-  clone[("Operator's git clone<br/>at a full commit SHA")] -- "creep recipe add (no fetch)" --> store[("~/.creep/recipes<br/>files + creep.lock")]
-  store -- "verified each scan" --> creep
-  docker -. "rootless Podman build only, after a canary" .-> mirror["Operator's mirror network<br/>(sandbox.mirror, v0.3)"]
-  creep --> out[("Reports SARIF/JSON/MD/HTML<br/>(.creep/report.html: one inert page, v0.8)<br/>run state JSONL (header digests, step records),<br/>.creep/lock, egress.log (+ reserve),<br/>payloads/, .creep/bundles/")]
-  creep -- "creep init: create-exclusive in os.Root (v0.4)" --> yaml[("./creep.yaml<br/>template v1, never overwritten")]
-  creep -- "HTTPS GET, fixed hosts, User-Agent only;<br/>creep update or update.mode in an operator layer (v0.12, ADR 0047)" --> gh["GitHub release hosts<br/>(api.github.com, github.com,<br/>release asset hosts)"]
-  creep --> ulog[("user cache dir: creep/update<br/>egress.log (fetch lines), update.lock, last-check")]
+  accTitle: Legend
+  a["process step"] --> b{"decision"} --> c[("file or data store")]
+  b --> d(("end or exit code"))
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class a process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class b decision
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class c store
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class d terminal
+```
+
+Solid arrows are the main path; dotted arrows are optional, conditional or test-only. In C4 diagrams dark blue is a person, blue is creep and gray is external.
+
+| Type | Diagrams |
+|---|---|
+| C4 level 1 | [Context](#context) |
+| C4 level 2 | [Containers](#containers) |
+| C4 level 3 | [Components and layers](#components-and-layers) |
+| UML sequence | [PoC verification in a nightly scan](#components-and-layers) · [MCP server](#mcp-server-adr-0027-32) · [creep resume](#creep-resume-adr-0032-335) |
+| Flowchart | [Pipeline](#pipeline) · [One model call through the gateway](#one-model-call-through-the-gateway) · [Recipe install and lock](#recipe-install-and-lock-adr-0028-34) · [Build mirror](#build-mirror-adr-0029-277) · [Bench and CI](#bench-and-ci-adr-0030-35-36) · [creep init](#creep-init-adr-0031-334) · [Package-manager publish path](#package-manager-publish-path-adr-0033-346-349-adr-0040-403) · [Walk and discovery](#walk-and-discovery-adr-0039-366-380-386-389) · [Sandbox and verify](#sandbox-and-verify-364-374) · [CI and release](#ci-and-release-adr-0038-355-356-357-367-385-403) · [HTML report path](#html-report-path-adr-0009-amendment-411-415) · [Package-token preflight](#package-token-preflight-adr-0040-413-amendment-416) · [Command usage: envelope, plausibility, egress.log](#command-usage-envelope-plausibility-egresslog-adr-0014-561-amendment-483-488-641) · [Weekly live preset check](#weekly-live-preset-check-454-643-660) · [Scan walk, file roles, read tier and progress](#scan-walk-file-roles-read-tier-and-progress-adr-0043-adr-0017-568-amendment-adr-0011-545-amendment-610-615) · [CI, release and docs site](#ci-release-and-docs-site-512-524-531-582-598-614-636-642-647-adr-0042-updated-in-v011-690-694-696-697-702-704-705) · [Estimate cost model](#estimate-cost-model-adr-0011-676-700-705) · [creep update](#creep-update-adr-0047-730-741) · [Ending a model CLI on Windows](#ending-a-model-cli-on-windows-adr-0014-note-756-762) · [Network rules under internal/gateway](#network-rules-under-internalgateway-746-763) · [Trust rules after the v0.1 pentest](#trust-rules-after-the-v01-pentest) |
+
+## Context
+
+```mermaid
+flowchart TB
+  accTitle: C4 level 1, system context
+  dev["<b>Developer or CI</b><br/>[Person]<br/>runs creep with flags, config and policy"]
+  agent["<b>Coding agent</b><br/>[External system]<br/>may be prompt-injected"]
+  creep["<b>creep</b><br/>[Software system]<br/>finds vulnerabilities in local source code"]
+  repo["<b>Local repository</b><br/>[External system]<br/>untrusted content"]
+  models["<b>Model endpoints</b><br/>[External system]<br/>HTTP contract"]
+  mcli["<b>Model CLI</b><br/>[External system]<br/>claude, gemini verified, usage from their JSON envelope (v0.10)<br/>codex, ollama unverified"]
+  scanners["<b>gitleaks, osv-scanner</b><br/>[External system]<br/>optional"]
+  docker["<b>Docker or Podman</b><br/>[External system]<br/>offline app build, internal run network, PoC runner<br/>images pulled by the operator"]
+  mirror["<b>Operator's mirror network</b><br/>[External system]<br/>sandbox.mirror (v0.3)"]
+  gh["<b>GitHub release hosts</b><br/>[External system]<br/>api.github.com, github.com, release asset hosts"]
+  dev -->|"runs"| creep
+  agent -->|"calls read-only tools<br/>[MCP over stdio only, v0.3]"| creep
+  creep -->|"reads source"| repo
+  creep -->|"sends redacted code<br/>[HTTPS, allowlisted, consented]"| models
+  creep -->|"sends redacted code<br/>[stdin/stdout, through the gateway]"| mcli
+  creep -->|"runs<br/>[fixed args, offline]"| scanners
+  creep -->|"verifies findings in nightly scans<br/>[CLI via os/exec, local endpoint only]"| docker
+  docker -.->|"rootless Podman build only, after a canary"| mirror
+  creep -->|"creep update, or update.mode in an operator layer (v0.12, ADR 0047)<br/>[HTTPS GET, fixed hosts, User-Agent only]"| gh
+  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
+  class dev person
+  classDef system fill:#1168bd,stroke:#0b4884,color:#ffffff
+  class creep system
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#ffffff
+  class agent,repo,models,mcli,scanners,docker,mirror,gh external
+```
+
+## Containers
+
+creep is one Go binary, so level 2 shows that binary and the files it reads and writes.
+
+```mermaid
+flowchart LR
+  accTitle: C4 level 2, containers
+  dev["<b>Developer or CI</b><br/>[Person]"]
+  clone[("<b>Recipe clone</b><br/>[External: git clone]<br/>at a full commit SHA")]
+  base[("<b>Baseline file</b><br/>[File: --baseline]<br/>base commit in a PR")]
+  subgraph sys["creep [Software system]"]
+    bin["<b>creep</b><br/>[Container: Go binary]<br/>CLI, scan pipeline, gateway"]
+    yaml[("<b>./creep.yaml</b><br/>[Container: file]<br/>template v1, never overwritten")]
+    store[("<b>~/.creep/recipes</b><br/>[Container: files + creep.lock]<br/>installed recipes")]
+    state[("<b>Run state and logs</b><br/>[Container: files]<br/>state JSONL (header digests, step records),<br/>.creep/lock, egress.log (+ reserve), payloads/")]
+    out[("<b>Reports and bundles</b><br/>[Container: files]<br/>SARIF, JSON, Markdown, HTML<br/>(.creep/report.html: one inert page, v0.8),<br/>.creep/bundles/")]
+    ulog[("<b>creep/update in the user cache dir</b><br/>[Container: files]<br/>egress.log (fetch lines), update.lock, last-check")]
+  end
+  dev -->|"runs"| bin
+  base -->|"accepted findings"| bin
+  clone -->|"creep recipe add (no fetch)"| store
+  store -->|"verified each scan"| bin
+  bin -->|"creep init: create-exclusive in os.Root (v0.4)"| yaml
+  bin -->|"appends, replays on resume"| state
+  bin -->|"writes"| out
+  bin -->|"creep update"| ulog
+  classDef person fill:#08427b,stroke:#052e56,color:#ffffff
+  class dev person
+  classDef container fill:#2f74b5,stroke:#1f5485,color:#ffffff
+  class bin,yaml,store,state,out,ulog container
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#ffffff
+  class clone,base external
 ```
 
 ## Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Pipeline
   res["creep resume RUN (v0.4)"] -->|"header, files, tier checked;<br/>exit 2 before any send"| cal
   cal["1 calibrate<br/>language-neutral tasks (ADR 0037)<br/>tier S/M/L + fitness verdict"] -->|"fit"| plan
   cal -->|"unfit (ADR 0036)"| unfit{{"--allow-unfit-model?"}}
   unfit -->|"no"| x3(("exit 3"))
   unfit -->|"yes: run and every model finding<br/>labelled unreliable_model"| plan
   doc["creep doctor (ADR 0035)<br/>two synthetic probes, no repo text:<br/>canary-only discovery batch,<br/>context probe of the tier's discovery size"] --> gw
-  subgraph disc["2 discover (language-agnostic, ADR 0017)"]
+  subgraph disc["2 discover (ADR 0017)"]
     direction TB
     inv["inventory<br/>languages, manifests, containers<br/>by file name and bytes"] --> trip["tripwire<br/>sink signatures on redacted bytes"]
     inv --> mdl["model discovery<br/>whole redacted files, canary per batch,<br/>closed schema of spans and enums"]
@@ -49,19 +124,38 @@ flowchart LR
   verify --> bl
   bl --> report["7 report<br/>SARIF, JSON, Markdown, HTML (v0.8)<br/>exit 4 if incomplete;<br/>not_looked_for list (memory_safety, xss, xxe, ...);<br/>code_injection, insecure_deserialization<br/>are their own classes (ADR 0034)"]
   scan["scanrun<br/>gitleaks, osv-scanner"] --> report
-  subgraph gw["gateway (calibrate, discovery, reader and PoC calls)"]
-    direction LR
-    w{"counted detector work<br/>over MaxFileWork? (v0.11)"} -->|"no"| r["redact.File"] --> f["fragment"] --> c["consent"] --> b["token budget, AIMD<br/>(reopened log charged, ADR 0032)"] --> e["egress.log write-ahead"]
-    e --> s["send: allowlisted dialer (HTTP)"]
-    w -->|"yes"| rf(("refused before any detector:<br/>redact_failed, exit 4 (#702)"))
-    e --> x["run: EgressLog.Exec (command, ADR 0014)<br/>charged the CLI's reported usage,<br/>else the #488 bound, marked estimated (v0.10)"]
-  end
+  gw["gateway<br/>every model call goes through it<br/>(next diagram)"]
   cache["run state: finished steps<br/>replay only (reply digest must match)"]
   cal -.-> cache
   mdl -.-> cache
   read -.-> cache
   verify -.->|"PoC request"| cache
   cache -.->|"unfinished steps only"| gw
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class res,cal,doc,inv,trip,mdl,plan,read,verify,fix,bl,report,scan,gw,cache process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class unfit decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class x3 terminal
+```
+
+### One model call through the gateway
+
+Used by calibration, discovery, reader and PoC calls.
+
+```mermaid
+flowchart TB
+  accTitle: One model call through the gateway
+  w{"counted detector work<br/>over MaxFileWork? (v0.11)"} -->|"no"| r["redact.File"] --> f["fragment"] --> c["consent"] --> b["token budget, AIMD<br/>(reopened log charged, ADR 0032)"] --> e["egress.log write-ahead"]
+  e --> s["send: allowlisted dialer (HTTP)"]
+  w -->|"yes"| rf(("refused before any detector:<br/>redact_failed, exit 4 (#702)"))
+  e --> x["run: EgressLog.Exec (command, ADR 0014)<br/>charged the CLI's reported usage,<br/>else the #488 bound, marked estimated (v0.10)"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class r,f,c,b,e,s,x process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class w decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class rf terminal
 ```
 
 Step 2 has no per-language code for discovery itself ([#265](https://github.com/Ludocius/creep/issues/265), built in #268 and #270); since v0.10 two lexers are the exceptions, each under an ADR 0017 amendment: the Perl line scanner that the declaration rule (#481, #614) runs on every file, since v0.11 only up to the file's last declaration-shaped line (#675, #703), and the GitHub Actions expression reader of the CI tripwire rows (#585, #621, #622, #634). The **inventory** classifies every file by name and bytes (`internal/discover/inventory.txt`); the **tripwire** matches one cross-language table of sink signatures on the redacted bytes, with no parser; **model discovery** sends whole redacted source files through the gateway, up to 8 per batch with one synthetic canary file, and the model proposes entry points, sinks and auth as line spans and enums that creep validates against the file, gives its own IDs and caps per file. The two are combined by union only: model output can add a candidate, never remove one, and every candidate reaches the planner with worst-case flags (`DynamicArg`, not `Parameterized`, `Authenticated` or `Indirect`, every method). A batch whose reply misses the canary or is invalid is `parse_failed`. Before the first model call, `scan` prints on stderr the endpoint and how many whole files discovery may send (ADR 0017 D1). v0.1's `internal/static` (tree-sitter in wazero, Flask, FastAPI and Express) is removed; its language-neutral rules live in `internal/repofile`, and `go.mod` has two direct dependencies: `go.yaml.in/yaml/v3` and, since v0.3, `github.com/modelcontextprotocol/go-sdk` (ADR 0027), imported only by `internal/mcp`.
@@ -70,63 +164,62 @@ A command model passes the tool canary at `creep doctor` and at every scan start
 
 ## Components and layers
 
-Arrows point from a package to what it may import. `planner` imports no internal package (its row is `-` since the v0.2 review), so it can never reach repository text; `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs and, since v0.12, the new binary's `version` check in `creep update`), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
+Each layer may import only the layers below it. `planner` imports no internal package (its row is `-` since the v0.2 review), so it can never reach repository text; `planner` and `reader` never import each other. Only `gateway` reaches the network; only `gateway` (model CLIs and, since v0.12, the new binary's `version` check in `creep update`), `scanrun` (scanners) and `sandbox` (docker or podman CLI, ADR 0016) may import `os/exec`.
 
 ```mermaid
-flowchart BT
-  subgraph L0["layer 0"]
-    exitcode; buildinfo["buildinfo (+ commit date, v0.12)"]; presets; gitindextest["gitindex/gitindextest"]; bench["bench (v0.3)"]; sigstoretest["gateway/sigstore/sigstoretest (v0.12)"]
-  end
-  subgraph L1["layer 1"]
-    config; redact; gitindex; repofile; sigstore["gateway/sigstore (v0.12)"]
-  end
-  subgraph L2["layer 2"]
-    gateway
-  end
-  subgraph L3["layer 3"]
-    models; state; gatewaytest["gateway/gatewaytest"]; selfupdate["selfupdate (v0.12)"]
-  end
-  subgraph L4["layer 4"]
-    calibrate; planner; reader; discover
-  end
-  subgraph L5["layer 5"]
-    report; scanrun; sandbox; recipe; vendortree["vendortree (v0.6)"]; filerole["filerole (v0.11)"]; estimate["estimate (v0.11)"]
-  end
-  subgraph L6["layer 6"]
-    verify; baseline; mcp["mcp (v0.3)"]; recipestore
-  end
-  subgraph L7["layer 7"]
-    cli
-  end
-  subgraph L8["layer 8"]
-    cmd["cmd/creep"]
-  end
-  config --> exitcode & presets
-  gitindex --> gitindextest
-  sigstore -.->|"tests only"| sigstoretest
-  gateway --> config & redact & exitcode
-  models --> gateway & config
-  state --> config
-  gatewaytest --> gateway & presets
-  selfupdate --> sigstore
-  selfupdate -.->|"tests only"| sigstoretest
-  calibrate --> models & gateway & redact & state & config
-  reader --> models & gateway & redact & state & config & repofile
-  discover --> models & gateway & redact & state & config & repofile
-  report --> state & config & buildinfo
-  scanrun --> repofile
-  sandbox --> repofile
-  recipe --> reader & models & gateway & redact
-  vendortree --> discover & redact & gitindex & repofile
-  filerole --> planner
-  estimate --> config & gateway & models & planner & reader
-  verify --> sandbox & state & config
-  baseline --> report
-  mcp --> report & exitcode
-  recipestore --> recipe
-  cli -->|"any lower layer (*)"| L6 & L5 & L4 & L3 & L2 & L1 & L0
-  cmd --> cli
+flowchart TB
+  accTitle: C4 level 3, components by layer
+  L8["<b>Layer 8: entry point</b><br/>[Component: Go packages]<br/>cmd/creep"]
+  L7["<b>Layer 7: command line</b><br/>[Component: Go packages]<br/>cli"]
+  L6["<b>Layer 6: verification, baseline, MCP, recipe store</b><br/>[Component: Go packages]<br/>verify, baseline, mcp<br/>recipestore"]
+  L5["<b>Layer 5: reports, scanners, sandbox, recipes, cost</b><br/>[Component: Go packages]<br/>report, scanrun, sandbox<br/>recipe, vendortree, filerole<br/>estimate"]
+  L4["<b>Layer 4: calibration, discovery, planning, reading</b><br/>[Component: Go packages]<br/>calibrate, planner, reader<br/>discover"]
+  L3["<b>Layer 3: models, run state, updates</b><br/>[Component: Go packages]<br/>models, state, gateway/gatewaytest<br/>selfupdate"]
+  L2["<b>Layer 2: the only network path</b><br/>[Component: Go packages]<br/>gateway"]
+  L1["<b>Layer 1: configuration, redaction, repository rules</b><br/>[Component: Go packages]<br/>config, redact, gitindex<br/>repofile, gateway/sigstore"]
+  L0["<b>Layer 0: leaf data and helpers</b><br/>[Component: Go packages]<br/>exitcode, buildinfo, presets<br/>gitindex/gitindextest, bench, gateway/sigstore/sigstoretest"]
+  L8 --> L7 --> L6 --> L5 --> L4 --> L3 --> L2 --> L1 --> L0
+  classDef component fill:#85bbf0,stroke:#5d82a8,color:#000000
+  class L0,L1,L2,L3,L4,L5,L6,L7,L8 component
 ```
+
+A package may import only lower layers, and only the packages in its row. [docs/architecture.md §3](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#3-components-and-layers) is the list `make budget` enforces, including the imports that only tests use:
+
+| Layer | Package | May import |
+|---|---|---|
+| 8 | `cmd/creep` | `cli` |
+| 7 | `cli` | any lower layer |
+| 6 | `verify` | `sandbox`, `state`, `config` |
+| 6 | `baseline` | `report` |
+| 6 | `mcp` (v0.3) | `report`, `exitcode` |
+| 6 | `recipestore` | `recipe` |
+| 5 | `report` | `state`, `config`, `buildinfo` |
+| 5 | `scanrun` | `repofile` |
+| 5 | `sandbox` | `repofile` |
+| 5 | `recipe` | `reader`, `models`, `gateway`, `redact` |
+| 5 | `vendortree` (v0.6) | `discover`, `redact`, `gitindex`, `repofile` |
+| 5 | `filerole` (v0.11) | `planner` |
+| 5 | `estimate` (v0.11) | `config`, `gateway`, `models`, `planner`, `reader` |
+| 4 | `calibrate` | `models`, `gateway`, `redact`, `state`, `config` |
+| 4 | `planner` | - |
+| 4 | `reader` | `models`, `gateway`, `redact`, `state`, `config`, `repofile` |
+| 4 | `discover` | `models`, `gateway`, `redact`, `state`, `config`, `repofile` |
+| 3 | `models` | `gateway`, `config` |
+| 3 | `state` | `config` |
+| 3 | `gateway/gatewaytest` | `gateway`, `presets` |
+| 3 | `selfupdate` (v0.12) | `gateway/sigstore`, `gateway/sigstore/sigstoretest` (tests only) |
+| 2 | `gateway` | `config`, `redact`, `exitcode` |
+| 1 | `config` | `exitcode`, `presets` |
+| 1 | `redact` | - |
+| 1 | `gitindex` | `gitindex/gitindextest` |
+| 1 | `repofile` | - |
+| 1 | `gateway/sigstore` (v0.12) | `gateway/sigstore/sigstoretest` (tests only) |
+| 0 | `exitcode` | - |
+| 0 | `buildinfo` (+ commit date, v0.12) | - |
+| 0 | `presets` | - |
+| 0 | `gitindex/gitindextest` | - |
+| 0 | `bench` (v0.3) | - |
+| 0 | `gateway/sigstore/sigstoretest` (v0.12) | - |
 
 `repofile` (layer 1, no internal imports) holds the language-neutral file rules moved out of `static` (#265 step C): vendor, generated and minified marks, vendor evidence, optional-scanner lookup with final-path refusal, and the line escaping shared by the reader and discovery. `gitindex` reads the paths a git index tracks without running git, so the CLI can prove an installed vendor tree (#213). `discover` is never imported by `planner`; the CLI copies only its IDs, enums and flags into `planner.Input`. `gateway/gatewaytest` (layer 3, imports `gateway` and `presets`) holds the replay and live-recording helpers; `calibrate`, `reader` and `discover` import it from tests only, as `vendortree` does `gitindex/gitindextest`. `vendortree` (layer 5) proves which walked files are vendor without reading them (ADR 0039). Since v0.11 (#676, #700) `filerole` (layer 5, imports only `planner`) holds the file-role tables and `estimate` (layer 5) the `creep estimate` cost model, both moved out of `cli`. Since v0.12 (ADR 0047, #741) `gateway/sigstore` (layer 1, standard library only) verifies a Sigstore bundle offline against the public-good root pinned in the binary; it opens nothing and sits under `gateway` only because `crypto/x509` reaches package `net`, which `make budget` allows only in the package `internal/gateway`; since v0.13 a gateway subpackage gets only the imports that `netExceptions` names, for `sigstore` only `crypto/x509` ([#746](https://github.com/Ludocius/creep/issues/746), [#763](https://github.com/Ludocius/creep/pull/763)). `selfupdate` (layer 3, imports only `gateway/sigstore`) decides and verifies `creep update`; the CLI hands it the gateway's release client, `ProbeRelease` and `CheckReleaseTarget` as `Deps`, so it opens no connection and starts no process itself. Build tooling under `internal/tools/*` is not drawn; v0.12 added `tools/releaseverify` (the release workflow checks its own bundle the way `creep update` will); v0.11 added `tools/filecaps` (the 400-line, README and §6 code-line caps) and `tools/repotree` (the skip rules it shares with `tools/budget`, #705).
 
@@ -143,6 +236,8 @@ Built in v0.2 for verification (#24, #25, ADR 0019, ADR 0020): the sandbox build
 
 ```mermaid
 sequenceDiagram
+  accTitle: PoC verification in a nightly scan
+  autonumber
   participant cli as cli (nightly scan)
   participant gw as gateway
   participant sb as sandbox
@@ -169,6 +264,8 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
+  accTitle: MCP server
+  autonumber
   participant a as agent (untrusted)
   participant m as mcp (SDK, IOTransport)
   participant c as cli (Backend, scanDeps.forMCP)
@@ -185,13 +282,18 @@ Only stdio is linked: `make budget` exempts the SDK from the net and process rea
 ### Recipe install and lock (ADR 0028, #34)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Recipe install and lock
   op["operator: git clone,<br/>git checkout --detach SHA"] --> add["creep recipe add<br/>github.com/o/r@SHA clone"]
   add -->|".git is a directory; HEAD detached at SHA;<br/>origin is github.com/o/r; policy recipe_sources"| parse["recipe.Parse each recipes/*.json"]
   parse --> write["~/.creep/recipes/o/r/SHA/*.json,<br/>then creep.lock (SHA-256 per file)"]
   write --> scan["creep scan"]
   scan -->|"Pin.Verify every file, Allowed,<br/>fixtures pass at the tier"| hint["reader HINT block<br/>(never the planner)"]
   scan -->|"any fault"| x2(("exit 2, no model call"))
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class op,add,parse,write,scan,hint process
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class x2 terminal
 ```
 
 The scanned repository and `./creep.yaml` never add a source or a lock. Residual (ADR 0028): the clone's working tree is trusted, not re-hashed against the commit.
@@ -199,17 +301,23 @@ The scanned repository and `./creep.yaml` never add a source or a lock. Residual
 ### Build mirror (ADR 0029, #277)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Build mirror
   cfg["sandbox.mirror.bridge, .proxy<br/>(operator layers only)"] --> chk{"rootless Podman?<br/>network inspect: internal IPv4 bridge?<br/>canary: reaches itself, nothing public?"}
   chk -->|yes| b["podman build --network=bridge<br/>+ proxy build arguments"]
   chk -->|"no, or Docker (BuildKit)"| r["mirror_refused:<br/>verification unavailable, the scan goes on"]
   b --> run["run phase unchanged:<br/>--network=none or the run network"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class cfg,b,r,run process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class chk decision
 ```
 
 ### Bench and CI (ADR 0030, #35, #36)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Bench and CI
   corpus[("internal/bench/corpus<br/>vulnerable and safe twins,<br/>disjoint from calibration")] --> bc["creep bench<br/>discover, planner, reader at S/M/L"]
   bc -->|"--replay: embedded fixture"| pub[("docs/bench/results.json, results.md<br/>byte for byte")]
   nightly["bench.yml job local<br/>nightly and dispatch, pinned Ollama model"] --> bc
@@ -217,6 +325,10 @@ flowchart LR
   bc --> res[("results artifact, 14 days")]
   res --> gate["tools/benchgate<br/>recall, honesty, FP rate vs baseline.json, max drift 0.10"]
   gate --> rel["release.yml job bench-gate<br/>blocks the release"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class bc,nightly,cloud,gate,rel process
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class corpus,pub,res store
 ```
 
 `changes.yml`, a reusable workflow called by `ci.yml` and `codeql.yml`, runs `prcheck -ci-scope` from the base commit: when every changed path is prose that no check reads, the heavy jobs skip while required checks still report; a push to `main` or a failed classification runs everything (ADR 0018 amendment).
@@ -229,11 +341,16 @@ No layer changes. `recipestore` (layer 6, imports `recipe`), which moved out of 
 
 ```mermaid
 flowchart LR
+  accTitle: creep init
   i["creep init"] --> l["Lstat creep.yaml via os.Root"]
   l -->|"file, link, junction, directory, FIFO"| x(("exit 2"))
   l -->|"absent"| c["OpenFile O_CREATE + O_EXCL"]
   c -->|"raced in"| x
   c --> t["config.ProjectTemplate v1<br/>every gate and limit commented out at its default,<br/>no model.* key"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class i,l,c,t process
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class x terminal
 ```
 
 No config layer, model or network; a `--format` other than text exits 2. The template is a versioned contract and changes only additively.
@@ -242,6 +359,8 @@ No config layer, model or network; a `--format` other than text exits 2. The tem
 
 ```mermaid
 sequenceDiagram
+  accTitle: creep resume
+  autonumber
   participant cli
   participant state
   participant gateway
@@ -265,7 +384,8 @@ No layer or Go package change in the product; one new tool package, `internal/to
 ### Package-manager publish path (ADR 0033, #346, #349; ADR 0040, #403)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Package-manager publish path
   t["signed v* tag on main"] --> g["bench-gate + ancestry"]
   g --> pt["package-token job (v0.8, #416)<br/>mints a one-hour App token (#429)<br/>preflight: ghs_ token, Contents and Pull requests write"]
   pt -->|"bad token: run fails,<br/>nothing built or published"| stop(("fail"))
@@ -281,6 +401,12 @@ flowchart LR
   pc --> m["maintainer merges<br/>(diff only the two files)"]
   m --> u["brew tap Ludocius/creep / scoop bucket add creep:<br/>SHA-256 only"]
   pr["pull request"] -.->|"dry-run: snapshot, no secrets"| r
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class t,g,pt,r,s,p,v,br,rp,m,u,pr process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class e1,e2,pc decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class stop terminal
 ```
 
 Since ADR 0040 (#403) the cask and the manifest live in the creep repository itself; the separate `homebrew-tap` and `scoop-bucket` repositories of v0.5 are retired. Since the #429 amendment `PACKAGE_REPOS_TOKEN` is a one-hour installation token of the maintainer's GitHub App (installed on `Ludocius/creep` only, Contents and Pull requests write), minted per run by `package-token` and `package-repos` in the `release` environment from `PACKAGE_APP_ID` and the secret `PACKAGE_APP_PRIVATE_KEY`; no long-lived token remains. Every URL must sit under `https://github.com/Ludocius/creep/releases/download/<tag>/`, every sha256 must be a line of the verified `checksums.txt`. A prerelease tag or a missing token skips the pull request; a failed run is recovered by re-running `package-repos` within the 7-day artifact retention, and a file that already holds the release is skipped (threat model P1–P5, TB12).
@@ -292,7 +418,8 @@ One new product package, `internal/vendortree` (layer 5, imports `repofile` and 
 ### Walk and discovery (ADR 0039, #366, #380, #386, #389)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Walk and discovery
   w["walk in os.Root<br/>links never followed"] --> t{"text file?<br/>(no NUL in first 8 KiB)"}
   t -->|"no"| bin["binary, listed"]
   t -->|"yes"| v{"vendor proof"}
@@ -309,6 +436,10 @@ flowchart LR
   none --> read
   v -->|"not ignored"| read
   read --> disc["discovery: whole redacted files,<br/>too_large or read_failed: exit 4"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class w,bin,ig,ut,vend,exr,none,tot,read,disc process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class t,v,ix,bound decision
 ```
 
 Ignore caps per walk: 2,048 patterns, 8,192 pattern names, 64 KiB of names, 8 Ki wildcard units (a byte and a state per wildcard name, each ignore file rounded up to 64; one Shift-And automaton per file since #388/#402), no name over 256 bytes. Ignore is decided per directory, git-style, so cost does not grow with depth. `TestProofsAgreeWithGit` compares the proofs with `git ls-files -o -i --exclude-standard` on 3,000 seeded trees.
@@ -316,7 +447,8 @@ Ignore caps per walk: 2,048 patterns, 8,192 pattern names, 64 KiB of names, 8 Ki
 ### Sandbox and verify (#364, #374)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Sandbox and verify
   db["synthetic PostgreSQL<br/>starts empty"] --> mig["the app's own migrate step<br/>(repository code)"]
   env[("synthetic env file<br/>mounted read-only,<br/>never on argv")] --> mig
   env --> app["app container<br/>internal run network"]
@@ -324,12 +456,17 @@ flowchart LR
   app --> poc["PoC runner x5<br/>creep-owned oracles;<br/>table oracle uses a per-run nonce"]
   poc --> out["verified / rate / probable"]
   live["live-verify.yml: flaskpg<br/>Flask + PostgreSQL, offline wheels"] -.->|"vulnerable twin 5/5 verified,<br/>safe twin none"| poc
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class db,mig,app,poc,out,live process
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class env store
 ```
 
 ### CI and release (ADR 0038, #355, #356, #357, #367; #385, #403)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: CI and release
   e2e["ollama-e2e.yml<br/>nightly: init, doctor, estimate, scan<br/>pinned qwen2.5-coder:1.5b"] --> sum["run summary, 14-day artifact<br/>no release reads it"]
   rec["live-record.yml<br/>dispatch on main, same 1.5B"] --> fx[("tier-S reader, discovery,<br/>calibration and bench fixtures<br/>reviewed, committed by a maintainer")]
   lv["live-verify.yml<br/>nightly flaskpg end to end"] --> issue["failed schedule: one tracking issue"]
@@ -340,6 +477,10 @@ flowchart LR
   rel --> ptk["package-token preflight (v0.8)"] --> prj["package-repos"] --> relpr["release PR packages/creep-vX.Y.Z<br/>Casks/creep.rb, bucket/creep.json"]
   anypr["every pull request"] --> pc["package-check.yml (required)<br/>skips unless a manifest, its workflow<br/>or the package script changed;<br/>brew on macOS arm64 + Intel, scoop on Windows"]
   relpr --> pc
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class e2e,sum,rec,lv,issue,bench,gate,rel,loc,ptk,prj,relpr,anypr,pc process
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class fx,res,base,fxml store
 ```
 
 Tiers M and L reader fixtures are live since #385 ([#401](https://github.com/Ludocius/creep/pull/401), ADR 0038 amendment, Accepted 2026-12-02): recorded through the embedded `claude-code` preset on the maintainer's machine, not in CI.
@@ -351,7 +492,8 @@ No new Go package and no layer change. `report` gains an HTML writer over the sa
 ### HTML report path (ADR 0009 amendment, #411, #415)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: HTML report path
   cfg["report.formats: [html]<br/>or --format html<br/>(operator layers only; project file refused)"] --> fin["cli finish: writeReports"]
   st[("run state")] --> rep["report.New<br/>one Report for every format"]
   rep --> md["WriteMarkdown<br/>visible(): escapes | too"]
@@ -361,6 +503,10 @@ flowchart LR
   tpl --> so["stdout with --format html<br/>(incomplete mark on stderr)"]
   fin -->|"name passes report.ValidPath;<br/>old report removed at run start"| page
   md -.->|"same sections in order:<br/>TestHTMLHeadingsMatchMarkdown"| ht
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class cfg,fin,rep,md,ht,tpl,so process
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class st,page store
 ```
 
 `TestHTMLEscapesHostileValues` builds a page from hostile values in every text field; `TestHTMLSelfContained` fails on any script, `src`, `href`, `url(` or `@import`; goldens `testdata/golden/{complete,incomplete}.html` pin the page. The default formats stay JSON, Markdown and SARIF; JSON v1 does not change; `creep bench` refuses `--format html`.
@@ -368,7 +514,8 @@ flowchart LR
 ### Package-token preflight (ADR 0040 #413 amendment, #416)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Package-token preflight
   tag["signed v* tag on main"] --> anc["ancestry"]
   anc --> pt["package-token job<br/>ubuntu-latest, release environment,<br/>contents: read, persist-credentials: false<br/>mints a one-hour App token"]
   pt --> sh["package-token-preflight.sh<br/>App token only in this step's env,<br/>never on argv or in output"]
@@ -380,6 +527,12 @@ flowchart LR
   probe -->|"201 (should not happen)"| close["close that pull request, fail"]
   ok --> rel["release (needs bench-gate, ancestry, package-token)"]
   rel --> pr["package-repos: release pull request"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class tag,anc,pt,sh,probe,ok,close,rel,pr process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class c1 decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class f terminal
 ```
 
 `tools/budget:TestPackageReposTokenOnlyInPushStep` allows `PACKAGE_REPOS_TOKEN` in exactly two step envs (the preflight and the push); `tools/releasescripts:TestPackageTokenPreflight` and `TestPackageTokenPreflightCleansUp` run the script under bash with a fake `gh` (threat model P6). Residual: the probe relies on GitHub checking the permission before it validates the pull request.
@@ -391,7 +544,8 @@ No new product package and no layer change (the layer diagram above holds). New 
 ### Command usage: envelope, plausibility, egress.log (ADR 0014 #561 amendment, #483, #488, #641)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Command usage: envelope, plausibility, egress.log
   preset["preset output:<br/>claude-json / gemini-json<br/>(--output-format json in args)"] --> cmdm["models: command adapter"]
   own["operator's own model.run<br/>(no envelope)"] --> cmdm
   cmdm --> gw["gateway EgressLog.Exec<br/>reserve: 1 token per byte sent + reply cap<br/>+ CommandOverheadTokens (12,288)"]
@@ -404,6 +558,10 @@ flowchart LR
   est --> log2
   log2 --> bud["run and endpoint budget<br/>(budget.max_tokens applies to command models)"]
   log2 --> rpt["report: estimated tokens marked;<br/>a resume charges them"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class preset,cmdm,own,gw,log1,cli,env,rep,est,log2,bud,rpt process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class pl decision
 ```
 
 Every embedded preset names an envelope `models` accepts (`cli/modelpricing_test.go:TestPresetEnvelopesAreKnown`); the envelope names live in `presets` and `models`, which may not import each other's layer, so that test keeps them aligned. No stdout can make a call cheaper than an HTTP call of the same bytes (threat model M4a). Fixtures recorded through an envelope drop session IDs, cost and timing fields (threat model B9, `gatewaytest/envelope.go`).
@@ -411,7 +569,8 @@ Every embedded preset names an envelope `models` accepts (`cli/modelpricing_test
 ### Weekly live preset check (#454, #643, #660)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Weekly live preset check
   sch["presets-live.yml<br/>weekly schedule or dispatch, main only"] --> envs["presets-live environment<br/>one API key per job, doctor step only"]
   envs --> cc["claude-code job"] & gm["gemini job<br/>(isolated GEMINI_CLI_HOME)"] & cx["codex job (unverified)"]
   cc --> inst["install the pinned CLI version<br/>(presets-live.sh install)"]
@@ -426,6 +585,12 @@ flowchart LR
   must -->|"canary failed, as it must"| ok
   use -->|"mismatch"| fail(("job fails"))
   must -->|"canary passed"| fail
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class sch,envs,cc,gm,cx,inst,doc,ok,ctl process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class use,must decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class fail terminal
 ```
 
 `tools/presetslive` (tests only) pins the workflow and the script: `TestPresetsLiveReportedUsage`, `TestPresetsLiveUsageMatchesCLI` and the confined-run tests. The tools-on control proves the canary can still fail with the same CLI build; `models` names the CLI's tool flags when it runs as its own launcher (#669).
@@ -433,7 +598,8 @@ flowchart LR
 ### Scan walk, file roles, read tier and progress (ADR 0043, ADR 0017 #568 amendment, ADR 0011 #545 amendment, #610, #615)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Scan walk, file roles, read tier and progress
   walk["cli walk<br/>(scanWalkOptions, shared with estimate)"] --> vt{"vendortree.Proofs.ProvenDir<br/>and the index agrees?"}
   vt -->|"yes"| tree["one vendor_tree entry,<br/>not entered (ADR 0043)"]
   vt -->|"no, cap passed or deadline"| files["every file listed and read<br/>(ADR 0039 rules)"]
@@ -443,6 +609,10 @@ flowchart LR
   rt -->|"yes"| rm["read at tier M's step;<br/>read_tier on the run (JSON, SARIF)"]
   rt -->|"no"| rl["read at the calibrated tier"]
   walk -.-> prog["terminal only, stderr:<br/>walk and phase progress,<br/>IDs and counts, never a path"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class walk,tree,files,role,plan,rm,rl,prog process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class vt,rt decision
 ```
 
 `TestFileRoleOnlyPromotes` and `TestFileRoleDemotesOnlyByRow` guard the role table (threat model R31); since v0.11 the tables live in `internal/filerole` (moved from `cli/filerole.go`, #676, #700), listed as `/internal/filerole/` in the CODEOWNERS Security-sensitive section. The report adds `file_role` and `source_line` on a finding, `tier`, `contract`, `model`, `calibration` and `read_tier` on the run, and the `vendor_tree` reason, all additive to JSON v1.
@@ -451,6 +621,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+  accTitle: CI, release and docs site
   pr["pull request / push"] --> shards["CI test: two shards per OS<br/>(test-shard.sh), cli, sandbox, redact,<br/>calibrate in name parts; a part over 60%<br/>of its timeout fails (#629);<br/>job summary: each package's share<br/>of the -timeout (#704)"]
   pr --> sec["gitleaks: the PR's commits (base..head)"]
   pr --> site["sitedocs: a page per command and flag"]
@@ -469,6 +640,8 @@ flowchart LR
   appr --> arch["archives ship LICENSE, NOTICE,<br/>THIRD_PARTY_NOTICES (tools/notices)"]
   appr --> prepo["package-repos: release immutable<br/>and checksums.txt sha256 = GitHub digest (#705)"]
   main["main"] --> pages["pages.yml: Docusaurus site,<br/>VHS GIFs through tools/stubmodel<br/>(no model, key or network)"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class pr,shards,sec,site,wk,j1,j2,j3,j4,rpt,rb,disp,pl,pl1,pl2,tag,anc,appr,arch,prepo,main,pages process
 ```
 
 ## Added in v0.11
@@ -478,7 +651,8 @@ Two product packages split from `cli` with no change to behavior (#676, #700): `
 ### Estimate cost model (ADR 0011, #676, #700, #705)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Estimate cost model
   cli["cli estimate<br/>(walk, config, plan)"] --> meter["estimate.Meter<br/>no client, dialer or gateway link"]
   meter --> hit{"verified .creep/cache recording<br/>or canned reply?"}
   hit -->|"yes"| measure["estimate.Measure<br/>requests at the gateway's pricing"]
@@ -486,6 +660,12 @@ flowchart LR
   canned["models.CannedReply<br/>per contract, mode and CLI envelope (A6)"] --> hit
   measure --> room["RoomFor / FitFor / DepthFor<br/>(budget.max_tokens, max_calls, max_seconds:<br/>config.Key* names, A7)"]
   room --> adv["advice: counts and key names,<br/>never repository text"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class cli,meter,measure,canned,room,adv process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class hit decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class nocall terminal
 ```
 
 `TestCannedReplyDecodesThroughClient` decodes every contract, mode and envelope through `models.NewHTTP`; before #705 the `claude-code` and `gemini` presets read estimate's bare canned answer as malformed.
@@ -498,6 +678,7 @@ Two product packages, `gateway/sigstore` and `selfupdate` (layer diagram above),
 
 ```mermaid
 flowchart TB
+  accTitle: creep update
   cmd["creep update<br/>or the opt-in check before a command<br/>(update.mode notify/auto; never in CI, mcp, update, version, help;<br/>at most once per update.every_days)"] --> lock{"update.lock<br/>(O_EXCL, stale after 30 min)"}
   lock -->|"held"| skip(("update: exit 3<br/>check: skipped"))
   lock --> real["os.Executable through every link"]
@@ -517,6 +698,12 @@ flowchart TB
   ext --> probe["gateway.ProbeRelease: new binary's version,<br/>no env, timeout, output cap; must equal the tag"]
   probe --> swap["two renames, old kept as .bak,<br/>rolled back on failure"]
   sig & dig & ext & probe -->|"any failure"| fail(("nothing replaced, exit 3"))
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class cmd,real,tgt,latest,dl,sig,dig,ext,probe,swap process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class lock,mgr,tagq,newer decision
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class skip,own,untag,up,down,fail terminal
 ```
 
 Exit 3 also covers a stopped update; the exit-code contract says so since v0.13 ([#750](https://github.com/Ludocius/creep/issues/750)). The release workflow runs `tools/releaseverify` on its own `checksums.txt` bundle before publishing, with the same identity (`selfupdate.Signer`), so a release `creep update` would refuse is not published.
@@ -533,6 +720,7 @@ No new product package, no layer change and no new dependency: the context, pipe
 
 ```mermaid
 flowchart TB
+  accTitle: Ending a model CLI on Windows
   start["gateway starts the model CLI"] --> join["right after the start: join it to a job object,<br/>open a second handle that pins its process ID"]
   join --> how{"how does the call end?"}
   how -->|"normal exit"| none["nothing is killed<br/>(residual, threat model C3)"]
@@ -540,6 +728,10 @@ flowchart TB
   tk -->|"whatever taskkill did"| job["then: end the job object:<br/>every process started after the join"]
   job --> self["last: kill the CLI itself"]
   join -.->|"Windows refuses the job"| only["taskkill is the only tree kill<br/>(residual, C3)"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class start,join,none,tk,job,self,only process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class how decision
 ```
 
 The job object needs only the standard library's `syscall`, with no `unsafe` and no `golang.org/x/sys`. One effect reaches normal runs: when creep itself runs in no job, a child the CLI starts with `CREATE_BREAKAWAY_FROM_JOB` is refused. `scanrun` still has only `taskkill` for gitleaks and osv-scanner, so a `taskkill` that fails or passes its 10 seconds leaves that tree alive (threat model R15).
@@ -547,7 +739,8 @@ The job object needs only the standard library's `syscall`, with no `unsafe` and
 ### Network rules under `internal/gateway` (#746, #763)
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: Network rules under internal/gateway
   imp["import or reach of package net,<br/>syscall or os/exec"] --> who{"which package?"}
   who -->|"internal/gateway, exactly"| gw["allowed; os/exec only in<br/>its command and proc files"]
   who -->|"gateway/sigstore"| s["crypto/x509 only"]
@@ -555,6 +748,10 @@ flowchart LR
   who -->|"gateway/sigstore/sigstoretest"| t["crypto/x509, net/url"]
   who -->|"any other package"| r["the rules and per-file allowlists<br/>that hold for all of internal/"]
   s & g & t -->|"anything else"| r
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class imp,gw,s,g,t,r process
+  classDef decision fill:#fef3c7,stroke:#b45309,color:#000000
+  class who decision
 ```
 
 `make budget` is the authority. The depguard rules in `.golangci.yml` are editor feedback, and `TestDepguardNotLooserThanBudget` keeps their exceptions no wider.
@@ -576,10 +773,17 @@ The release pentest fixes ([#231](https://github.com/Ludocius/creep/pull/231)) t
 
 ```mermaid
 flowchart LR
+  accTitle: Trust rules after the v0.1 pentest
   proj[("./creep.yaml<br/>untrusted")] -->|"tighten only"| config
   user["policy · user file · --config · flags"] --> config
   config -->|"model.contract/run/env/preset/name/tier,<br/>sandbox.*, egress.allow, scanners.enabled,<br/>report.formats, output.format:<br/>refused from project"| x1(("exit 2"))
   config -->|"budget, timeout, output cap,<br/>calibration age: lower only"| ok["effective config"]
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class user,ok process
+  classDef store fill:#e5e7eb,stroke:#4b5563,color:#000000
+  class proj store
+  classDef terminal fill:#fee2e2,stroke:#b91c1c,color:#000000
+  class x1 terminal
 ```
 
 - **Project file only tightens.** `./creep.yaml` cannot set `model.contract`, `model.endpoint`, `model.run`, `model.env`, `model.preset`, `model.name`, `egress.allow`, `sandbox.enabled`, `sandbox.runtime`, `scanners.enabled` (#62, ADR 0013 amended), `model.tier`, `report.formats` or `output.format` (#250); it may only make gates stricter than the built-in gate, the policy limit and the inherited gate from the user file or policy defaults (#249), and only lower `budget.max_tokens`, `budget.max_calls`, `model.timeout_seconds`, `model.max_output_bytes` and `calibration.cache_days`. A violation is a config error (exit 2) that names both sources. A lowered budget, model timeout or output cap cannot hide work: a budget skip, refused call or cut reply makes the run incomplete (exit 4). `CREEP_POLICY` must be absolute and `./creep.yaml` opens without following links (#63).

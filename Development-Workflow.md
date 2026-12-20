@@ -14,10 +14,13 @@ Mandatory for every model-assisted change, enforced by `make budget` ([ADR 0002]
 
 ```mermaid
 flowchart LR
+  accTitle: Agent loop
   dev["developer<br/>implements the issue"] --> test["tester<br/>checks every acceptance criterion"]
   test --> aud["auditor<br/>re-rates findings, checks architecture.md,<br/>posts decision"]
   aud -- "Critical/High (max 3 cycles)" --> dev
   pen["pentester (independent)<br/>once per version and on external PRs"] -.-> aud
+  classDef process fill:#dbeafe,stroke:#1d4ed8,color:#000000
+  class dev,test,aud,pen process
 ```
 
 - **Per PR:** developer → tester → auditor, with shared context (issue, diff, test output, earlier verdicts).
