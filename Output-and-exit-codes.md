@@ -9,7 +9,7 @@ Moved from the README (2026-12-02). Where this page and the ADRs disagree, the A
 | `0` | Nothing blocking |
 | `1` | Gate exceeded: the gate of the scan's mode, `gates.pr` (default `probable:critical`), or for a nightly scan `gates.nightly` (default `verified:high`, read as `probable:high` when the nightly scan could not verify) and `gates.pr` |
 | `2` | Usage, configuration or consent error |
-| `3` | Model, tool canary, calibration or sandbox error, including when calibration finds the model unfit (without `--allow-unfit-model`) |
+| `3` | Model, tool canary, calibration or sandbox error, including when calibration finds the model unfit (without `--allow-unfit-model`); also `creep update` when a check or the replacement fails |
 | `4` | Incomplete run: report written, not everything evaluated ([ADR 0007](https://github.com/Ludocius/creep/blob/main/docs/adr/0007-exit-code-incomplete.md), [ADR 0009](https://github.com/Ludocius/creep/blob/main/docs/adr/0009-scan-and-why-contract.md)) |
 
 An incomplete run never exits `0`, even when the gate also trips.

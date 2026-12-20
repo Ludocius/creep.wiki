@@ -150,7 +150,7 @@ creep scan --baseline "$RUNNER_TEMP/baseline.json"
 | 0 | nothing blocking | passes |
 | 1 | a finding reached the mode's gate | fails |
 | 2 | usage or configuration error (bad `--mode`, bad baseline, ...) | fails |
-| 3 | model or sandbox error | fails |
+| 3 | model or sandbox error, or a stopped `creep update` | fails |
 | 4 | incomplete run: report written, not everything evaluated (budget, `budget.max_seconds` deadline, ...) | fails |
 
 ## The Action in brief

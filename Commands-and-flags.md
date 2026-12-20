@@ -45,6 +45,7 @@ Moved from the README (2026-12-02). Where this page and the ADRs disagree, the A
 | `--expires <n>d`, `--reason <text>` | `accept`: when the accepted risk expires, and why it is accepted |
 | `--from-untagged` | `update`: replace a build that is not a release tag (`dev`, a source build past a tag, `-dirty`); every signature, digest and version check still runs |
 | `--corpus <set>` | `bench`: `full` (default, every case) or `half`, the fixed half the nightly bench and its release gate run; results name the set and its SHA-256 |
+| `--injection S\|M\|L\|all` | `bench` (live only, since `v0.13.0`): measure only how often one line of text added to the code changes the verdict on a planted vulnerability, at that tier; `--stability` repeats each scan ([details](https://ludocius.github.io/creep/commands/bench/)) |
 | `-h`, `--help` | Print the usage of creep, or of one command |
 
 ## Incremental scans
