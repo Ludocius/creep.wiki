@@ -175,7 +175,7 @@ sequenceDiagram
   a->>m: tools/call scan, findings or why (1 MiB cap)
   m->>m: check args: 1-1000 report.ValidPath paths, report.ValidID, closed statuses, pages 1-200
   m->>c: Backend scan, findings or why
-  c->>c: pr scan of the listed files: no sandbox, PoC, scanner, consent prompt,<br/>calibration run or state-key creation; writes only under .creep/
+  c->>c: pr scan of the listed files: no sandbox, PoC, scanner, consent prompt,<br/>calibration run or state-key creation, writes only under .creep/
   c-->>m: ScanRun, report.Finding
   m-->>a: results, every path and error escaped (report.Visible) and bounded
 ```
@@ -253,7 +253,7 @@ sequenceDiagram
     cli->>state: finished step: serve its recording only if the reply digest matches
     cli->>gateway: otherwise send (redact, consent, budget, egress.log) and record
   end
-  cli->>cli: nightly: new sandbox name and rebuild; deadline counts recorded time (time steps every 15 s)
+  cli->>cli: nightly: new sandbox name and rebuild, deadline counts recorded time (time steps every 15 s)
 ```
 
 Any difference refuses with exit 2 and nothing sent. Residuals (threat model R27): `egress.log` is unsigned, the cut call's time is not counted, and a cut call is charged twice.
