@@ -4,7 +4,7 @@
 
 | Version | Release | Date | Highlights | Details |
 |---|---|---|---|---|
-| **v0.13** | in release | 2026-12-20 | Windows model CLI ended with its process tree, `creep bench --injection` | [v0.13 Progress](v0.13-Progress) |
+| **v0.13** | [`v0.13.0`](https://github.com/Ludocius/creep/releases/tag/v0.13.0) | 2026-12-20 | Windows model CLI ended with its process tree, `creep bench --injection` | [v0.13 Progress](v0.13-Progress) |
 | **v0.12** | [`v0.12.0`](https://github.com/Ludocius/creep/releases/tag/v0.12.0) | 2026-12-18 | `creep update`, 30-case bench corpus with precision, severity rubric | [v0.12 Progress](v0.12-Progress) |
 | **v0.11** | [`v0.11.0`](https://github.com/Ludocius/creep/releases/tag/v0.11.0) | 2026-12-16 | redaction work budget per file, one release approval per run | [v0.11 Progress](v0.11-Progress) |
 | **v0.10** | [`v0.10.1`](https://github.com/Ludocius/creep/releases/tag/v0.10.1) | 2026-12-15 | `creep why`, scan progress, token charging, redaction (`v0.10.0` tagged, never published) | [v0.10 Progress](v0.10-Progress) |

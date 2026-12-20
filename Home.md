@@ -4,7 +4,7 @@
 
 New here? Start with the [Quickstart](Quickstart). [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md) and the [ADRs](Decisions) are the source of truth; this wiki summarizes and links to them.
 
-**Status (2026-12-20):** [`v0.12.0`](https://github.com/Ludocius/creep/releases/tag/v0.12.0) is the latest release. `v0.13.0` is being released: [what changes](v0.13-Progress). All versions: [Release history](Release-History).
+**Status (2026-12-20):** [`v0.13.0`](https://github.com/Ludocius/creep/releases/tag/v0.13.0) is the latest release: [what changed](v0.13-Progress). All versions: [Release history](Release-History).
 
 ## Start here
 
