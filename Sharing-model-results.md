@@ -1,5 +1,7 @@
 # Sharing model results
 
+> **How-to guide** · [All pages](Home)
+
 creep calibrates your model per vulnerability class instead of trusting public benchmarks, so results from other people's models help everyone choose one. This page says what to run, what is safe to post and where. The rules behind it: [ADR 0030](https://github.com/Ludocius/creep/blob/main/docs/adr/0030-creep-bench.md) (creep-bench) and [Calibration](Calibration). If this page and the ADRs disagree, the ADRs win.
 
 **Versions.** `creep bench` ships since v0.3. The 30-case corpus, precision and `--corpus` described here ship since `v0.12.0`; `v0.11.0` and earlier run the earlier 12 cases, and results of the two corpora are not comparable. Install a release as in [Install and verify](Install-and-verify). Calibration results (section 2) work with every release.

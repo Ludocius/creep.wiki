@@ -1,6 +1,6 @@
 # Models and presets
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
+> **Reference** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 The model goes in **your** config (`~/.creep/config.yaml`, `--config` or the org policy), never in the repository's `creep.yaml`. Local models in Ollama: [Local models](Local-models).
 

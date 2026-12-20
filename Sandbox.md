@@ -1,5 +1,7 @@
 # Sandbox
 
+> **How-to guide** · [All pages](Home)
+
 Summarizes [ADR 0016](https://github.com/Ludocius/creep/blob/main/docs/adr/0016-sandbox-runtime.md) (runtime, profile, network, build), [ADR 0019](https://github.com/Ludocius/creep/blob/main/docs/adr/0019-poc-templates.md) (PoC runner) for `main`. If they disagree, the ADRs win.
 
 The sandbox is **optional**. Without it creep scans as in v0.1: findings stay `probable`, and nothing runs in a container. With it, a **nightly** scan can raise a finding to `verified` by running a proof of concept (PoC) against the app the repository builds. A pr scan never uses it.

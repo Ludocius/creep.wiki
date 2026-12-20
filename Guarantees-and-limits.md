@@ -1,6 +1,6 @@
 # Guarantees and limits
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
+> **Explanation** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 `creep scan` runs, in order: **calibration** (measures your model per vulnerability class, picks a tier and refuses a model that is unfit; see [Unfit models](Calibration#unfit-models)), **discovery** (an inventory by file name and bytes, a lexical tripwire of known sink calls, and the model reading whole redacted source files for entry points and sinks; see [Languages](Languages)), the **planner** (deterministic ranking, no model call), the **reader** (the model reads redacted code slices and answers in a closed schema), in a nightly scan with the sandbox enabled **verification** (the app built offline and a PoC run 5 times against it; see [Sandbox and verification](Sandbox)), and the **report**.
 

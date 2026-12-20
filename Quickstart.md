@@ -1,5 +1,7 @@
 # Quickstart
 
+> **Tutorial** · [All pages](Home)
+
 Extends the [README quick start](https://github.com/Ludocius/creep#quick-start) for [the latest release](https://github.com/Ludocius/creep/releases/latest). Every command: [Commands and flags](Commands-and-flags); models: [Models and presets](Models-and-presets). If this page and the ADRs disagree, the ADRs win.
 
 ## 1. Install

@@ -1,5 +1,7 @@
 # CI with the Action
 
+> **How-to guide** · [All pages](Home)
+
 Summarizes [`action.yml`](https://github.com/Ludocius/creep/blob/main/action.yml), [ADR 0023](https://github.com/Ludocius/creep/blob/main/docs/adr/0023-github-action.md) (the Action), [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) (`--mode`), [ADR 0022](https://github.com/Ludocius/creep/blob/main/docs/adr/0022-baseline-and-accepted-risks.md) (`--baseline`) for `main`. If they disagree, the ADRs win. A full nightly workflow without the Action: [Nightly scan](Nightly-scan).
 
 > `--mode`, `--changed` and `--baseline` need creep v0.2. With an older `version`, setting the `mode` or `baseline` input makes creep exit 2, which fails the job, and so does a pull request with the default `incremental: true`, which passes `--changed`: set `incremental: "false"` with v0.1.0.

@@ -1,5 +1,7 @@
 # Install and verify
 
+> **Tutorial** · [All pages](Home)
+
 The full install guide; the [README](https://github.com/Ludocius/creep#install) keeps a short form. Verification follows [SECURITY.md](https://github.com/Ludocius/creep/blob/main/SECURITY.md#verifying-a-release). If they disagree, SECURITY.md wins.
 
 ## With Go (quickest)

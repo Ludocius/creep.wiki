@@ -1,6 +1,6 @@
 # Languages
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
+> **Reference** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 Since [#265](https://github.com/Ludocius/creep/issues/265) creep has no per-language code ([ADR 0017](https://github.com/Ludocius/creep/blob/main/docs/adr/0017-language-agnostic-analysis.md)), and since [#366](https://github.com/Ludocius/creep/issues/366) no per-language data decides what is read. Every text file is redacted whole, matched against a lexical tripwire of known sink calls, and sent with a few others to your model, which proposes entry points and sinks. The two are combined by union only: the model can add candidates, never remove one or lower its risk, and every candidate is planned at full risk (input-dependent, not parameterized, not authenticated, every HTTP method). Recall rests on model discovery, never on a language having tripwire rows: the tripwire only adds candidates where it has a signature. Each discovery call carries a synthetic canary file; a reply that misses it is not believed, its files are listed `parse_failed` and the run exits `4`, and the text and Markdown reports name the canary rather than a syntax error. The inventory (a label per file from its name or `#!` line, shown to the model as a hint and in the reports; a file it does not name is labeled `text`) and the number of whole files sent are in the text and Markdown reports.
 

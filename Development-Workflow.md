@@ -1,5 +1,7 @@
 # Development Workflow
 
+> **Project** · [All pages](Home)
+
 Full rules: [AGENTS.md](https://github.com/Ludocius/creep/blob/main/AGENTS.md#workflow-spec-driven) and [CONTRIBUTING.md](https://github.com/Ludocius/creep/blob/main/CONTRIBUTING.md). This page summarizes them.
 
 ## The issue is the spec

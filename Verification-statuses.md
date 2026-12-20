@@ -1,5 +1,7 @@
 # Verification statuses
 
+> **Reference** · [All pages](Home)
+
 Summarizes [ADR 0019](https://github.com/Ludocius/creep/blob/main/docs/adr/0019-poc-templates.md) (PoC templates and oracles), [ADR 0020](https://github.com/Ludocius/creep/blob/main/docs/adr/0020-poc-repetitions-and-bundle.md) (repetitions, bundle, `creep reproduce`) and [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) (PoCs only in nightly mode) for `main` (v0.2). If they disagree, the ADRs win.
 
 Every finding has exactly one of four statuses. Strongest first:

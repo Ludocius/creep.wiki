@@ -1,6 +1,8 @@
 # Commands and flags
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win. This page describes `main`: `creep update`, `--from-untagged`, `--corpus`, the 30-case bench, the out-of-date notice, `--log-level` filtering stderr and `--stats` counting refused requests apart ship since `v0.12.0`.
+> **Reference** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
+
+This page describes `main`: `creep update`, `--from-untagged`, `--corpus`, the 30-case bench, the out-of-date notice, `--log-level` filtering stderr and `--stats` counting refused requests apart ship since `v0.12.0`.
 
 ## Commands
 

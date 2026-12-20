@@ -1,6 +1,6 @@
 # FAQ
 
-For `main` (v0.2). The [ADRs](Decisions) win where this page disagrees.
+> **FAQ** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 ## Do I need Docker?
 

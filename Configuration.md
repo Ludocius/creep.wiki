@@ -1,6 +1,6 @@
 # Configuration
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
+> **Reference** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 Layers, later overriding earlier: built-in defaults → org policy (`CREEP_POLICY`, an absolute path; can lock keys and set limits) → user file (`~/.creep/config.yaml`) → project file (`./creep.yaml`) → flags. `--config` replaces the user and project files. Unknown keys are errors; schema: [schema/config.schema.json](https://github.com/Ludocius/creep/blob/main/schema/config.schema.json).
 

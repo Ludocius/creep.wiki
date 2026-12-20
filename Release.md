@@ -1,5 +1,7 @@
 # Release
 
+> **Project** · [All pages](Home)
+
 Maintainers only. The exact steps are in [CONTRIBUTING.md → Releasing](https://github.com/Ludocius/creep/blob/main/CONTRIBUTING.md#releasing); if they disagree, CONTRIBUTING.md wins.
 
 ## How a release runs

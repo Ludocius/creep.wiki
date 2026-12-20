@@ -1,6 +1,6 @@
 # Calibration
 
-Moved from the README (2026-12-02). Where this page and the ADRs disagree, the ADRs win.
+> **Explanation** · If this page and the [ADRs](Decisions) disagree, the ADRs win.
 
 Calibration is language-neutral ([#358](https://github.com/Ludocius/creep/issues/358), [ADR 0037](https://github.com/Ludocius/creep/blob/main/docs/adr/0037-language-neutral-calibration.md)): its 64 tasks are short programs in one minimal pseudocode (input, transform, sink, each vulnerable task with a safe twin), two templates for each class a scan reads. The tier measures what it decides on (keeping the closed schema, usable context, following data from an input to a sink), not knowledge of your repository's languages, so the same model gets the same tier on every repository, and every report says so (`calibration scope:` in the text summary, a line under the Markdown class table, a SARIF note, `coverage.calibration_scope` in JSON v1). Language competence is protected by design instead: union only, the discovery canary in every batch, and exit `4` on anything not read in full; `creep bench` reports quality per language as data and never gates a scan.
 

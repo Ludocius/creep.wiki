@@ -1,5 +1,7 @@
 # Local models
 
+> **Reference** · [All pages](Home)
+
 What creep does today on a local model in Ollama, measured on the real user path: `creep init`, `doctor`, `estimate`, then `creep scan --mode pr` on every `testdata/apps` twin, with a real calibration and no `--tier` override. The `Ollama e2e` workflow re-runs it daily and uploads the numbers as the `ollama-e2e` artifact ([#367](https://github.com/Ludocius/creep/issues/367)).
 
 **Short version:** the pinned small model is refused as unfit (exit 3), which is the correct answer for it. The `ollama` preset stays unverified until a local model passes end to end.

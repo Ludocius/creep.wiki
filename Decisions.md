@@ -1,5 +1,7 @@
 # Decisions
 
+> **Explanation** · [All pages](Home)
+
 Architecture Decision Records live in [docs/adr/](https://github.com/Ludocius/creep/tree/main/docs/adr). An ADR is needed when a change adds a dependency or alters a public contract, and to change the agent loop. All fifteen ADRs (0001–0015) were **Accepted** as of v0.1 (2026-11-16). On 2026-11-19 ADR 0016 and its amendment (#22) were accepted, and ADR 0017 was accepted (#266) and implemented (#268, #270); it supersedes 0008 and 0012. Index in [docs/architecture.md](https://github.com/Ludocius/creep/blob/main/docs/architecture.md#adr-index).
 
 | ADR | Status | Decision |

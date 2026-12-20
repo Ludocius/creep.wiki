@@ -1,5 +1,7 @@
 # Nightly scan
 
+> **How-to guide** · [All pages](Home)
+
 Gates per mode and a nightly workflow (v0.2, #28; moved from the README 2026-12-02). If this page and [ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md) disagree, the ADR wins.
 
 The scan's mode picks the gate that judges it ([ADR 0021](https://github.com/Ludocius/creep/blob/main/docs/adr/0021-gate-per-mode.md)):
